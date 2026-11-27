@@ -124,6 +124,7 @@ def page(slug):
     ]
   }}
   </script>
+  <link rel="preload" href="/assets/fonts/local/canela-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{media(slug, m['video']['poster'])}" as="image">
   <link rel="stylesheet" href="/assets/css/design.css">
@@ -162,7 +163,7 @@ def page(slug):
     # ---------- the title card (Ada's opening) ----------
     w(f'''    <section class="wk-intro" id="overview" aria-labelledby="wk-title">
       <div class="wk-card">
-        <p class="wk-season">{e(season) if season else '<span class="wk-todo">Season to come</span>'}</p>
+        {('<p class="wk-season">' + e(season) + '</p>') if season else ''}
         <h1 id="wk-title" class="wk-name"><span class="wk-sel">{e(client)}{HANDLES}<span class="wk-mate" aria-hidden="true">{CURSOR_SVG}<b>Abhishek</b></span></span></h1>
         <p class="wk-head">{e(c['title'])}</p>
         <dl class="wk-meta">

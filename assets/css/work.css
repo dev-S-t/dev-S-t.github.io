@@ -291,3 +291,69 @@
   .wk-process li::before, .wk-stages-line path, .wk-spark path, .wk-pb-link path { transition: none; }
   .wk-note { transition: none; }
 }
+
+
+/* ================= the home page's type and spacing (Abhishek, 2026-11-27: "like the home page") =================
+   Headings in Canela Thin, text in Outfit Light, -3% tracking, the home type scale and its 8px grid, and more room:
+   wider gutters, 128px between sections. The colours stay the Design loop's. */
+@font-face { font-family: "Canela"; src: url("/assets/fonts/local/canela-thin.woff2") format("woff2"); font-weight: 100 400; font-display: swap; }
+.wk {
+  --serif: "Canela", "Iowan Old Style", Georgia, serif;
+  --h1: 72px; --h2: 48px; --h3: 40px; --h4: 32px; --h5: 28px; --h6: 24px;
+  --lh1: 80px; --lh2: 56px; --lh3: 48px; --lh4: 40px; --lh5: 32px; --lh6: 32px;
+  --p-xl: 20px; --p-lg: 18px; --p: 16px; --p-sm: 14px;
+  --lh-p-xl: 32px; --lh-p-lg: 32px; --lh-p: 24px; --lh-p-sm: 24px;
+  --track: -0.03em;
+  --gut: 128px; --pad-y: 128px; --wk-max: 1184px;
+  font-weight: 300; letter-spacing: var(--track);
+}
+.wk .wk-name, .wk .wk-sec h2, .wk .wk-cta-t, .wk .wk-next-n, .wk .wk-band-t, .wk .wk-metric b, .wk .wk-gl h3,
+.wk .wk-h3, .wk .wk-persona h3, .wk .wk-sol-t h3, .wk .wk-process h3, .wk .wk-stages h4, .wk .wk-list h4, .wk .wk-ia-list h4,
+.wk .wk-note .wk-ask, .wk .wk-quote p { font-family: var(--serif); font-weight: 250; letter-spacing: var(--track); }
+.wk .wk-name { font-size: 96px; line-height: 1; }
+.wk .wk-head { font-size: var(--p-xl); line-height: var(--lh-p-xl); font-weight: 300; }
+.wk .wk-meta dd { font-size: var(--p-lg); line-height: var(--lh-p); font-weight: 400; }
+.wk .wk-sec h2, .wk .wk-cta-t, .wk .wk-gl h3 { font-size: var(--h2); line-height: var(--lh2); }
+.wk .wk-band-t, .wk .wk-next-n { font-size: var(--h1); line-height: var(--lh1); }
+.wk .wk-h3, .wk .wk-persona h3, .wk .wk-sol-t h3 { font-size: var(--h4); line-height: var(--lh4); }
+.wk .wk-quote p { font-size: var(--h5); line-height: var(--lh5); }
+.wk .wk-process h3, .wk .wk-stages h4, .wk .wk-list h4, .wk .wk-ia-list h4, .wk .wk-note .wk-ask { font-size: var(--h6); line-height: var(--lh6); }
+.wk .wk-metric b { font-size: 72px; }
+.wk .wk-two p, .wk .wk-role p, .wk .wk-research .wk-two p, .wk .wk-overview .wk-two > div:first-child p, .wk .wk-persona .wk-profile { font-size: var(--p-lg); line-height: var(--lh-p-lg); font-weight: 300; }
+.wk .wk-list p, .wk .wk-ia-list p, .wk .wk-process p, .wk .wk-stages p, .wk .wk-grid4 dd, .wk .wk-ba p:not(.wk-k), .wk .wk-gl dd, .wk .wk-next-h { font-size: var(--p); line-height: var(--lh-p); font-weight: 300; }
+.wk .wk-note p:not(.wk-ask) { font-size: var(--p-sm); line-height: var(--lh-p-sm); font-weight: 300; }
+.wk .wk-ask { font-weight: 250; }
+/* more room: wider gutters, the home page's section rhythm */
+.wk .wk-top { padding-left: 64px; padding-right: 64px; }
+.wk .wk-intro { padding-top: 112px; }
+.wk .wk-sec { padding-top: var(--pad-y); }
+.wk .wk-sec h2 { margin-top: 16px; }
+.wk .wk-pb, .wk .wk-gl, .wk .wk-devices { margin-top: 64px; }
+.wk .wk-role, .wk .wk-ia, .wk .wk-journey, .wk .wk-personas { margin-top: 128px; }
+.wk .wk-sols { gap: 128px; margin-top: 96px; }
+.wk .wk-band { margin-top: var(--pad-y); }
+.wk .wk-next { padding-top: 160px; padding-bottom: 128px; }
+.wk .wk-card { padding: 80px 64px 64px; }
+/* personas: two equal halves at one fixed height; the words sit in the middle of theirs, so the panel is balanced */
+.wk .wk-persona { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.wk .wk-persona-img img { height: 600px; }
+.wk .wk-persona-t { padding: 16px 0; }
+@media (max-width: 1100px) {
+  .wk { --gut: 64px; }
+  .wk .wk-name { font-size: 72px; }
+}
+@media (max-width: 900px) {
+  .wk { --h1: 40px; --h2: 36px; --h3: 32px; --h4: 28px; --h5: 24px; --h6: 20px; --lh1: 48px; --lh2: 44px; --lh3: 40px; --lh4: 36px; --lh5: 32px; --lh6: 28px; --gut: 24px; --pad-y: 80px; }
+  .wk .wk-top { padding-left: var(--gut); padding-right: var(--gut); }
+  .wk .wk-name { font-size: 48px; }
+  .wk .wk-metric b { font-size: 56px; }
+  .wk .wk-card { padding: 56px 24px 32px; }
+  .wk .wk-persona { grid-template-columns: 1fr; gap: 32px; }
+  .wk .wk-persona-img img { height: 420px; }
+  .wk .wk-role, .wk .wk-ia, .wk .wk-journey, .wk .wk-personas { margin-top: 96px; }
+  .wk .wk-sols { gap: 88px; }
+  .wk .wk-next { padding-top: 112px; padding-bottom: 96px; }
+}
+/* the tighter tracking is for reading text and headings; controls and tags keep their own */
+.wk .wk-top, .wk .dz-btn, .wk .wk-mate b, .wk .wk-tabs button, .wk .wk-chips li, .wk .wk-note-by, .wk .wk-metric > span { letter-spacing: 0; }
+.wk .wk-mate b { font-family: "Outfit", system-ui, sans-serif; font-weight: 600; }

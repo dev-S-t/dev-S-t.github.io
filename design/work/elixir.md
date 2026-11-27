@@ -2,7 +2,7 @@
 
 A case study by Abhishek Sharma on the Design loop. HTML: https://human-in-loop.dev/design/work/elixir/
 
-- Role: to come
+- Role: Product Designer
 - Duration: 8 weeks
 - Sector: Luxury niche perfumery
 - Result: 3x increase in conversion rate
@@ -14,6 +14,10 @@ Elixir Signature Scents is a homegrown luxury perfume house with a bold ambition
 One maison rebuilt as four brand worlds on Shopify, with a scent concierge, an experience kit sampling flow and a bespoke fragrance configurator.
 
 Services: UX research and persona mapping, Information architecture, Brand world art direction, Shopify development, Experience kit and sampling flow, Storytelling.
+
+## My role
+
+I was the product designer on Elixir, responsible for the revamp of the old website end to end: the research, the user journey and the information architecture, then low and high fidelity design, the handover to development, and QC on what was built.
 
 ## The problem
 
