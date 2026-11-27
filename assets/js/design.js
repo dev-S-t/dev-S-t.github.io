@@ -148,13 +148,41 @@
       pick(0);
     }
 
-    // Experience: the line grows as you read down; each stop lights when the line reaches it
-    const time = document.querySelector('.dz-time');
-    if (time) {
-      const tl = time.querySelector('.dz-time-line'), stops = [...time.querySelectorAll('.dz-stop')];
-      if (canDraw) gsap.fromTo(tl, { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: time, start: 'top 70%', end: 'bottom 60%', scrub: 0.4 } });
-      stops.forEach((s) => ST.create({ trigger: s, start: 'top 62%', end: 'max', onToggle: (t) => s.classList.toggle('is-on', t.isActive) }));
-      gsap.from(stops, { x: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: time, start: 'top 75%' } });
+    // Experience: the role you are reading lights up, the period on the left rolls to it, and one line joins them
+    const exp = document.querySelector('.dz-exp');
+    if (exp) {
+      const roles = [...exp.querySelectorAll('.dz-role')], rolls = [...exp.querySelectorAll('.dz-exp-roll')];
+      const count = exp.querySelector('.dz-exp-count b'), big = exp.querySelector('.dz-exp-big'), grid = exp.querySelector('.dz-exp-grid');
+      const link = exp.querySelector('.dz-exp-link'), lp = link.querySelector('path'), dot = link.querySelector('circle');
+      let on = -1, raf = 0;
+      const rg = document.createRange();
+      exp.classList.add('is-live');
+      const draw = () => {
+        raf = 0;
+        if (on < 0 || innerWidth <= 900) { lp.setAttribute('d', ''); dot.setAttribute('r', 0); return; }
+        const g = grid.getBoundingClientRect(), a = big.getBoundingClientRect(), h = roles[on].querySelector('h3').getBoundingClientRect();
+        rg.selectNodeContents(big.querySelector('.dz-exp-roll > span:nth-child(' + (on + 1) + ')'));
+        const ax = a.left - g.left + rg.getBoundingClientRect().width + 22, ay = a.top - g.top + a.height * 0.55;
+        const bx = h.left - g.left - 18, by = h.top - g.top + h.height / 2, dx = Math.max(40, (bx - ax) * 0.5);
+        lp.setAttribute('d', `M${ax} ${ay} C${ax + dx} ${ay} ${bx - dx} ${by} ${bx} ${by}`);
+        dot.setAttribute('cx', bx); dot.setAttribute('cy', by); dot.setAttribute('r', 4);
+      };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(draw); };
+      const pick = (i) => {
+        if (i === on) return;
+        on = i;
+        roles.forEach((r, k) => r.classList.toggle('is-on', k === i));
+        rolls.forEach((r) => { r.style.transform = `translateY(${-100 * i / r.children.length}%)`; });
+        if (count) count.textContent = String(i + 1).padStart(2, '0');
+        draw();
+        if (canDraw && !reduce) gsap.fromTo(lp, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.9, ease: 'power2.inOut' });
+      };
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) pick(roles.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+      roles.forEach((r) => io.observe(r));
+      pick(0);
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      roles.forEach((r) => gsap.from(r.querySelector('h3'), { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: r, start: 'top 82%' } }));
     }
 
     // Contact: the frame draws round the closing line, the lines rise, the size counts up

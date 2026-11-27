@@ -2,6 +2,22 @@
 
 What has been agreed with Abhishek, newest first. Read this before designing, and add to it when something is decided. Open questions are listed at the end.
 
+## 2026-11-27: the Design loop's Experience section, redesigned
+
+Abhishek found the old left-hand timeline cheap. From four directions (big type index, frames on a canvas, version
+history, sticky year with scrolling roles) he picked **sticky year, scrolling roles**:
+
+- **Left, sticky:** "Experience", then the period set very large ("Before", "2025", "2026", "Now"), the season and
+  weeks under it in blue, and a counter (01 / 05). Both roll to the next role as you read.
+- **Right:** one role per screen height: name, role, one line, and the project's own image where there is one (only
+  Syrma Johari has a cover so far; ASB Connect and Tramontina take a WebP when Abhishek sends one).
+- **One line** in his blue runs from the period to the role being read and redraws when it changes; roles not being
+  read rest at 20% (Hick: one thing at a time).
+- **Phones:** no sticky column; the roles stack with their own dates, split by hairlines.
+- **Also changed since the last entry:** the primary button now matches his (white on hover, the label rolls up) and
+  the grey one tilts 4 degrees on hover; the dock and header hide on scroll down; the hero headline is centred on
+  screen; the shared footer replaced the layers-panel footer.
+
 ## 2026-11-17: the Design loop matched to Abhishek's Framer site
 
 Abhishek compared /design/ with his Framer site element by element. Changed to match it:
