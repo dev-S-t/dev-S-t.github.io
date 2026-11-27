@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="/assets/css/design.css">
   <link rel="stylesheet" href="/assets/css/work.css">
   <link rel="stylesheet" href="/assets/css/foot.css">
+  <script src="/assets/js/vendor/gsap.min.js" defer></script>
   <script src="/assets/js/work.js" defer></script>
   <script src="/assets/js/foot.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
@@ -123,7 +124,19 @@
       <p class="dz-eyebrow">// 01 The problem</p>
       <h2 id="pb-title">Where it was breaking</h2>
       <div class="wk-pb">
-        <div>
+        <div class="wk-board" data-label="For the people buying">
+          <h3 class="wk-k wk-board-k">For the people buying</h3>
+          <ul class="wk-notes">
+            <li class="wk-note" tabindex="0" style="--r:-4deg;--y:0px"><p class="wk-ask">Which world is for me?</p><p>No way to choose between the collector line, the oud house, the expressive range and bespoke.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+            <li class="wk-note" tabindex="0" style="--r:3deg;--y:28px"><p class="wk-ask">Why does this cost ₹25,000?</p><p>No visible craft, story or materials to justify an extrait grade price.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+            <li class="wk-note" tabindex="0" style="--r:-2deg;--y:-6px"><p class="wk-ask">Will this actually smell like me?</p><p>No scent guidance, no mood mapping, and no way to sample before committing.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+            <li class="wk-note" tabindex="0" style="--r:5deg;--y:18px"><p class="wk-ask">Can I make it personal?</p><p>Gifting and bespoke intent had no path to an order.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+            <li class="wk-note" tabindex="0" style="--r:-3deg;--y:6px"><p class="wk-ask">Is this a real luxury house?</p><p>Missing provenance, expert validation and trust signals reduced purchase confidence.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+            <li class="wk-note" tabindex="0" style="--r:2deg;--y:-10px"><p class="wk-ask">How do I choose from 30+ scents?</p><p>Decision paralysis, no concierge, no starting point.</p><span class="wk-note-by" aria-hidden="true">Buyer</span></li>
+          </ul>
+        </div>
+        <svg class="wk-pb-link" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M4 70 C 40 70, 50 10, 108 12"/><path class="wk-pb-head" d="M100 6 L110 12 L101 19"/></svg>
+        <div class="wk-pb-side">
           <h3 class="wk-k">For the business</h3>
           <ol class="wk-list">
             <li><span class="wk-n">01</span><div><h4>Flattened brand architecture</h4><p>Four distinct worlds, collector grade, oud, Gen Z and bespoke, were forced into one storefront. A ₹25,000 parfum read the same as an entry scent. Nothing signalled the tier, the world, or who each range was for.</p></div></li>
@@ -132,17 +145,6 @@
             <li><span class="wk-n">04</span><div><h4>Personalisation left on the table</h4><p>The highest intent, highest margin product was a static page. The buyer with the strongest reason to purchase had no way to actually build anything.</p></div></li>
             <li><span class="wk-n">05</span><div><h4>Weak conversion infrastructure</h4><p>No trust signals, no concierge, no CRO, no mobile polish. High intent luxury traffic reached the site and left without a guide.</p></div></li>
           </ol>
-        </div>
-        <div>
-          <h3 class="wk-k">For the people buying</h3>
-          <ul class="wk-asks">
-            <li class="quipped"><p class="wk-ask">&ldquo;Which world is for me?&rdquo;</p><p>No way to choose between the collector line, the oud house, the expressive range and bespoke.</p></li>
-            <li class="quipped"><p class="wk-ask">&ldquo;Why does this cost ₹25,000?&rdquo;</p><p>No visible craft, story or materials to justify an extrait grade price.</p></li>
-            <li class="quipped"><p class="wk-ask">&ldquo;Will this actually smell like me?&rdquo;</p><p>No scent guidance, no mood mapping, and no way to sample before committing.</p></li>
-            <li class="quipped"><p class="wk-ask">&ldquo;Can I make it personal?&rdquo;</p><p>Gifting and bespoke intent had no path to an order.</p></li>
-            <li class="quipped"><p class="wk-ask">&ldquo;Is this a real luxury house?&rdquo;</p><p>Missing provenance, expert validation and trust signals reduced purchase confidence.</p></li>
-            <li class="quipped"><p class="wk-ask">&ldquo;How do I choose from 30+ scents?&rdquo;</p><p>Decision paralysis, no concierge, no starting point.</p></li>
-          </ul>
         </div>
       </div>
     </section>

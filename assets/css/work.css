@@ -72,17 +72,34 @@
 .wk-role h2 { margin: 0; }
 .wk-role p { color: var(--ink-2); font-size: 19px; }
 
-/* ---------- problem: the business on one side, the buyer's own questions on the other ---------- */
-.wk-pb { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 6vw; margin-top: 56px; }
-.wk-pb .wk-k { margin-top: 0; }
-.wk-list, .wk-asks { margin: 0; padding: 0; list-style: none; }
-.wk-list li { display: grid; grid-template-columns: 48px 1fr; padding: 22px 0; border-top: 1px solid var(--line); }
-.wk-list .wk-n { padding-top: 4px; }
-.wk-list h4, .wk-ia-list h4 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
-.wk-list p, .wk-asks p:not(.wk-ask), .wk-ia-list p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--mute); }
-.wk-asks li { padding: 22px 0; border-top: 1px solid var(--line); }
-.wk-ask { margin: 0; font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); transition: transform .5s var(--spring), color .3s; }
-.wk-asks li:hover .wk-ask { transform: translateX(8px); color: var(--blue); }
+/* ---------- problem: a board. The buyers' questions are sticky notes on a dotted canvas, each at its own angle, and
+   straighten up when you point at them; the business problems are pinned in a column beside it, one connector between */
+.wk-pb { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px 7vw; align-items: start; margin-top: 56px; }
+.wk-board { position: relative; padding: 64px 40px 72px; border-radius: 24px; background-color: #FAFAFA; background-image: radial-gradient(circle, rgba(31,31,31,.16) 1px, transparent 1.4px); background-size: 22px 22px; box-shadow: inset 0 0 0 1px var(--line); }
+.wk-board-k { position: absolute; left: 24px; top: 22px; margin: 0; }
+.wk-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin: 0; padding: 0; list-style: none; }
+.wk-note { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 210px; padding: 20px 18px 34px; background: #FFE8A3; color: #3B2F12; border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 14px 26px -14px rgba(60,40,0,.45); transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); transition: transform .6s var(--spring), box-shadow .4s; outline-offset: 6px; }
+.wk-note:nth-child(3n+2) { background: #FFF1BF; }
+.wk-note:nth-child(3n) { background: #FFDF8A; }
+.wk-note::before { content: ""; position: absolute; left: 50%; top: -9px; width: 54px; height: 18px; translate: -50% 0; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.04); transform: rotate(-3deg); }
+.wk-note:hover, .wk-note:focus-visible { z-index: 2; transform: translateY(calc(var(--y, 0px) - 6px)) rotate(0) scale(1.05); box-shadow: 0 2px 2px rgba(0,0,0,.06), 0 26px 40px -18px rgba(60,40,0,.5); }
+.wk-note .wk-ask { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: #2A200A; }
+.wk-note p:not(.wk-ask) { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(42,32,10,.72); }
+.wk-note-by { position: absolute; left: 18px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(42,32,10,.5); }
+.wk-note-by::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.wk-pb-link { position: absolute; left: calc(63.6% - 14px); top: -2px; width: calc(7vw - 22px); min-width: 50px; height: 80px; overflow: visible; pointer-events: none; }
+.wk-pb-link path { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.wk-pb-link path:first-child { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease-io); }
+.wk-pb-link .wk-pb-head { opacity: 0; transition: opacity .3s 1.1s; }
+.wk-pb-link.is-in path:first-child { stroke-dashoffset: 0; }
+.wk-pb-link.is-in .wk-pb-head { opacity: 1; }
+.wk-pb-side { position: sticky; top: 110px; }
+.wk-pb-side .wk-k { margin-top: 0; }
+.wk-list { margin: 0; padding: 0; list-style: none; }
+.wk-list li { display: grid; grid-template-columns: 40px 1fr; padding: 18px 0; border-top: 1px solid var(--line); }
+.wk-list .wk-n { padding-top: 3px; }
+.wk-list h4, .wk-ia-list h4 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.wk-list p, .wk-ia-list p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--mute); }
 
 /* ---------- the band: the film, full bleed, with the result on it (Ada's insight moment) ---------- */
 .wk-band { position: relative; margin-top: 150px; height: min(86svh, 820px); overflow: hidden; background: #111; color: #fff; }
@@ -115,7 +132,7 @@
 .wk-persona { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 48px 5vw; align-items: start; margin-top: 36px; }
 .wk-persona[hidden] { display: none; }
 .wk-persona-img { margin: 0; }
-.wk-persona-img img { display: block; width: 100%; height: auto; max-height: 680px; object-fit: cover; border-radius: 20px; }
+.wk-persona-img img { display: block; width: 100%; height: 560px; object-fit: cover; object-position: 50% 30%; border-radius: 20px; }   /* one height for every persona, so switching tabs never moves the page */
 .wk-persona h3 { margin: 0; font-size: clamp(26px, 2.4vw, 36px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .wk-age { margin: 8px 0 0; font-size: 15px; font-weight: 500; color: var(--blue); }
 .wk-persona .wk-profile { margin: 18px 0 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
@@ -174,7 +191,7 @@
 .wk-bar { display: flex; gap: 7px; align-items: center; height: 38px; padding: 0 16px; background: #F4F4F4; border-bottom: 1px solid var(--line); }
 .wk-bar i { width: 10px; height: 10px; border-radius: 50%; background: #D9D9D9; }
 .wk-scroll { position: relative; height: min(70svh, 660px); overflow: hidden; cursor: ns-resize; }
-.wk-scroll img { display: block; width: 100%; height: auto; transform: translateY(0); transition: transform var(--dur, 1.2s) cubic-bezier(.45, 0, .55, 1); }
+.wk-scroll img { display: block; width: 100%; height: auto; transform: translateY(0); transition: transform var(--dur, 1.2s) var(--wk-pace, linear); }
 .wk-phone { flex: none; width: 272px; margin: 0; border-radius: 40px; border: 9px solid #1F1F1F; overflow: hidden; background: #fff; }
 .wk-phone .wk-scroll { height: 540px; }
 
@@ -241,6 +258,11 @@
   .wk-film video { border-radius: 18px; }
   .wk-sec { padding-top: 96px; }
   .wk-two, .wk-pb, .wk-persona, .wk-sol, .wk-gl { grid-template-columns: 1fr; }
+  .wk-board { padding: 56px 18px 40px; }
+  .wk-notes { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .wk-note { min-height: 0; }
+  .wk-pb-link { display: none; }
+  .wk-pb-side { position: static; }
   .wk-sol:nth-child(even) .wk-frame { order: 0; }
   .wk-sols { gap: 88px; }
   .wk-process, .wk-stages, .wk-ia-list, .wk-grid4 { grid-template-columns: 1fr 1fr; }
@@ -252,16 +274,20 @@
   .wk-devices { flex-direction: column; align-items: stretch; }
   .wk-phone { display: none; }
   .wk-gl > div { padding: 28px 24px 18px; }
+  .wk-persona-img img { height: 420px; }
   .wk-next { padding: 110px var(--gut) 96px; }
   .wk-next-card { padding-right: 0; margin-top: 72px; }
   .wk-next-go { position: static; margin-top: 18px; width: 56px; height: 56px; }
   .wk-next-img { display: none; }
 }
 @media (max-width: 520px) {
+  .wk-notes { grid-template-columns: 1fr; }
+  .wk-note { --y: 0px !important; }
   .wk-process, .wk-stages, .wk-ia-list, .wk-grid4 { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .wk-rv { opacity: 1; transform: none; transition: none; }
   .wk-mate { animation: none; }
-  .wk-process li::before, .wk-stages-line path, .wk-spark path { transition: none; }
+  .wk-process li::before, .wk-stages-line path, .wk-spark path, .wk-pb-link path { transition: none; }
+  .wk-note { transition: none; }
 }

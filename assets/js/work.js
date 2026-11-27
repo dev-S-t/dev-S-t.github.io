@@ -69,8 +69,10 @@
     box.tabIndex = 0;
     const run = (down) => {
       const d = Math.max(0, im.offsetHeight - box.clientHeight);
-      const dur = down ? Math.min(14, Math.max(2, d / 700)) : Math.min(2.2, Math.max(.8, d / 4000));
+      // down: one steady reading pace (220px a second, the same from the first pixel to the last); back up: quick, eased
+      const dur = down ? Math.max(3, d / 220) : Math.min(1.6, Math.max(.6, d / 6000));
       im.style.setProperty('--dur', (reduce ? 0 : dur) + 's');
+      im.style.setProperty('--wk-pace', down ? 'linear' : 'cubic-bezier(.65, 0, .35, 1)');
       im.style.transform = down ? `translateY(${-d}px)` : '';
     };
     box.addEventListener('pointerenter', () => run(true));
@@ -80,8 +82,8 @@
   });
 
   /* ---------- arrivals: headings, frames and the drawn lines come in as you reach them ---------- */
-  const rv = document.querySelectorAll('.wk-sec h2, .wk-sec .wk-two, .wk-frame, .wk-list li, .wk-asks li, .wk-sol-t, .wk-gl > div, .wk-metric, .wk-band-in, .wk-next-card, .wk-cta-t');
-  const lines = document.querySelectorAll('.wk-process, .wk-stages, .wk-spark');
+  const rv = document.querySelectorAll('.wk-sec h2, .wk-sec .wk-two, .wk-frame, .wk-list li, .wk-sol-t, .wk-gl > div, .wk-metric, .wk-band-in, .wk-next-card, .wk-cta-t');
+  const lines = document.querySelectorAll('.wk-process, .wk-stages, .wk-spark, .wk-pb-link');
   if ('IntersectionObserver' in window) {
     rv.forEach((el) => el.classList.add('wk-rv'));
     const io = new IntersectionObserver((es) => es.forEach((en) => {

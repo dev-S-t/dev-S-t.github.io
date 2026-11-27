@@ -129,6 +129,7 @@ def page(slug):
   <link rel="stylesheet" href="/assets/css/design.css">
   <link rel="stylesheet" href="/assets/css/work.css">
   <link rel="stylesheet" href="/assets/css/foot.css">
+  <script src="/assets/js/vendor/gsap.min.js" defer></script>
   <script src="/assets/js/work.js" defer></script>
   <script src="/assets/js/foot.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
@@ -213,21 +214,24 @@ def page(slug):
       <p class="dz-eyebrow">// 01 The problem</p>
       <h2 id="pb-title">Where it was breaking</h2>
       <div class="wk-pb">
-        <div>
+        <div class="wk-board" data-label="For the people buying">
+          <h3 class="wk-k wk-board-k">For the people buying</h3>
+          <ul class="wk-notes">
+''')
+    tilt = [-4, 3, -2, 5, -3, 2]
+    drop = [0, 28, -6, 18, 6, -10]
+    for k, b in enumerate(c['problem']['user']):
+        w(f'            <li class="wk-note" tabindex="0" style="--r:{tilt[k % 6]}deg;--y:{drop[k % 6]}px"><p class="wk-ask">{e(b["title"])}</p>{para(b["body"])}<span class="wk-note-by" aria-hidden="true">Buyer</span></li>\n')
+    w('''          </ul>
+        </div>
+        <svg class="wk-pb-link" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M4 70 C 40 70, 50 10, 108 12"/><path class="wk-pb-head" d="M100 6 L110 12 L101 19"/></svg>
+        <div class="wk-pb-side">
           <h3 class="wk-k">For the business</h3>
           <ol class="wk-list">
 ''')
     for k, b in enumerate(c['problem']['business']):
         w(f'            <li><span class="wk-n">{k + 1:02d}</span><div><h4>{e(b["title"])}</h4>{para(b["body"])}</div></li>\n')
-    w('''          </ol>
-        </div>
-        <div>
-          <h3 class="wk-k">For the people buying</h3>
-          <ul class="wk-asks">
-''')
-    for b in c['problem']['user']:
-        w(f'            <li class="quipped"><p class="wk-ask">&ldquo;{e(b["title"])}&rdquo;</p>{para(b["body"])}</li>\n')
-    w(f'''          </ul>
+    w(f'''          </ol>
         </div>
       </div>
     </section>
