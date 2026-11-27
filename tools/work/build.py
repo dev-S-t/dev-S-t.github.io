@@ -55,6 +55,21 @@ ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M13 
 CURSOR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l14 8-6 1.5L9 18 4 2z"/></svg>'
 HANDLES = '<span class="wk-h" aria-hidden="true"></span>' * 4
 
+# One mark per chapter, drawn in a line, with the Design loop's dots gathering round it (How I work's particles).
+# find, sketch, build and ship are his marks from How I work; the person is new, in the same hand.
+MARKS = {
+    'problem': 'M42 42 m-24 0 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 M60 60 L84 84',
+    'research': 'M50 34 m-15 0 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0 M18 88 C 18 62, 82 62, 82 88',
+    'strategy': 'M16 82 L22 62 L66 18 L82 34 L38 78 Z M58 26 L74 42',
+    'solution': 'M14 30 L50 12 L86 30 L86 70 L50 88 L14 70 Z M14 30 L50 48 L86 30 M50 48 L50 88',
+    'impact': 'M50 10 C 66 22, 70 44, 66 66 L34 66 C 30 44, 34 22, 50 10 Z M34 66 L22 80 L36 76 M66 66 L78 80 L64 76 M44 70 L50 90 L56 70',
+}
+
+
+def dotmark(key):
+    return (f'<div class="wk-dotmark" aria-hidden="true"><canvas></canvas>'
+            f'<svg viewBox="0 0 100 100"><path pathLength="1" d="{MARKS[key]}"/></svg></div>')
+
 
 def page(slug):
     c, m, x = SRC[slug]['content'], SRC[slug]['media'], EXTRA[slug]
@@ -415,7 +430,13 @@ def page(slug):
 ''')
     w(FOOTER)
     w('</body>\n</html>\n')
-    return ''.join(out)
+    s = ''.join(out)
+    for key in MARKS:
+        a = f'id="{key}" aria-labelledby='
+        i = s.index(a)
+        j = s.index('>\n', i) + 2
+        s = s[:j] + '      ' + dotmark(key) + '\n' + s[j:]
+    return s
 
 
 def md(slug):

@@ -357,3 +357,28 @@
 /* the tighter tracking is for reading text and headings; controls and tags keep their own */
 .wk .wk-top, .wk .dz-btn, .wk .wk-mate b, .wk .wk-tabs button, .wk .wk-chips li, .wk .wk-note-by, .wk .wk-metric > span { letter-spacing: 0; }
 .wk .wk-mate b { font-family: "Outfit", system-ui, sans-serif; font-weight: 600; }
+
+/* ================= the dots: How I work's particles, one mark per chapter =================
+   A small mark drawn in a line sits in the top corner of each chapter; as the chapter arrives, the dots gather into a
+   larger outline of the same mark around it, and part for the pointer. Phones and reduced motion: just the line. */
+.wk .wk-sec { position: relative; }
+.wk-dotmark { position: absolute; right: var(--gut); top: 8px; width: 280px; height: 240px; }
+.wk-dotmark canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wk-dotmark svg { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; translate: -50% -50%; overflow: visible; }
+.wk-dotmark path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.js .wk-dotmark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease-io) .2s; }
+.js .wk-dotmark.is-in path { stroke-dashoffset: 0; }
+@media (max-width: 900px) {
+  .wk-dotmark { top: 20px; width: 72px; height: 72px; }
+  .wk-dotmark canvas { display: none; }
+  .wk-dotmark svg { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-dotmark canvas { display: none; }
+  .js .wk-dotmark path { stroke-dashoffset: 0; transition: none; }
+}
+.wk-dotmark { width: 320px; height: 280px; top: 0; }
+.wk-dotmark svg { width: 80px; height: 80px; }
+/* research and solution open with a paragraph on the right: it starts below the mark */
+@media (min-width: 901px) { .wk .wk-research > .wk-two > div, .wk .wk-solution > .wk-two > div { padding-top: 170px; } }
+@media (max-width: 900px) { .wk-dotmark { width: 72px; height: 72px; top: 20px; } .wk-dotmark svg { width: 40px; height: 40px; } }

@@ -93,6 +93,47 @@
     lines.forEach((el) => io.observe(el));
   } else lines.forEach((el) => el.classList.add('is-in'));
 
+  /* ---------- the dots: as each chapter arrives, How I work's particles gather into its mark ---------- */
+  document.querySelectorAll('.wk-dotmark').forEach((box) => {
+    const svg = box.querySelector('svg'), path = svg.querySelector('path'), canvas = box.querySelector('canvas');
+    let raf = 0, wake = () => {};
+    new IntersectionObserver(([en]) => {
+      box.classList.toggle('is-live', en.isIntersecting);
+      if (en.isIntersecting) { box.classList.add('is-in'); wake(); }
+    }, { rootMargin: '0px 0px -10% 0px' }).observe(box);
+    if (reduce || innerWidth <= 900 || !canvas.getContext) return;
+    const g = canvas.getContext('2d'), N = 520;
+    let w = 0, h = 0, dpr = 1;
+    const len = path.getTotalLength();
+    const T = Array.from({ length: N }, (_, i) => { const q = path.getPointAtLength((i / N) * len); return [q.x + (Math.random() - 0.5) * 3.6, q.y + (Math.random() - 0.5) * 3.6]; });
+    const P = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, s: 1.1 + Math.random() * 1.5 }));
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; };
+    size(); P.forEach((p) => { p.x *= w; p.y *= h; }); addEventListener('resize', size);
+    const ptr = { x: -1e4, y: -1e4 };
+    box.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; }, { passive: true });
+    box.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1e4; });
+    const col = getComputedStyle(document.body).getPropertyValue('--blue').trim() || '#0080FF';
+    const loop = () => {
+      raf = 0;
+      if (!box.classList.contains('is-live')) return;
+      raf = requestAnimationFrame(loop);
+      const sc = (svg.clientWidth / 100) * 2.6, ox = w / 2 - 50 * sc, oy = h / 2 - 50 * sc;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = col; g.globalAlpha = 0.55;
+      for (let i = 0; i < N; i++) {
+        const p = P[i], tx = ox + T[i][0] * sc, ty = oy + T[i][1] * sc;
+        p.vx += (tx - p.x) * 0.02; p.vy += (ty - p.y) * 0.02;
+        const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
+        if (d2 < 4900) { const d = Math.sqrt(d2) + 0.01, f = (1 - d / 70) * 2.2; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+        p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
+        g.fillRect(p.x, p.y, p.s, p.s);
+      }
+      g.globalAlpha = 1;
+    };
+    // each arrival scatters them a little first, so they gather again
+    wake = () => { if (raf) return; P.forEach((p) => { p.vx += (Math.random() - 0.5) * 22; p.vy += (Math.random() - 0.5) * 22; }); raf = requestAnimationFrame(loop); };
+    if (box.classList.contains('is-live')) wake();
+  });
+
   /* ---------- the line the cursor leaves, in his blue (as on the Design loop) ---------- */
   const trail = document.querySelector('.dz-trail');
   if (trail && fine && !reduce) {
