@@ -2,6 +2,24 @@
 
 What has been agreed with Abhishek, newest first. Read this before designing, and add to it when something is decided. Open questions are listed at the end.
 
+## 2026-11-27: case studies on the Design loop
+
+Abhishek's own work at Fragment, shown as his portfolio: Tramontina, Elixir and Syrma Johari, at
+/design/work/<slug>/ (with .md mirrors, in the sitemap and llms.txt). The content is from the case studies he wrote
+for Fragment (Exp/case-studies, kept out of git; its Monument Extended and Gilroy fonts are Fragment's licence and
+are not used). tools/work/build.py writes the static pages from tools/work/source.json and extra.json.
+
+- **Structure:** Ada da Silva's Cheers page (adasilv2.framer.website/project_cheers): a back button, a sticky chapter
+  bar (Overview, Problem, Research, Strategy, Solution, Impact), a title card with role, duration and sector, the
+  film, full-bleed moments, before and after, the final screens.
+- **The Design loop's hand on it:** white, his blue, Outfit; the client's name selected in a frame with handles and
+  his "Abhishek" cursor; the result as a tilted sticker; images placed as frames that select on hover; the process
+  and journey as lines that draw themselves; his buttons; the shared footer.
+- **Voice:** Abhishek asked for "I" drafts of the agency's "we"; every changed sentence is marked draft.
+- **New blocks:** Gain (conversion, retention, revenue) and Loss (user churn, revenue loss, brand equity), drafted
+  by Claude from each case, marked for his review. "Rejected" is left for later, as he asked.
+- **Still to come:** Elixir's role and season; Syrma Johari is 16 weeks (his call, over the case file's 12).
+
 ## 2026-11-27: the Design loop's Experience section, redesigned
 
 Abhishek found the old left-hand timeline cheap. From four directions (big type index, frames on a canvas, version

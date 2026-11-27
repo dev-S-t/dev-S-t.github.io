@@ -1,0 +1,1031 @@
+{
+ "tramontina": {
+  "slug": "tramontina",
+  "content": {
+   "meta": {
+    "title": "Tramontina case study",
+    "description": "How we gave Tramontina, a premium cookware house sold in 120+ countries, a Shopify experience in India that teaches materials, builds trust and lifted conversion 3x."
+   },
+   "client": "Tramontina",
+   "sector": "Premium cookware",
+   "title": "A 3x increase in conversion rate for Tramontina in India",
+   "overview": "Tramontina is a globally recognised premium cookware house, four generations of family ownership, sold in 120+ countries. In India, that reputation lived almost entirely offline. The objective: a scalable digital experience that showcases its flagship ranges while helping customers understand why a material matters before they buy.",
+   "deliverables": "A unified system across four ranges, Titanex, Bestow, Fusão and Velo, anchored by two education pages, Material Science and Care & Cleaning. Customers can understand a material, compare ranges and make an informed decision.",
+   "services": [
+    "UX research",
+    "Information architecture",
+    "UI/UX design",
+    "Shopify development",
+    "Mobile first design",
+    "CMS integration"
+   ],
+   "timeline": "8 weeks",
+   "metrics": [
+    {
+     "value": "3x",
+     "label": "Increase in conversion rate"
+    }
+   ],
+   "quote": "",
+   "problem": {
+    "business": [
+     {
+      "title": "Weak brand differentiation",
+      "body": "The site failed to communicate 115+ years of heritage, material expertise and premium craftsmanship."
+     },
+     {
+      "title": "Limited product education",
+      "body": "There was no dedicated experience explaining materials, health benefits or cookware technologies."
+     },
+     {
+      "title": "Poor product discovery",
+      "body": "No clear segmentation, filtering or collection based navigation."
+     },
+     {
+      "title": "Scalability issues",
+      "body": "It lacked a Shopify CMS structure for managing content and products efficiently."
+     },
+     {
+      "title": "Low brand trust",
+      "body": "Certifications, testimonials, the manufacturing story and other trust signals were missing."
+     }
+    ],
+    "user": [
+     {
+      "title": "How do I maintain it?",
+      "body": "No guidance on care, cleaning, storage or product longevity."
+     },
+     {
+      "title": "Can I trust this?",
+      "body": "Missing social proof, certifications and authority signals reduced purchase confidence."
+     },
+     {
+      "title": "What makes this material better?",
+      "body": "Technical materials lacked simple explanations and real world benefits."
+     },
+     {
+      "title": "Why Tramontina?",
+      "body": "Users couldn't understand why Tramontina was better than competing cookware brands."
+     },
+     {
+      "title": "Which product fits me?",
+      "body": "No easy way to compare cookware collections by material or use case."
+     }
+    ]
+   },
+   "process": [
+    {
+     "title": "Strategy",
+     "body": "Goals and approach, roadmap and opportunities."
+    },
+    {
+     "title": "Research",
+     "body": "Pain points, insights, user personas, competitor analysis and the user journey."
+    },
+    {
+     "title": "Ideate",
+     "body": "Architecture, user flows and cases, low fidelity sketches and wireframes, brand tone, functionalities and a mood board."
+    },
+    {
+     "title": "Design",
+     "body": "High fidelity design, design system, brand identity, visualization, clickable prototypes and a customisation module."
+    }
+   ],
+   "research": "We ran extensive research to understand the audience's preferences, pain points and motivations. It surfaced 7 to 8 distinct user personas, so the site could be tailored to each audience segment.",
+   "personas": [
+    {
+     "name": "The Aspiring Home Chef",
+     "age": "25 to 38 years",
+     "profile": "A passionate home cook who takes cooking seriously, follows technique closely, and wants cookware that performs like a professional's.",
+     "goals": "Achieve restaurant level results at home. Master heat control for searing, sautéing and slow cooking. Own the right piece for each cooking style.",
+     "pains": "Everyday cookware heats unevenly and holds them back. Cannot tell which range suits high heat cooking versus delicate dishes. No guidance on matching a pan to a technique.",
+     "needs": "Performance specifications, heat distribution details, range comparison by use case, technique led recommendations.",
+     "factors": "Cooking performance, heat control, material quality, durability, brand reputation"
+    },
+    {
+     "name": "The Discerning Upgrader",
+     "age": "35 to 55 years",
+     "profile": "An affluent buyer who already owns cookware and is upgrading to a premium, heritage brand that reflects their taste and standards.",
+     "goals": "Invest in cookware that lasts a lifetime. Own a brand with genuine pedigree and craftsmanship. Bring a sense of quality into the kitchen.",
+     "pains": "Most brands feel mass market and interchangeable. Little proof of craftsmanship or heritage to justify the price. Hard to separate true quality from marketing.",
+     "needs": "Brand heritage and story, craftsmanship and manufacturing proof, certifications, premium range guidance.",
+     "factors": "Heritage and legacy, craftsmanship, design, exclusivity, longevity"
+    },
+    {
+     "name": "The Health Conscious Home Cook",
+     "age": "28 to 40 years",
+     "profile": "A working professional or homemaker who cooks daily and prefers cookware that is safe, durable and easy to maintain.",
+     "goals": "Buy non toxic cookware for the family. Understand material differences before purchasing. Invest in long lasting cookware.",
+     "pains": "Doesn't know the difference between cast iron, triply, ceramic and enamel. Finds cookware specifications confusing. Unsure which cookware suits everyday cooking.",
+     "needs": "Material comparison, health benefits, care and cleaning guidance, easy to understand product recommendations.",
+     "factors": "Health and safety, ease of cleaning, durability, brand trust, product reviews"
+    }
+   ],
+   "ia": {
+    "body": "We reorganised the website into a clear, scalable hierarchy that simplifies product discovery, material education and purchase decisions.",
+    "items": [
+     {
+      "title": "Improve discoverability",
+      "body": "Organised products into clear collections with intuitive navigation and filtering."
+     },
+     {
+      "title": "Educate before purchase",
+      "body": "Introduced dedicated Material Science and Care & Cleaning pages to simplify complex information."
+     },
+     {
+      "title": "Simplify navigation",
+      "body": "Created a consistent hierarchy across all product experiences for faster exploration."
+     },
+     {
+      "title": "Build for scale",
+      "body": "Created a consistent hierarchy across all product experiences for faster exploration."
+     }
+    ]
+   },
+   "journey": {
+    "body": "We mapped the customer journey end to end to find decision barriers, reduce friction and create a seamless path from product discovery to purchase.",
+    "stages": [
+     {
+      "title": "Discover",
+      "body": "Help users easily find the right cookware collection."
+     },
+     {
+      "title": "Learn",
+      "body": "Educate users about materials, health benefits and product features."
+     },
+     {
+      "title": "Evaluate",
+      "body": "Enable comparisons through specifications, certifications and social proof."
+     },
+     {
+      "title": "Purchase",
+      "body": "Create a frictionless path to checkout with confidence."
+     }
+    ]
+   },
+   "solutions": {
+    "intro": "Each screen is annotated to the element doing the work, and read through the two lenses a product designer has to hold at once: the user's doubt it removes, and the business outcome it's built to drive. This single template carries all four ranges.",
+    "items": [
+     {
+      "title": "Open with the product in motion, and one thing to do next.",
+      "problem": "A first time visitor formed no impression of quality and had no obvious next step, so the most expensive traffic bounced before it ever engaged.",
+      "solution": "A full bleed lifestyle video of seasoned iron searing in real use, with one positioning line (“Cast iron, made the old way. Built for the everyday”) and a single CTA."
+     },
+     {
+      "title": "We stopped selling cookware. We started selling the meal.",
+      "problem": "SKU names like “26cm Pre Seasoned Pan” forced buyers to decode specs, and “You are saving Rs.791” trained them to wait for discounts. That killed the premium feel and stalled discovery.",
+      "solution": "We rebuilt the cards around intent: the dish as the headline, value over discount, and “Add” became “Bring it Home.” Users find their pan by recognising their cooking, and the brand competes on how good it is, not how cheap."
+     },
+     {
+      "title": "Make the proof scannable.",
+      "problem": "The product's best arguments, heat retention, iron release and durability, were buried in flat spec lists nobody reads. The evidence existed; the hierarchy didn't.",
+      "solution": "A bento grid that surfaces the three or four claims that actually move a decision, each tied to a cooking benefit and weighted visually by importance."
+     },
+     {
+      "title": "Teach the material before asking for the sale.",
+      "problem": "Nothing explained why this material outperforms a regular pan. A user weighing cast iron against ceramic had no neutral place to understand the trade off, so the decision moved to Google, then to a competitor.",
+      "solution": "A numbered anatomy walkthrough on the page, feeding a dedicated Material Science deep dive that treats every range with equal depth."
+     },
+     {
+      "title": "Turn 115 years into a reason, not a footnote.",
+      "problem": "Tramontina's strongest differentiator, a century of manufacturing, exports to 120+ countries and its own foundry, was invisible. Without it, the brand read as a commodity, and premium pricing had nothing to stand on.",
+      "solution": "A “Built in Brazil since 1911” legacy band with real foundry footage and provenance, delivered through a consistent brand system (the T mark, the blue, the type) applied across every range."
+     },
+     {
+      "title": "Show the making to earn the trust.",
+      "problem": "Claims of quality without evidence read as marketing. The funnel proved it: interested users reached the cart but didn't buy, unconvinced the product was worth the price.",
+      "solution": "An “Art of Crafting” strip showing the real process, foundry, finishing and robotic testing, turning quality from a claim into something the buyer can see."
+     }
+    ]
+   },
+   "cta": {
+    "title": "Have a brand that deserves a better story?",
+    "body": "We help premium brands turn craft into conversion. Research led, honestly measured, built to scale."
+   },
+   "slug": "tramontina"
+  },
+  "media": {
+   "hero": {
+    "src": "/images/cases/tramontina/01.webp",
+    "w": 2560,
+    "h": 1159
+   },
+   "video": {
+    "src": "/videos/cases/tramontina-hero.mp4",
+    "poster": "/videos/cases/tramontina-hero.webp"
+   },
+   "logo": {
+    "src": "/images/cases/tramontina/logo.svg",
+    "w": 190,
+    "h": 48
+   },
+   "band": {
+    "src": "/videos/cases/tramontina-band.mp4",
+    "poster": "/videos/cases/tramontina-band.webp",
+    "w": 1240,
+    "h": 828
+   },
+   "challenge": {
+    "src": "/images/cases/tramontina/16.webp",
+    "w": 928,
+    "h": 1152
+   },
+   "showcase": {
+    "src": "/images/cases/tramontina/13.webp",
+    "w": 1152,
+    "h": 928
+   },
+   "problem": {
+    "src": "/images/cases/tramontina/02.webp",
+    "w": 1600,
+    "h": 1612
+   },
+   "research": {
+    "src": "/images/cases/tramontina/03.webp",
+    "w": 2560,
+    "h": 1105
+   },
+   "personas": [
+    {
+     "src": "/images/cases/tramontina/04.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "/images/cases/tramontina/05.webp",
+     "w": 1600,
+     "h": 2400
+    },
+    {
+     "src": "/images/cases/tramontina/17.webp",
+     "w": 1200,
+     "h": 1800
+    }
+   ],
+   "ia": {
+    "src": "/images/cases/tramontina/06.webp",
+    "w": 2000,
+    "h": 900
+   },
+   "solutions": [
+    [
+     {
+      "src": "/images/cases/tramontina/07.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/tramontina/08.webp",
+      "w": 1152,
+      "h": 928
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/tramontina/09.webp",
+      "w": 1264,
+      "h": 848
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/tramontina/10.webp",
+      "w": 1376,
+      "h": 768
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/tramontina/11.webp",
+      "w": 1600,
+      "h": 1986
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/tramontina/12.webp",
+      "w": 2000,
+      "h": 1493
+     }
+    ]
+   ],
+   "screens": [
+    {
+     "src": "/images/cases/tramontina/14.webp",
+     "w": 1440,
+     "h": 8590
+    },
+    {
+     "src": "/images/cases/tramontina/15.webp",
+     "w": 722,
+     "h": 15987
+    }
+   ]
+  }
+ },
+ "elixir": {
+  "slug": "elixir",
+  "content": {
+   "meta": {
+    "title": "Elixir Perfumery case study",
+    "description": "How we rebuilt Elixir Signature Scents as four brand worlds under one maison, with a scent concierge and a bespoke configurator, and tripled its conversion rate."
+   },
+   "client": "Elixir Signature Scents",
+   "sector": "Luxury niche perfumery",
+   "title": "3x conversion rate for an Indian niche perfume house",
+   "overview": "Elixir Signature Scents is a homegrown luxury perfume house with a bold ambition: to put India on the global niche perfumery map. Its catalogue is genuinely rare, but none of that reached the customer. The old site pushed four very different audiences through one undifferentiated storefront, had no storytelling to justify the price, and a broken information architecture that made a house of 30+ SKUs feel like a maze. The objective was to rebuild the whole digital experience as four distinct brand worlds under one maison: Elixir of the World, Aquilaria Luminoir, Hues, and the Art of Personalisation.",
+   "deliverables": "One maison rebuilt as four brand worlds on Shopify, with a scent concierge, an experience kit sampling flow and a bespoke fragrance configurator.",
+   "services": [
+    "UX research and persona mapping",
+    "Information architecture",
+    "Brand world art direction",
+    "Shopify development",
+    "Experience kit and sampling flow",
+    "Storytelling"
+   ],
+   "timeline": "8 weeks",
+   "metrics": [
+    {
+     "value": "3x",
+     "label": "Increase in conversion rate"
+    }
+   ],
+   "quote": "We deployed a scent concierge that greets every visitor, learns their mood and occasion, and narrows thirty plus parfums down to the two or three that actually fit. Discovery stopped being a maze, and browsing started turning into baskets.",
+   "problem": {
+    "business": [
+     {
+      "title": "Flattened brand architecture",
+      "body": "Four distinct worlds, collector grade, oud, Gen Z and bespoke, were forced into one storefront. A ₹25,000 parfum read the same as an entry scent. Nothing signalled the tier, the world, or who each range was for."
+     },
+     {
+      "title": "No storytelling layer",
+      "body": "The year long craft, the six origin stories, the piano wood coffret, the 24K gold: all invisible. Products were listed like commodities, so premium pricing had nothing to stand on."
+     },
+     {
+      "title": "Broken product discovery",
+      "body": "Poor IA sent a collector and a Gen Z buyer into the same funnel. There was no way to reach the right world, filter by scent, mood or occasion, or move through 30+ SKUs with confidence."
+     },
+     {
+      "title": "Personalisation left on the table",
+      "body": "The highest intent, highest margin product was a static page. The buyer with the strongest reason to purchase had no way to actually build anything."
+     },
+     {
+      "title": "Weak conversion infrastructure",
+      "body": "No trust signals, no concierge, no CRO, no mobile polish. High intent luxury traffic reached the site and left without a guide."
+     }
+    ],
+    "user": [
+     {
+      "title": "Which world is for me?",
+      "body": "No way to choose between the collector line, the oud house, the expressive range and bespoke."
+     },
+     {
+      "title": "Why does this cost ₹25,000?",
+      "body": "No visible craft, story or materials to justify an extrait grade price."
+     },
+     {
+      "title": "Will this actually smell like me?",
+      "body": "No scent guidance, no mood mapping, and no way to sample before committing."
+     },
+     {
+      "title": "Can I make it personal?",
+      "body": "Gifting and bespoke intent had no path to an order."
+     },
+     {
+      "title": "Is this a real luxury house?",
+      "body": "Missing provenance, expert validation and trust signals reduced purchase confidence."
+     },
+     {
+      "title": "How do I choose from 30+ scents?",
+      "body": "Decision paralysis, no concierge, no starting point."
+     }
+    ]
+   },
+   "process": [
+    {
+     "title": "Strategy",
+     "body": "Goals and approach, roadmap, brand world architecture and opportunities."
+    },
+    {
+     "title": "Research",
+     "body": "Pain points, insights, user personas for each world, category and competitor analysis, and user journeys."
+    },
+    {
+     "title": "Ideate",
+     "body": "Information architecture, user flows, configurator logic, low fidelity wireframes, brand tone for each world and mood boards."
+    },
+    {
+     "title": "Design",
+     "body": "High fidelity UI, design system, a visual identity for each of the four worlds, clickable prototypes, the bespoke configurator and the AI concierge flow."
+    }
+   ],
+   "research": "We researched each of the four audiences Elixir serves: their motivations, price sensitivity, scent vocabulary, and the doubts that stall a luxury purchase. One maison speaks to a serious collector and a Gen Z first timer, so the research had to hold several, sometimes opposite, buyer mindsets at once, and shape a system where each finds their own door.",
+   "personas": [
+    {
+     "name": "The Collector Connoisseur, Elixir of the World",
+     "age": "38 to 55 years",
+     "profile": "A serious fragrance collector or ultra HNI who already owns niche houses (Amouage, Roja, Xerjoff). Buys for the story and the object as much as the scent. Fragrance is a display of taste.",
+     "goals": "Own rare, story led parfums, add a credible Indian niche house to the shelf, and acquire pieces worth displaying and gifting.",
+     "pains": "Most Indian brands feel mass market, it is hard to separate real craft from marketing, and there is no proof of rarity or provenance online.",
+     "needs": "The story behind each scent, the craft detail (coffret, crystal cap, silk scarf, gold plaque), provenance, and an object that feels collectible.",
+     "factors": "Rarity, story, craftsmanship, packaging as art, brand prestige."
+    },
+    {
+     "name": "The Oud Purist, Aquilaria Luminoir",
+     "age": "32 to 50 years",
+     "profile": "Deeply appreciates oud and is often exposed to the Middle East. Values depth, longevity and heritage. Reads the notes and cares about sourcing.",
+     "goals": "Find serious, undiluted oud, explore its facets (leather, amber, sandalwood), and secure a signature oud for presence.",
+     "pains": "\"Oud\" is everywhere and mostly synthetic, there is no way to judge quality online, no education on facets, and no way to sample before spending ₹17,500.",
+     "needs": "The sourcing story (the Aquilaria tree, Indian heritage), facet by facet guidance, expert validation, and an experience kit to sample.",
+     "factors": "Ingredient quality, longevity and sillage, heritage narrative, expert credibility."
+    },
+    {
+     "name": "The Expressive Explorer, Hues (Gen Z)",
+     "age": "19 to 28 years",
+     "profile": "Gen Z or a young professional. Scent is identity and content. Wants something that looks and feels like them, shareable and distinctive.",
+     "goals": "A scent that matches a mood or persona, something colourful and photogenic, and a way into luxury without a full collector spend.",
+     "pains": "Legacy luxury feels stuffy and \"not them\", it is hard to pick a vibe, and they want the gold flecked, Instagrammable option.",
+     "needs": "Persona and mood led navigation, a bold visual identity, the 24K gold story up front, shareability, and an easy way into the house.",
+     "factors": "Self expression, aesthetics and shareability, mood fit, accessibility, novelty."
+    },
+    {
+     "name": "The Meaningful Gifter, Art of Personalisation",
+     "age": "26 to 45 years",
+     "profile": "Buying for a partner, a milestone or a corporate gift. Wants the gift to feel one of one and thoughtful.",
+     "goals": "Create a bespoke fragrance with a name and an engraved message, as a single or couple set, and make an occasion unforgettable.",
+     "pains": "Off the shelf gifts feel generic, personalisation elsewhere is shallow, and they are unsure which scent suits the recipient.",
+     "needs": "A guided configurator (box, bottle, scent, message), a scent recommendation, premium unboxing, and confidence the gift will land.",
+     "factors": "Depth of personalisation, emotional meaning, presentation, guided recommendation, occasion fit."
+    }
+   ],
+   "ia": {
+    "body": "We reorganised the maison into a clear, scalable hierarchy that lets each audience find its own world, understand the craft, and move to purchase without friction.",
+    "items": [
+     {
+      "title": "Four worlds, four doors",
+      "body": "The home page becomes a gateway that routes each visitor into a distinct collection world, each with its own art direction and tone."
+     },
+     {
+      "title": "Story before price",
+      "body": "Every premium SKU is wrapped in its origin story and craft breakdown before the buy decision, so the price is understood, not questioned."
+     },
+     {
+      "title": "Guided discovery",
+      "body": "Scent, mood and occasion navigation plus an AI concierge turn a catalogue of 30+ SKUs into a guided path."
+     },
+     {
+      "title": "Bespoke as a first class product",
+      "body": "The Art of Personalisation configurator is built as a full product flow, not a static page: a real path to a one of one order."
+     }
+    ]
+   },
+   "journey": {
+    "body": "We mapped the journey from first visit to purchase to remove the doubts that stall a luxury purchase, and to create a confident path from arrival to acquisition.",
+    "stages": [
+     {
+      "title": "Discover",
+      "body": "Help each visitor land in the right world for them."
+     },
+     {
+      "title": "Immerse",
+      "body": "Tell the story and reveal the craft that earns the price."
+     },
+     {
+      "title": "Personalise",
+      "body": "Guide scent selection, or let them build a bespoke piece."
+     },
+     {
+      "title": "Acquire",
+      "body": "A smooth, trust backed checkout with concierge support on hand."
+     }
+    ]
+   },
+   "solutions": {
+    "intro": "Each screen is annotated to the element doing the work, and read through the two lenses a product designer has to hold at once: the user's doubt it removes, and the business outcome it is built to drive.",
+    "items": [
+     {
+      "title": "One home page. Four doorways.",
+      "problem": "The old site pushed a collector, an oud purist and a Gen Z buyer through the same undifferentiated storefront. No one felt spoken to, and the most valuable visitors left first.",
+      "solution": "A gateway home page that routes into four distinct worlds, each with its own art direction. Every visitor chooses the experience built for them, and the site finally reflects the range of the house."
+     },
+     {
+      "title": "Sell the story, not the SKU.",
+      "problem": "A ₹25,000 parfum was presented like a commodity listing. The year long craft, the six stories, the piano wood coffret: all invisible. High intent traffic stalled at the product because nothing justified the price.",
+      "solution": "Every Elixir of the World product opens with its story, then walks through the craft: crystal cap, Natasha Tyagi silk scarf, gold plated plaque, suede wrapped bottle. A price becomes a justified acquisition."
+     },
+     {
+      "title": "Make oud legible.",
+      "problem": "\"Oud\" online is noise. Buyers cannot tell serious from synthetic, and had no way to judge ₹17,500 of depth before buying.",
+      "solution": "Aquilaria pages lead with sourcing (the Aquilaria tree, India's heritage) and map each facet, leather, amber and sandalwood, so buyers understand exactly what they are paying for, backed by an expert review video."
+     },
+     {
+      "title": "Turn personalisation into a product.",
+      "problem": "The bespoke offering, highest intent and highest margin, was a static page. The buyer with the strongest reason to purchase had no way to actually build anything.",
+      "solution": "A four step configurator: choose the box (single or couple), design the bottle (name and initials), choose the scent, engrave the message. Gifting intent becomes a completed, one of one order."
+     },
+     {
+      "title": "Let the young ones play.",
+      "problem": "A legacy luxury tone alienated the exact Gen Z buyer Hues was built for. Its 24K gold, colour led personality was buried under the same formal template as the collector lines.",
+      "solution": "Hues gets its own expressive, persona led world: \"EAU YEAH\", mood mapped scents, and the floating gold story front and centre. A way into the house that feels like the buyer, and is built to be shared."
+     },
+     {
+      "title": "Rebuilt for the way luxury converts.",
+      "problem": "The old funnel leaked: weak cards, unclear CTAs, no sampling path, no mobile polish. Intent never turned into orders.",
+      "solution": "CRO across the board: intent led product cards, experience kit entry points, a cleaner checkout, and mobile first craft. The same catalogue, rebuilt to close."
+     }
+    ]
+   },
+   "cta": {
+    "title": "Have a brand that deserves a better story?",
+    "body": "We help premium brands turn craft into conversion. Research led, honestly measured, built to scale."
+   },
+   "slug": "elixir"
+  },
+  "media": {
+   "hero": {
+    "src": "/images/cases/elixir/01.webp",
+    "w": 2560,
+    "h": 1456
+   },
+   "video": {
+    "src": "/videos/cases/elixir-hero.mp4",
+    "poster": "/videos/cases/elixir-hero.webp"
+   },
+   "logo": {
+    "src": "/images/cases/elixir/logo.webp",
+    "w": 408,
+    "h": 142
+   },
+   "band": {
+    "src": "/videos/cases/elixir-band.mp4",
+    "poster": "/videos/cases/elixir-band.webp",
+    "w": 960,
+    "h": 540
+   },
+   "challenge": {
+    "src": "/images/cases/elixir/03.webp",
+    "w": 928,
+    "h": 1152
+   },
+   "showcase": {
+    "src": "/images/cases/elixir/16.webp",
+    "w": 1200,
+    "h": 896
+   },
+   "problem": {
+    "src": "/images/cases/elixir/02.webp",
+    "w": 1024,
+    "h": 1024
+   },
+   "research": {
+    "src": "/images/cases/elixir/04.webp",
+    "w": 2560,
+    "h": 1105
+   },
+   "personas": [
+    {
+     "src": "/images/cases/elixir/05.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    {
+     "src": "/images/cases/elixir/06.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    {
+     "src": "/images/cases/elixir/07.webp",
+     "w": 1200,
+     "h": 1801
+    },
+    {
+     "src": "/images/cases/elixir/08.webp",
+     "w": 1200,
+     "h": 1800
+    }
+   ],
+   "solutions": [
+    [
+     {
+      "src": "/images/cases/elixir/10.webp",
+      "w": 928,
+      "h": 1152
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/elixir/11.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/elixir/12.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/elixir/13.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/elixir/14.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/elixir/15.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ]
+   ],
+   "screens": [
+    {
+     "src": "/images/cases/elixir/17.webp",
+     "w": 1440,
+     "h": 5420
+    },
+    {
+     "src": "/images/cases/elixir/18.webp",
+     "w": 244,
+     "h": 3122
+    }
+   ]
+  }
+ },
+ "syrma-johari": {
+  "slug": "syrma-johari",
+  "content": {
+   "meta": {
+    "title": "Syrma Johari case study",
+    "description": "How we rebuilt Syrma Johari MedTech's website, 60 pages with a design system, seven CMS engines and a native AI assistant, and lifted inbound leads by about 200%."
+   },
+   "client": "Syrma Johari MedTech",
+   "sector": "MedTech CDMO",
+   "title": "About 200% more inbound leads for a global MedTech manufacturer",
+   "overview": "Syrma Johari MedTech is one of the region's leading end to end MedTech partners: a CDMO covering design, engineering, contract manufacturing and regulatory compliance. It runs sixteen production sites, four design and innovation centres and 2.1 million square feet of manufacturing space, serving global OEMs across the US, EU and India. Its website told a different story. A dated, text first WordPress build that read like a blog brought in two to three leads and gave a global manufacturer the web presence of a local vendor. Our brief was to rebuild the whole platform: information architecture, design system, sixty pages, custom development, a real content engine and an AI concierge, all built to match the company's global standing and to convert.",
+   "deliverables": "A unified platform across five pillars (Capabilities, Market Segments, Technologies, Resources and Company), built on a reusable component system and a content engine the team can grow without a developer. Sixty pages designed and developed end to end.",
+   "services": [
+    "UX research",
+    "Information architecture",
+    "UI/UX design",
+    "Custom WordPress development",
+    "Mobile first design",
+    "Mega menu engineering",
+    "CMS architecture",
+    "Native AI assistant",
+    "CRO and HubSpot integration"
+   ],
+   "timeline": "12 weeks",
+   "metrics": [
+    {
+     "value": "~200%",
+     "label": "Increase in inbound leads"
+    }
+   ],
+   "quote": "",
+   "problem": {
+    "business": [
+     {
+      "title": "Static experience, broken architecture",
+      "body": "No motion, no modern interaction, and an information architecture that made it hard to understand what the company did or to find what mattered to you."
+     },
+     {
+      "title": "Fragmented, inconsistent design",
+      "body": "Pages were built in bits and pieces. With no shared system for type, colour, spacing or components, the site never read as one brand."
+     },
+     {
+      "title": "Dated, blog like experience",
+      "body": "The build looked like an older WordPress site: text first and template driven, with none of the polish a global manufacturer's buyers expect."
+     },
+     {
+      "title": "Underperforming lead engine",
+      "body": "A global scale CDMO was generating just two to three leads. The site captured, qualified and converted almost none of the OEM traffic it received."
+     },
+     {
+      "title": "No visual hierarchy",
+      "body": "Wall to wall text with no weighting. Nothing guided the eye, every message competed with every other, so none of them landed."
+     }
+    ],
+    "user": [
+     {
+      "title": "What do they actually do?",
+      "body": "Capabilities were scattered across text pages with no structure, so a buyer couldn't quickly grasp the full scope of design, manufacturing and compliance."
+     },
+     {
+      "title": "Can I trust them at this scale?",
+      "body": "Proof of a global, regulated manufacturer, from sites and certifications to awards and case studies, was buried in paragraphs instead of shown."
+     },
+     {
+      "title": "Where's what's relevant to me?",
+      "body": "A diagnostics OEM and an aesthetics OEM saw the same undifferentiated site, with no segment or technology paths to their own use case."
+     },
+     {
+      "title": "Is this a serious global partner?",
+      "body": "The dated interface undercut the company's real standing and made a 2.1 million square foot manufacturer look smaller than it is."
+     },
+     {
+      "title": "A CMS for blogs and nothing else",
+      "body": "One CMS powered the blog. News and events, case studies, whitepapers, webinars, thought leadership and media had no structured home. Each was a manual, hard coded page that couldn't scale."
+     },
+     {
+      "title": "How do I even start a conversation?",
+      "body": "There was no clear, low friction path from interest to enquiry, so motivated buyers had nowhere obvious to convert."
+     }
+    ]
+   },
+   "process": [
+    {
+     "title": "Strategy",
+     "body": "Goals and approach, audit findings, opportunity mapping and the scalability limits of the WordPress environment."
+    },
+    {
+     "title": "Research",
+     "body": "A content audit of the existing site, competitor benchmarking against global MedTech CDMOs, buyer personas, the user journey and gaps in the information architecture."
+    },
+    {
+     "title": "Ideate",
+     "body": "Information architecture, category templates, a design system, high fidelity design across 60 pages, a reusable component library and clickable prototypes."
+    },
+    {
+     "title": "Design",
+     "body": "A custom WordPress build, reusable and editable components, the mega menu, seven CMS engines, a native AI assistant and a performance rebuild."
+    }
+   ],
+   "research": "We started with a full audit of the existing site and a benchmark against the world's leading MedTech CDMOs. We mapped how top contract manufacturers structure capability, segment and technology content, where they place trust signals, and exactly where Syrma Johari was losing buyers to clutter and confusion. Those findings set the architecture, the template strategy and the trust and conversion logic that runs through every page.",
+   "personas": [
+    {
+     "name": "The MedTech founder",
+     "age": "32 to 50 years",
+     "profile": "Runs an early or growth stage device company with a concept that needs an end to end partner.",
+     "goals": "Find one partner who can go from design to compliant, scalable manufacturing. Reduce program risk. Move fast.",
+     "pains": "Too many vendors and fragmented handoffs. No single owner of the journey. Program risk.",
+     "needs": "A clear picture of full lifecycle capability, proof of scale and an easy way to start a conversation.",
+     "factors": "End to end ownership, credibility, speed to market, trust."
+    },
+    {
+     "name": "The VP of R&D / Engineering",
+     "age": "30 to 60 years",
+     "profile": "Evaluating the depth and rigour of the engineering team.",
+     "goals": "Confirm multidisciplinary capability across hardware, firmware, software and systems, and a disciplined design transfer process.",
+     "pains": "Partners who can design but can't manufacture at quality. Weak test infrastructure. Gaps at design transfer.",
+     "needs": "Evidence of labs and test setups, a systems engineering approach and class I to III experience.",
+     "factors": "Technical depth, verification and validation rigour, manufacturability."
+    },
+    {
+     "name": "The Head of Quality & Regulatory (QARA)",
+     "age": "40 to 70 years",
+     "profile": "Owns audit readiness and global submissions.",
+     "goals": "Confirm the partner can carry the regulatory load and stay audit ready across markets.",
+     "pains": "Last mile compliance surprises. Quality bolted on late instead of designed in.",
+     "needs": "ISO 13485 evidence, global regulatory alignment and integrated QARA from day one.",
+     "factors": "Compliance track record, documentation discipline, risk management."
+    }
+   ],
+   "ia": {
+    "body": "We reorganised sixty pages into a clear, scalable hierarchy that lets any buyer find their path in a single move, and gave every category its own visual family.",
+    "items": [
+     {
+      "title": "Structure the full scope",
+      "body": "Five clear pillars, so a buyer can grasp what the company does and go straight to what matters to them."
+     },
+     {
+      "title": "Template by category",
+      "body": "A dedicated template per category. Every Capabilities page shares one logic; so does every page inside Segments and Technologies."
+     },
+     {
+      "title": "Educate and convert on every page",
+      "body": "Every page carries capability, proof and a clear next step, so exploring always has a route to enquiry and never hits a dead end."
+     },
+     {
+      "title": "Build for scale",
+      "body": "Reusable, editable components and CMS driven content, so the team can grow the site with new pages, resources and authors without touching code."
+     }
+    ]
+   },
+   "journey": {
+    "body": "We mapped the buyer's path from first impression to enquiry, then removed friction at every step.",
+    "stages": [
+     {
+      "title": "Discover",
+      "body": "Land and immediately understand what Syrma Johari does and at what scale."
+     },
+     {
+      "title": "Understand",
+      "body": "Navigate by capability, segment or technology straight to the relevant expertise."
+     },
+     {
+      "title": "Evaluate",
+      "body": "Read the proof: case studies, certifications, awards and test infrastructure, shown, not buried."
+     },
+     {
+      "title": "Engage",
+      "body": "Convert through low friction forms and an AI concierge that answers on the spot and books the call."
+     }
+    ]
+   },
+   "solutions": {
+    "intro": "Each decision answers two questions at once: which buyer doubt does it remove, and which business outcome is it built to drive? One system of templates and components carries all sixty pages.",
+    "items": [
+     {
+      "title": "Open with scale, not paragraphs",
+      "problem": "A global manufacturer opened on walls of text. A first time OEM visitor formed no impression of scale and had no obvious next step, so the most valuable traffic left before it engaged.",
+      "solution": "A motion led hero that leads with the one line that matters, \"Accelerating Medical Device Innovation, Concept to Scalable Manufacturing\", backed by the numbers that prove it (16 production sites, 4 design centres, 2.1M sq ft) and a single, clear call to action."
+     },
+     {
+      "title": "Give every category one family",
+      "problem": "Capability pages were built in bits and pieces. A buyer reading Design & Engineering couldn't tell it belonged to the same company as Manufacturing or Compliance.",
+      "solution": "A dedicated template per category. Every Capabilities page shares the same rhythm: hero, intro, proof stats, integrated capabilities, labs and infrastructure, case studies, CTA. The whole set reads as one system and buyers always know where they are."
+     },
+     {
+      "title": "Weight the page so the eye knows where to go",
+      "problem": "With no hierarchy, every element carried the same weight. Nothing led, so buyers skimmed past the arguments that actually convert.",
+      "solution": "A grid and type system that ranks each block by importance: proof surfaced, capability claims tied to outcomes, supporting detail stepped down. It comes to life through gradients, glassmorphism and bento layouts drawn from the same brand palette."
+     },
+     {
+      "title": "Make the proof scannable",
+      "problem": "The strongest arguments, 250+ devices designed, class I to III experience and global OEM partnerships, sat inside paragraphs nobody reads.",
+      "solution": "Proof pulled out into scannable stat cards at the top of every capability page, so a buyer sees the evidence before the pitch."
+     },
+     {
+      "title": "Give each buyer their own path",
+      "problem": "A diagnostics OEM and an aesthetics OEM saw the same undifferentiated site, with no route to their own use case.",
+      "solution": "Two new ways to navigate, Market Segments and Technologies, each with its own template, so every buyer reaches content built for their exact application, from Microfluidics to Radiofrequency to Critical Care."
+     },
+     {
+      "title": "Turn the resource library into a system",
+      "problem": "Only the blog had a CMS. Case studies, news and events, whitepapers, webinars, thought leadership and videos were manual pages that couldn't scale and never stayed consistent.",
+      "solution": "Seven custom CMS engines, each with reading time, scalable cards and WYSIWYG content, built on a two way taxonomy of content type and author. One article can live in several categories and carry a dynamic author and co author."
+     },
+     {
+      "title": "Design the reading experience, not just the article",
+      "problem": "Long form content was a single column of text with no way to navigate it or convert while reading.",
+      "solution": "A two column reading layout: the article on the left, and a sticky rail on the right with a get in touch banner, related articles and a live table of contents. Every read stays oriented and one click from enquiry."
+     },
+     {
+      "title": "Let case studies work across the site",
+      "problem": "A case study proving a capability couldn't be shown on the capability page it supported.",
+      "solution": "A cross posting model that surfaces any case study on the relevant capability, segment or technology page, so proof appears exactly where the argument is being made."
+     },
+     {
+      "title": "Put a concierge on the site",
+      "problem": "Buyers arriving after hours, or with one specific question, had no immediate way to get an answer or start a conversation.",
+      "solution": "Sygma AI, a native voice and chat assistant trained on Syrma Johari's own data, answers questions about the company and books a consultation on the spot. A front desk that never closes, built into the page."
+     }
+    ]
+   },
+   "cta": {
+    "title": "Running a global business on a website that looks local?",
+    "body": "We rebuild MedTech and B2B platforms from the architecture up: design system, custom development, a real content engine and on site AI, all built to convert."
+   },
+   "slug": "syrma-johari"
+  },
+  "media": {
+   "hero": {
+    "src": "/images/cases/syrma-johari/01.webp",
+    "w": 1440,
+    "h": 810
+   },
+   "video": {
+    "src": "/videos/cases/syrma-johari-hero.mp4",
+    "poster": "/videos/cases/syrma-johari-hero.webp"
+   },
+   "logo": {
+    "src": "/images/cases/syrma-johari/logo.svg",
+    "w": 196,
+    "h": 50
+   },
+   "band": {
+    "src": "/videos/cases/syrma-johari-band.mp4",
+    "poster": "/videos/cases/syrma-johari-band.webp",
+    "w": 1280,
+    "h": 466
+   },
+   "challenge": {
+    "src": "/images/cases/syrma-johari/03.webp",
+    "w": 928,
+    "h": 1152
+   },
+   "showcase": {
+    "src": "/images/cases/syrma-johari/18.webp",
+    "w": 1200,
+    "h": 896
+   },
+   "problem": {
+    "src": "/images/cases/syrma-johari/02.webp",
+    "w": 1024,
+    "h": 1024
+   },
+   "research": {
+    "src": "/images/cases/syrma-johari/04.webp",
+    "w": 2560,
+    "h": 1105
+   },
+   "personas": [
+    {
+     "src": "/images/cases/syrma-johari/05.webp",
+     "w": 2560,
+     "h": 3840
+    },
+    {
+     "src": "/images/cases/syrma-johari/06.webp",
+     "w": 2560,
+     "h": 1709
+    },
+    {
+     "src": "/images/cases/syrma-johari/07.webp",
+     "w": 2560,
+     "h": 3840
+    }
+   ],
+   "solutions": [
+    [
+     {
+      "src": "/images/cases/syrma-johari/11.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/09.webp",
+      "w": 928,
+      "h": 1152
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/10.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/13.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/12.webp",
+      "w": 928,
+      "h": 1152
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/14.webp",
+      "w": 1024,
+      "h": 1024
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/15.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/16.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ],
+    [
+     {
+      "src": "/images/cases/syrma-johari/17.webp",
+      "w": 1200,
+      "h": 896
+     }
+    ]
+   ],
+   "screens": [
+    {
+     "src": "/images/cases/syrma-johari/19.webp",
+     "w": 1440,
+     "h": 9716
+    },
+    {
+     "src": "/images/cases/syrma-johari/20.webp",
+     "w": 244,
+     "h": 9308
+    }
+   ]
+  }
+ }
+}

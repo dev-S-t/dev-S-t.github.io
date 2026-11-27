@@ -183,7 +183,7 @@ main { position: relative; z-index: 1; }
 .pj:hover .pj-img-r, .pj:focus-visible .pj-img-r { transform: rotate(16deg) translate(44px, -44px); }
 .pj:hover .pj-img-m, .pj:focus-visible .pj-img-m { transform: translateY(-34px) rotate(-2deg); }
 .pj:hover .pj-card, .pj:focus-visible .pj-card { filter: drop-shadow(0 18px 30px rgba(0,0,0,.16)); }
-.pj:hover .pj-more, .pj:focus-visible .pj-more { opacity: 1; transform: none; }
+.pj:hover .pj-more, .pj:focus-visible .pj-more, .pj:focus-within .pj-more { opacity: 1; transform: none; }
 
 /* 4. about: the photo card is tilted; it straightens under the pointer */
 .dz-about { display: grid; grid-template-columns: auto minmax(0, 560px); justify-content: center; align-items: center; gap: 96px; padding: 140px var(--gut) 160px; background: linear-gradient(var(--bg), var(--soft) 30%); }
@@ -298,6 +298,10 @@ html:not(.js) .kit .helper { position: relative; opacity: 1; margin-top: 24px; }
 .dz-step h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 .dz-step p { font-size: 14px; color: var(--mute); max-width: 26em; }
 html:not(.js) .dz-step { opacity: 1; }
+
+.pj-link { display: inline-flex; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+.pj-link span { transition: transform .4s var(--spring); }
+.pj-link:hover span, .pj-link:focus-visible span { transform: translateX(4px); }
 
 /* 7. experience: the period stays, the roles pass. Only the role you are reading is at full strength (one thing at a
    time: less to scan, Hick); the line from the period to it says which is which without a legend. */

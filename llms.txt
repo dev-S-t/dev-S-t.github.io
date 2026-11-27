@@ -5,6 +5,9 @@
 ## Loops
 - [AI loop](https://human-in-loop.dev/ai/): kept by Sahil Tomar (dev-S-t), AI Solutions Engineer. Markdown: https://human-in-loop.dev/ai.md. Everything below this section belongs to the AI loop.
 - [Design loop](https://human-in-loop.dev/design/): kept by Abhishek Sharma, product designer who also builds. Markdown: https://human-in-loop.dev/design.md
+  - [Tramontina case study](https://human-in-loop.dev/design/work/tramontina/): a 3x increase in conversion rate for a premium cookware house in India. Markdown: https://human-in-loop.dev/design/work/tramontina.md
+  - [Elixir case study](https://human-in-loop.dev/design/work/elixir/): 3x conversion rate for an Indian niche perfume house. Markdown: https://human-in-loop.dev/design/work/elixir.md
+  - [Syrma Johari case study](https://human-in-loop.dev/design/work/syrma-johari/): about 200% more inbound leads for a global MedTech manufacturer. Markdown: https://human-in-loop.dev/design/work/syrma-johari.md
 - [Landing page in Markdown](https://human-in-loop.dev/index.md)
 - [About us](https://human-in-loop.dev/about/): the studio and the two people who keep its loops. Markdown: https://human-in-loop.dev/about.md
 

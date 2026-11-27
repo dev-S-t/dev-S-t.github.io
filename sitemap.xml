@@ -126,6 +126,21 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://human-in-loop.dev/design/work/tramontina/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://human-in-loop.dev/design/work/elixir/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://human-in-loop.dev/design/work/syrma-johari/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://human-in-loop.dev/about/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>

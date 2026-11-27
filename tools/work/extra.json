@@ -1,0 +1,57 @@
+{
+  "_note": "What the Fragment case files do not have. role and season are Abhishek's (from the Design loop's Experience). Every text marked draft is Claude's first draft for Abhishek to rewrite: my_role, gain, loss. Elixir's role and season are still to come from him.",
+  "order": ["tramontina", "elixir", "syrma-johari"],
+  "tramontina": {
+    "role": "Product Designer & Client POC",
+    "season": "Summer 2026",
+    "duration": "8 weeks",
+    "my_role": [
+      "I was the product designer on Tramontina and the client's point of contact. I ran the research, shaped the information architecture and designed the experience end to end, from the home page to the Material Science and Care & Cleaning pages.",
+      "Being the point of contact meant every decision went to Tramontina's team with its reason attached, and came back the same week."
+    ],
+    "gain": [
+      ["Conversion", "Teaching the material before the sale turns visitors who are still researching into buyers, on the site instead of on Google."],
+      ["Retention", "Care and cleaning guidance keeps a pan performing for years, and a pan that lasts is the reason a buyer comes back for the next range."],
+      ["Revenue", "Selling value over discount protects the premium price on every order, across all four ranges."]
+    ],
+    "loss": [
+      ["User churn", "A buyer who can't tell cast iron from ceramic settles the question somewhere else, and buys from whoever answered it."],
+      ["Revenue loss", "Discount-led cards keep training buyers to wait for the next sale, and the margin goes with it."],
+      ["Brand equity", "Without its 1911 foundry story, a 115-year-old house reads as one more pan in India."]
+    ]
+  },
+  "elixir": {
+    "role": "",
+    "season": "",
+    "duration": "8 weeks",
+    "my_role": [],
+    "gain": [
+      ["Conversion", "A concierge that narrows 30+ parfums to the two or three that fit turns browsing into baskets."],
+      ["Retention", "Four worlds give every buyer a home to return to, from a first Hues bottle to a collector's piece."],
+      ["Revenue", "The configurator turns the highest-margin product, bespoke, into real one-of-one orders."]
+    ],
+    "loss": [
+      ["User churn", "A collector and a Gen Z buyer pushed through one storefront both leave the moment it isn't for them."],
+      ["Revenue loss", "A ₹25,000 parfum with no story stalls on the product page, and high-intent traffic leaves without buying."],
+      ["Brand equity", "Listed like commodities, India's niche maison reads as one more mass-market label."]
+    ]
+  },
+  "syrma-johari": {
+    "role": "Lead Designer & Developer",
+    "season": "Winter 2026",
+    "duration": "16 weeks",
+    "my_role": [
+      "I led the design and built it. The research, the information architecture, a design system carried across sixty pages, and the custom WordPress build were mine, down to the mega menu and the CMS engines behind the resources."
+    ],
+    "gain": [
+      ["Conversion", "Proof up front and a concierge that books the call turn OEM visits into enquiries, well past two or three leads."],
+      ["Retention", "Seven CMS engines let the team keep publishing without a developer, so buyers have a reason to come back."],
+      ["Revenue", "Every segment and technology path brings the right OEM programme to the door, and one programme is years of manufacturing."]
+    ],
+    "loss": [
+      ["User churn", "An OEM buyer who can't find their segment in seconds moves on to the next CDMO on the list."],
+      ["Revenue loss", "Programmes worth years of manufacturing go to competitors whose sites made the case faster."],
+      ["Brand equity", "A 2.1 million square foot manufacturer keeps looking like a local vendor to global buyers."]
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+/* The Design loop's case studies: the chapter bar follows you, the films play only on screen, the personas are tabs,
+   the final screens scroll themselves under the pointer, and things arrive as you reach them. No library. Everything
+   readable is in the HTML; with scripts off or reduced motion the page reads as it is. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- the chapter bar: the white pill slides to the chapter you are in ---------- */
+  const bar = document.querySelector('.wk-chapters');
+  if (bar) {
+    const links = [...bar.querySelectorAll('a')], pill = bar.querySelector('.wk-pill');
+    const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+    const show = (i) => {
+      links.forEach((a, k) => a.classList.toggle('is-on', k === i));
+      if (i < 0) { pill.style.width = '0px'; return; }
+      const a = links[i];
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = `translateX(${a.offsetLeft - 5}px)`;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - 40, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    let cur = -1;
+    const pick = () => {
+      const y = innerHeight * 0.4;
+      let i = -1;
+      secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= y) i = k; });
+      if (i !== cur) { cur = i; show(i); }
+    };
+    addEventListener('scroll', pick, { passive: true });
+    addEventListener('resize', () => { cur = -2; pick(); });
+    pick();
+  }
+
+  /* ---------- films: load and play only while on screen; with reduced motion they stay as their poster ---------- */
+  const vids = [...document.querySelectorAll('.wk-video')];
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else v.pause();
+    }), { threshold: 0.15 });
+    vids.forEach((v) => io.observe(v));
+  }
+
+  /* ---------- personas: tabs, with arrow keys ---------- */
+  document.querySelectorAll('.wk-tabs').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const go = (t, focus) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => go(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); go(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+  });
+
+  /* ---------- the final screens: point at one and it scrolls to the bottom at reading pace; leave and it returns ---------- */
+  document.querySelectorAll('.wk-scroll').forEach((box) => {
+    const im = box.querySelector('img');
+    box.tabIndex = 0;
+    const run = (down) => {
+      const d = Math.max(0, im.offsetHeight - box.clientHeight);
+      const dur = down ? Math.min(14, Math.max(2, d / 700)) : Math.min(2.2, Math.max(.8, d / 4000));
+      im.style.setProperty('--dur', (reduce ? 0 : dur) + 's');
+      im.style.transform = down ? `translateY(${-d}px)` : '';
+    };
+    box.addEventListener('pointerenter', () => run(true));
+    box.addEventListener('pointerleave', () => run(false));
+    box.addEventListener('focus', () => run(true));
+    box.addEventListener('blur', () => run(false));
+  });
+
+  /* ---------- arrivals: headings, frames and the drawn lines come in as you reach them ---------- */
+  const rv = document.querySelectorAll('.wk-sec h2, .wk-sec .wk-two, .wk-frame, .wk-list li, .wk-asks li, .wk-sol-t, .wk-gl > div, .wk-metric, .wk-band-in, .wk-next-card, .wk-cta-t');
+  const lines = document.querySelectorAll('.wk-process, .wk-stages, .wk-spark');
+  if ('IntersectionObserver' in window) {
+    rv.forEach((el) => el.classList.add('wk-rv'));
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    rv.forEach((el) => io.observe(el));
+    lines.forEach((el) => io.observe(el));
+  } else lines.forEach((el) => el.classList.add('is-in'));
+
+  /* ---------- the line the cursor leaves, in his blue (as on the Design loop) ---------- */
+  const trail = document.querySelector('.dz-trail');
+  if (trail && fine && !reduce) {
+    const g = trail.getContext('2d'); let w = 0, h = 0, dpr = 1, running = false; const pts = [];
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; trail.width = w * dpr; trail.height = h * dpr; };
+    size(); addEventListener('resize', size);
+    const col = getComputedStyle(document.body).getPropertyValue('--blue').trim() || '#0080FF';
+    const loop = () => {
+      const now = performance.now();
+      while (pts.length && now - pts[0].t > 700) pts.shift();
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col;
+      for (let k = 1; k < pts.length; k++) {
+        const a = pts[k - 1], b = pts[k], life = 1 - (now - b.t) / 700;
+        g.globalAlpha = life * 0.55; g.lineWidth = 0.6 + life * 1.4;
+        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+      }
+      g.globalAlpha = 1;
+      if (pts.length) requestAnimationFrame(loop); else running = false;
+    };
+    addEventListener('pointermove', (e) => {
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (pts.length > 60) pts.shift();
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+  }
+})();

@@ -13,6 +13,8 @@ Blood, sweat, and tears were sacrificed.
 - **ASB Connect** (4 weeks, Fall 2025). Designed a feature to explore schools, hospitals, and places near a project, and a referral flow to invite friends, track them, and claim rewards. Role: UX & Interaction Designer.
 - **Tramontina** (8 weeks, Summer 2026). Designed and built the store for a global cookware brand, four landing pages, plus material and care pages built to scale across every category. Role: Product Designer & Client POC.
 
+Case studies: [Tramontina](https://human-in-loop.dev/design/work/tramontina.md), [Elixir](https://human-in-loop.dev/design/work/elixir.md), [Syrma Johari](https://human-in-loop.dev/design/work/syrma-johari.md).
+
 ## About
 I'm Abhishek, an Information Technology graduate with Honours who left the engineering track for product design and brought the engineer's brain along. [LinkedIn](https://www.linkedin.com/in/sharma-abhii/).
 
