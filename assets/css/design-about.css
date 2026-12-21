@@ -184,3 +184,18 @@ html.ba-3d, html.ba-3d body { height: 100%; overflow: hidden; overscroll-behavio
 .ba-hud .ba-trophies { order: -1; }
 .ba-toast { position: fixed; z-index: 45; left: 50%; top: 96px; transform: translateX(-50%); padding: 10px 18px; border: 1px solid var(--blue); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 14px; letter-spacing: 0; opacity: 0; pointer-events: none; }
 .ba-toast:empty { display: none; }
+
+/* the back button: one place, top left, one step back at a time (Jakob's law: back lives top left) */
+.ba-back { display: none; }
+.ba-3d .ba-back:not([hidden]) { display: inline-flex; align-items: center; gap: 10px; position: fixed; z-index: 31; left: 64px; top: 96px; padding: 11px 20px 11px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); color: var(--ink); font: 500 14px/1 "Outfit", system-ui, sans-serif; letter-spacing: 0; cursor: pointer; transition: background .3s, color .3s; }
+.ba-3d .ba-back:hover { background: var(--ink); color: var(--bg); }
+.ba-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.ba-back:hover svg { transform: translateX(-3px); }
+.ba-3d.ba-panel .ba-back { display: none; }
+
+/* a photo, seen whole */
+.ba-lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 72px 48px 48px; background: rgba(250, 249, 246, 0.94); cursor: zoom-out; }
+.ba-lightbox[hidden] { display: none; }
+.ba-lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; padding: 10px 10px 36px; background: #fff; box-shadow: 0 24px 60px rgba(40, 34, 20, .18); }
+.ba-lb-close { position: absolute; top: 24px; right: 64px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); color: var(--ink); font: 500 14px/1 "Outfit", system-ui, sans-serif; cursor: pointer; transition: background .3s, color .3s; }
+.ba-lb-close:hover { background: var(--ink); color: var(--bg); }
