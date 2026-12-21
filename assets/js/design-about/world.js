@@ -537,8 +537,22 @@ async function start() {
     p.state = 1;
     photoTex(p.src).then((t) => { if (!t) return; p.mat.uniforms.map.value = t; gsap.to(p.mat.uniforms.uOpacity, { value: 1, duration: 0.8 }); });
   });
-  for (const [side, z, text] of [[-1, 0.5, 'v1_final_FINAL_2.fig'], [1, 0.5, 'this wall is a placeholder'], [-1, END + 5, 'ship it. then fix it.'], [1, END + 5, 'Untitled-1 (Copy) (3)']]) {
+  for (const [side, z, text] of [[-1, END + 5, 'ship it. then fix it.'], [1, END + 5, 'Untitled-1 (Copy) (3)']]) {
     wallFrame(side, z, 1.2, 1.35, 2.75); wallText(side, z, 2.05, text, '400 56px Outfit', 0.24);
+  }
+  // loose photos on the walls by the entrance, not tied to a door; the quips are Claude's, for Abhishek's review
+  const wallPhotos = [
+    [-1, 0.5, '/assets/img/design/about/wall-1.webp', 750, 1000, 'Abhishek with Ansh Mehra at a design event', 'With Ansh Mehra', 'Stood still for once.'],
+    [1, 0.5, '/assets/img/design/about/wall-2.webp', 750, 1000, 'Abhishek, arms crossed, in front of the DesCon backdrop', 'DesCon', 'Arms crossed. Very designer.'],
+  ];
+  for (const [side, z, src, iw, ih, alt, name, quip] of wallPhotos) {
+    const a = iw / ih; let pw = 2.3, ph = pw / a; if (ph > 1.8) { ph = 1.8; pw = ph * a; }
+    const w = pw / 2 + 0.1, h = ph + 0.2, y0 = 2.0 - h / 2, { m, s } = wallFrame(side, z, w, y0, y0 + h);
+    const pm = photoMat(), mesh = plane(pm, pw, ph);
+    mesh.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; mesh.position.set(side * CW - side * 0.01, y0 + h / 2, z); corridor.add(mesh);
+    photos.push({ z, mat: pm, src, state: 0 });
+    const im = new Image(); im.src = src; im.alt = alt;
+    hits.corridor.push({ mesh, mats: [m], samples: s.samples(460), tip: { name, quip }, onClick: () => openPhoto(im) });
   }
   // the rooms: behind every door, a small room drawn in lines with one thing in it for what the door holds.
   // Lines hide nothing, so a room only shows while its door is open.
