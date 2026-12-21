@@ -1,6 +1,6 @@
 # Abhishek's About page: the plan
 
-Status: plan agreed 2026-12-21 (section 5). Waiting on the content from Abhishek before building.
+Status: 2026-12-21. Content approved (abhishek-about-content.md); phase 3 (the plain page) and phase 4 (the sketchbook front and the corridor, assets/js/design-about/world.js) built, for review. Next: the rooms behind each door, then the HUD, trophies and sound.
 
 ## 1. What itomdev.com actually does (studied 2026-12-21)
 

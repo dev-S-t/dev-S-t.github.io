@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>document.documentElement.classList.add('js')</script>
+  <script>
+    /* the 3D sketchbook only where it is comfortable: a wide screen, a mouse or trackpad, motion allowed.
+       Everyone else, and anyone who picks "Read it as a page", gets the plain page below. */
+    (function () {
+      var r = document.documentElement, mm = function (q) { return window.matchMedia && matchMedia(q).matches; };
+      if (mm('(min-width: 901px) and (hover: hover) and (pointer: fine)') && !mm('(prefers-reduced-motion: reduce)') && !/[?&]plain/.test(location.search)) {
+        r.classList.add('ba-can3d');
+        try { if (sessionStorage.getItem('ba-plain') === '1') return; } catch (e) {}
+        r.classList.add('ba-3d');
+      }
+    })();
+  </script>
   <title>About Abhishek Sharma: from an AR dragon to product design — the Design loop — human-in-loop.dev</title>
   <meta name="description" content="How Abhishek Sharma went from an AR dragon in the college mess to Smart India Hackathon finals, a UX hackathon win at IIT Delhi, a 200-student event, and product design at Fragment.">
   <meta name="theme-color" content="#FFFFFF">
@@ -53,18 +65,23 @@
   </script>
   <link rel="preload" href="/assets/fonts/local/canela-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="/assets/css/design.css">
   <link rel="stylesheet" href="/assets/css/work.css">
   <link rel="stylesheet" href="/assets/css/design-about.css">
   <link rel="stylesheet" href="/assets/css/foot.css">
   <script src="/assets/js/vendor/gsap.min.js" defer></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/assets/js/work.js" defer></script>
+  <script type="module" src="/assets/js/design-about/world.js"></script>
   <script src="/assets/js/foot.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 </head>
 <body class="dz wk ba">
   <a class="skip" href="#main">Skip to content</a>
+  <!-- shown only while the 3D world loads: a line drawing itself -->
+  <div class="ba-load" aria-hidden="true"><svg viewBox="0 0 240 60"><path pathLength="1" d="M6 40 C 40 10, 70 52, 104 30 S 160 8, 186 34 S 222 50, 234 22"/></svg><p data-by="claude">sharpening the pencils</p></div>
   <!--
     Abhishek's About page, phase 1 of experimental-assets/plans/abhishek-about.md: the whole story as plain text, so it
     reads with scripts off. The 3D sketchbook and corridor (three.js) come later as a layer over this page; each door
