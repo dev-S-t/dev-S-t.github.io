@@ -66,11 +66,9 @@ At the Smart India Hackathon, our team leader, Divy Sharma, was a designer. He i
 >
 > My Instagram, May 2025
 
-- Nov 2023: UX/UI Designer, Team Conatus
+Techno Conclave 2023
 
-1 photo on the page.
-
-## Techno Conclave 2023 (Event, Team Conatus, December 2023)
+December 2023
 
 Techno Conclave is the annual techfest of design, entrepreneurship and technology, run by Team Conatus at AKGEC. In 2023 it ran for five days: a workshop on 2 December, then seminars from 4 to 7 December in the CS/IT Seminar Hall.
 
@@ -82,12 +80,13 @@ The pass did more than we expected. It made check-in quicker, and a hole punch o
 
 Divy's full case study: Techno Conclave, by Divy Sharma. The design images here are from it.
 
+- Nov 2023: UX/UI Designer, Team Conatus
 - 200+: entries
 - 6: keynote sessions
 - 2: workshops
 - 20+: hours of learning
 
-17 photos on the page.
+18 photos on the page.
 
 ## IDE Bootcamp, the first time (Bootcamp, February 2024)
 
@@ -104,16 +103,6 @@ The presentation didn't go exactly as planned, but we learned a lot from the jud
 > My Instagram, February 2024
 
 1 photo on the page.
-
-## A call with Love Babbar (A call, 2024)
-
-I was very grateful for the chance to talk with Love Babbar bhaiya on a Google Meet. What stayed with me:
-
-- Keep learning from books and docs, and share what you learn in posts.
-- Reach out to professionals for guidance. Be patient, and say thank you.
-- Bring new technologies into your projects, such as generative AI in web development.
-- Polish your resume and practise speaking regularly.
-- Remember why you started.
 
 ## Vision (Workshop, Centre of Metaverse, May 2024)
 
