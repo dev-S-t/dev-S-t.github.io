@@ -102,7 +102,7 @@ The presentation didn't go exactly as planned, but we learned a lot from the jud
 >
 > My Instagram, February 2024
 
-1 photo on the page.
+8 photos on the page.
 
 ## Vision (Workshop, Centre of Metaverse, May 2024)
 
