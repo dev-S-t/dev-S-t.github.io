@@ -79,7 +79,7 @@ async function start() {
       float f = 1.0 - smoothstep(uNear, uFar, vD);
       gl_FragColor = vec4(mix(uA, uB, uMix), uOpacity * f);
     }`;
-  const lineMat = ({ opacity = 1, far = 60, draw = 0, color = INK, wob = 0.012 } = {}) => {
+  const lineMat = ({ opacity = 1, far = 60, draw = 0, color = INK, wob = 0.008 } = {}) => {
     const m = new T.ShaderMaterial({
       uniforms: { uTime: { value: 0 }, uWob: { value: wob }, uDraw: { value: draw }, uA: { value: color.clone() }, uB: { value: BLUE.clone() }, uMix: { value: 0 }, uOpacity: { value: opacity }, uNear: { value: far * 0.45 }, uFar: { value: far } },
       vertexShader: LINE_V, fragmentShader: LINE_F, transparent: true, depthWrite: false,
@@ -221,7 +221,7 @@ async function start() {
 
   /* ================================================================== the front: a sketchbook on a table */
   const front = new T.Scene();
-  const hits = { front: [], corridor: [] };   // things the pointer can find: { mesh, mats, samples, onHover, onClick, tip }
+  const hits = { front: [], corridor: [], room: [] };   // things the pointer can find: { mesh, mats, samples, onHover, onClick, tip }
   const W = 6.4, TH = 0.62, D = 8.6, CT = 0.07;
 
   // the table: its front edge, a back edge fading out, the grain
@@ -585,19 +585,134 @@ async function start() {
     }
     return o;
   };
-  const roomMats = [];
-  doors.forEach((d) => {
-    const g = new T.Group(); g.position.set(d.side * (CW + 1.8), 0, d.z); g.rotation.y = d.side < 0 ? Math.PI / 2 : -Math.PI / 2; corridor.add(g);
-    const r = new Sketch(), RD = 1.6, RW = 1.7;
-    r.poly([V(-RW, 0, -RD), V(RW, 0, -RD), V(RW, 0, RD + 0.2), V(-RW, 0, RD + 0.2)], true);
-    r.poly([V(-RW, CH, -RD), V(RW, CH, -RD), V(RW, CH, RD + 0.2), V(-RW, CH, RD + 0.2)], true);
-    for (const x of [-RW, RW]) r.line(V(x, 0, -RD), V(x, CH, -RD));
-    for (let x = -RW + 0.5; x < RW; x += 0.5) r.line(V(x, 0, -RD), V(x, 0, RD + 0.2));
-    const rm = lineMat({ far: 30, opacity: 0, draw: 1 }); g.add(r.build(rm, { passes: 1 }));
-    const om = lineMat({ far: 30, opacity: 0, draw: 1 }); const obj = thing(d.kind).build(om); obj.position.z = -0.4; g.add(obj);
-    d.room = [rm, om]; roomMats.push(rm, om);
-  });
-  const showRoom = (d, on) => d.room.forEach((m, i) => gsap.to(m.uniforms.uOpacity, { value: on ? (i ? 1 : 0.35) : 0, duration: on ? 0.9 : 0.4, delay: on ? 0.35 : 0 }));
+  // A room you walk into: the door's story is written on pages pinned to the back wall, its photos hang on the side
+  // walls in their own shape, and one drawn thing stands in the corner. Built the first time its door opens.
+  const DEP = 7.5, RW = 4;
+  const PAGE_W = 1000, PAGE_H = 1300, PM = 84;
+  const wrap = (x, text, maxW) => {
+    const words = text.split(/\s+/), lines = []; let line = '';
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    if (line) lines.push(line); return lines;
+  };
+  // the section's real text, in order, as blocks to set on paper
+  const blocksOf = (sec) => {
+    const out = [];
+    sec.querySelectorAll('.ba-door-n, h2, h3, p, li, blockquote, .ba-facts > div').forEach((el) => {
+      if (el.closest('.ba-photos, .wk-dotmark')) return;
+      const isFact = el.matches('.ba-facts > div');
+      if (el.tagName !== 'BLOCKQUOTE' && el.parentElement.closest('blockquote')) return;
+      if (!isFact && el.parentElement.closest('.ba-facts')) return;
+      if (el.matches('.ba-door-n')) out.push({ t: 'kick', a: el.firstChild.textContent.trim().toUpperCase(), b: el.querySelector('span')?.textContent.trim() || '' });
+      else if (el.tagName === 'H2') out.push({ t: 'title', a: el.textContent.trim() });
+      else if (el.tagName === 'H3') out.push({ t: 'sub', a: el.textContent.trim() });
+      else if (el.tagName === 'BLOCKQUOTE') out.push({ t: 'quote', a: el.querySelector('p')?.textContent.trim() || '', b: el.querySelector('cite')?.textContent.trim() || '' });
+      else if (el.matches('.ba-facts > div')) out.push({ t: 'fact', a: el.querySelector('dt').textContent.trim(), b: el.querySelector('dd').textContent.trim() });
+      else if (el.tagName === 'LI') out.push({ t: 'li', a: el.textContent.trim(), n: el.parentElement.tagName === 'OL' ? [...el.parentElement.children].indexOf(el) + 1 : 0 });
+      else if (el.tagName === 'P' && el.textContent.trim()) out.push({ t: 'p', a: el.textContent.trim(), mute: el.matches('.ba-team, .ba-see, .ba-when, .ba-story-end') });
+    });
+    return out;
+  };
+  const makePages = (sec) => {
+    const pages = []; let c, x, y;
+    const page = () => {
+      c = document.createElement('canvas'); c.width = PAGE_W; c.height = PAGE_H; x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, PAGE_W, PAGE_H); x.textBaseline = 'alphabetic'; y = PM; pages.push(c);
+    };
+    const room = (h) => { if (y + h > PAGE_H - PM) page(); };
+    const lines = (text, font, lh, color, indent = 0, gapAfter = 0) => {
+      x.font = font; for (const l of wrap(x, text, PAGE_W - PM * 2 - indent)) { room(lh); x.font = font; x.fillStyle = color; x.fillText(l, PM + indent, y + lh * 0.78); y += lh; }
+      y += gapAfter;
+    };
+    page();
+    for (const bl of blocksOf(sec)) {
+      if (bl.t === 'kick') { x.font = '500 22px Outfit'; x.letterSpacing = '3px'; x.fillStyle = '#1F1F1F'; x.fillText(bl.a, PM, y + 22); const w = x.measureText(bl.a).width; x.letterSpacing = '0px'; x.fillRect(PM + w + 18, y + 14, 56, 1.5); x.font = '400 24px Outfit'; x.fillStyle = '#6B6B6B'; x.fillText(bl.b, PM + w + 92, y + 22); y += 56; }
+      else if (bl.t === 'title') { room(200); lines(bl.a, '250 80px Canela, Georgia, serif', 86, '#1F1F1F', 0, 34); }
+      else if (bl.t === 'sub') { room(140); y += 18; lines(bl.a, '250 46px Canela, Georgia, serif', 54, '#1F1F1F', 0, 14); }
+      else if (bl.t === 'p') lines(bl.a, '300 30px Outfit', 47, bl.mute ? '#6B6B6B' : '#2B2B2B', 0, 22);
+      else if (bl.t === 'li') {
+        room(46); x.fillStyle = '#1F1F1F';
+        if (bl.n) { x.strokeStyle = bl.n ? '#1F1F1F' : '#0080FF'; x.lineWidth = 1.5; x.beginPath(); x.arc(PM + 14, y + 22, 14, 0, Math.PI * 2); x.stroke(); x.font = '400 16px Outfit'; x.textAlign = 'center'; x.fillText(String(bl.n), PM + 14, y + 28); x.textAlign = 'left'; }
+        else x.fillRect(PM, y + 23, 18, 1.5);
+        lines(bl.a, '300 28px Outfit', 44, '#2B2B2B', 46, 10);
+      } else if (bl.t === 'quote') {
+        y += 10; const y0 = y; lines(bl.a, '250 38px Canela, Georgia, serif', 48, '#1F1F1F', 30, 4); lines(bl.b, '400 21px Outfit', 32, '#6B6B6B', 30, 0);
+        x.fillStyle = '#0080FF'; x.fillRect(PM, Math.max(PM, y0), 2, y - Math.max(PM, y0)); y += 30;
+      } else if (bl.t === 'fact') {
+        room(120); x.fillStyle = '#1F1F1F'; x.fillRect(PM, y, PAGE_W - PM * 2, 1.5); y += 16;
+        lines(bl.a, '250 46px Canela, Georgia, serif', 54, '#1F1F1F', 0, 0); lines(bl.b, '300 24px Outfit', 34, '#6B6B6B', 0, 22);
+      }
+    }
+    if (pages.length > 1) pages.forEach((p, i) => { const q = p.getContext('2d'); q.font = '400 20px Outfit'; q.fillStyle = '#9A9A9A'; q.textAlign = 'right'; q.fillText((i + 1) + ' / ' + pages.length, PAGE_W - PM, PAGE_H - 44); });
+    return pages;
+  };
+
+  const rooms = new Map();
+  const buildRoom = (d) => {
+    if (rooms.has(d.k)) return rooms.get(d.k);
+    const th = -d.side * Math.PI / 2;
+    const g = new T.Group(); g.position.set(d.side * CW, 0, d.z); g.rotation.y = th; corridor.add(g);
+    const lineMats = [], planeMats = [], items = [];
+    const sk = new Sketch(), wd = 0.9;
+    // the box: floor, ceiling, the corners, the doorway in the front wall, planks
+    sk.poly([V(-RW, 0, 0), V(-RW, 0, -DEP), V(RW, 0, -DEP), V(RW, 0, 0)]).poly([V(-RW, CH, 0), V(-RW, CH, -DEP), V(RW, CH, -DEP), V(RW, CH, 0)]);
+    for (const xx of [-RW, RW]) sk.line(V(xx, 0, -DEP), V(xx, CH, -DEP)).line(V(xx, 0, 0), V(xx, CH, 0));
+    sk.line(V(-RW, 0, 0), V(-wd, 0, 0)).line(V(wd, 0, 0), V(RW, 0, 0)).line(V(-RW, CH, 0), V(RW, CH, 0));
+    sk.poly([V(-wd, 0, 0), V(-wd, 3, 0), V(wd, 3, 0), V(wd, 0, 0)]);
+    const lightSk = new Sketch();
+    for (let xx = -RW + 0.6; xx < RW; xx += 0.6) lightSk.line(V(xx, 0, 0), V(xx, 0, -DEP));
+    { const a = circle(V(0, CH - 0.45, -DEP / 2), 0.36, 'xz', 28), b2 = circle(V(0, CH - 0.22, -DEP / 2), 0.08, 'xz', 12); sk.line(V(0, CH, -DEP / 2), V(0, CH - 0.45, -DEP / 2)).poly(a); for (let k = 0; k < 28; k += 7) sk.line(a[k], b2[Math.round(k / 28 * 12)]); }
+    const boxMat = lineMat({ far: 40, opacity: 0, draw: 1 }), lightMat = lineMat({ far: 40, opacity: 0, draw: 1 });
+    g.add(sk.build(boxMat), lightSk.build(lightMat, { passes: 1 })); lineMats.push([boxMat, 1], [lightMat, 0.3]);
+    // one drawn thing in the near corner, for what this door is
+    const om = lineMat({ far: 40, opacity: 0, draw: 1 }), obj = thing(d.kind).build(om);
+    obj.position.set(RW - 1.0, 0, -DEP + 1.0); obj.rotation.y = -0.6; obj.scale.setScalar(0.7); g.add(obj); lineMats.push([om, 1]);
+    // a pinned item: a plane with a drawn frame round it; clicking it walks you up to it
+    const pin = (tex, w, h, pos, rotY, view, tip) => {
+      const m = photoMat(); m.uniforms.uFar.value = 40; m.uniforms.uNear.value = 18; if (tex) m.uniforms.map.value = tex;
+      const mesh = plane(m, w, h); mesh.position.copy(pos); mesh.rotation.y = rotY; g.add(mesh); planeMats.push([m, tex ? 1 : 0]);
+      const fs = new Sketch(), hw = w / 2 + 0.08, hh = h / 2 + 0.08;
+      fs.poly([V(-hw, -hh, 0), V(hw, -hh, 0), V(hw, hh, 0), V(-hw, hh, 0)], true);
+      const fm = lineMat({ far: 40, opacity: 0, draw: 1 }), fl = fs.build(fm, { passes: 1 }); fl.position.copy(pos); fl.rotation.y = rotY; g.add(fl); lineMats.push([fm, 1]);
+      g.updateMatrixWorld(true); fl.updateMatrixWorld(true);
+      const item = { mesh, mats: [fm], samples: fs.samples(300).map((p) => p.applyMatrix4(fl.matrixWorld)), tip, view, mat: m, onClick: () => lookAtItem(item) };
+      items.push(item); return item;
+    };
+    // the story, on pages along the back wall
+    const pages = makePages(d.sec), n = pages.length;
+    const pw0 = 1.75, gap = 0.35, sc = Math.min(1, (RW * 2 - 0.9) / (n * pw0 + (n - 1) * gap)), pw = pw0 * sc, ph = pw * PAGE_H / PAGE_W;
+    pages.forEach((cv, i) => {
+      const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+      const px = (i - (n - 1) / 2) * (pw + gap * sc), py = Math.max(ph / 2 + 0.35, 2.05);
+      pin(t, pw, ph, V(px, py, -DEP + 0.02), 0, { p: V(px, py, -DEP + 0.02 + ph * 1.2 + 0.3), y: 0 }, { name: 'Page ' + (i + 1) + (n > 1 ? ' of ' + n : ''), quip: 'Click to read it close up.' });
+    });
+    // the photos, in their own shape, on the side walls
+    const imgs = [...d.sec.querySelectorAll('.ba-photos img')];
+    const per = Math.max(1, Math.ceil(imgs.length / 2)), span = DEP - 2.4, step = span / per;
+    imgs.forEach((img, i) => {
+      const wall = i % 2 ? 1 : -1, j = Math.floor(i / 2), a = (+img.getAttribute('width') || 4) / (+img.getAttribute('height') || 3);
+      let w = Math.min(2.1, step - 0.45), h = w / a; if (h > 1.9) { h = 1.9; w = h * a; }
+      const zc = -1.6 - step * (j + 0.5), pos = V(wall * (RW - 0.02), 1.95, zc);
+      const it = pin(null, w, h, pos, -wall * Math.PI / 2, { p: V(wall * (RW - Math.max(h * 1.2, w * 0.75) - 0.2), 1.95, zc), y: -wall * Math.PI / 2 }, { name: img.getAttribute('alt'), quip: 'Click to look closer.' });
+      photoTex(img.getAttribute('src')).then((t) => { if (!t) return; it.mat.uniforms.map.value = t; const e = planeMats.find((q) => q[0] === it.mat); e[1] = 1; if (R.k === d.k) gsap.to(it.mat.uniforms.uOpacity, { value: 1, duration: 0.8 }); });
+    });
+    if (!imgs.length) for (const wall of [-1, 1]) { // no photos yet: a frame waiting for one
+      const zc = -DEP / 2, x0 = wall * (RW - 0.02), fs = new Sketch();
+      fs.poly([V(x0, 1.2, zc - 1), V(x0, 2.6, zc - 1), V(x0, 2.6, zc + 1), V(x0, 1.2, zc + 1)], true);
+      const fm = lineMat({ far: 40, opacity: 0, draw: 1 }); g.add(fs.build(fm, { passes: 1 })); lineMats.push([fm, 1]);
+      const tl = label(jokes[jk++ % jokes.length], '400 56px Outfit', 0.22, { far: 40 }); tl.mesh.position.set(x0 - wall * 0.01, 1.9, zc); tl.mesh.rotation.y = -wall * Math.PI / 2; g.add(tl.mesh); planeMats.push([tl.mat, 1]);
+    }
+    const r = { d, g, th, lineMats, planeMats, items };
+    rooms.set(d.k, r); return r;
+  };
+  const fadeRoom = (r, on, dur = 0.9) => {
+    r.lineMats.forEach(([m, o]) => gsap.to(m.uniforms.uOpacity, { value: on ? o : 0, duration: dur, overwrite: 'auto' }));
+    r.planeMats.forEach(([m, o]) => gsap.to(m.uniforms.uOpacity, { value: on ? o : 0, duration: dur, overwrite: 'auto' }));
+  };
+  const R = { k: -1, p: new T.Vector3(), pT: new T.Vector3(), yaw: 0, yawT: 0, rw: 0, focus: null, pull: 0 };
+  function lookAtItem(it) {
+    if (R.focus === it) { R.focus = null; return; }
+    R.focus = it; hover(null);
+  }
 
   // the years, painted on the floor where each one starts
   let lastYear = '';
@@ -628,17 +743,28 @@ async function start() {
 
   const hallDust = new Dust(corridor, 520, () => ({ x0: -CW + 0.2, x1: CW - 0.2, y0: 0.2, y1: CH - 0.3, z0: camera.position.z - 22, z1: camera.position.z + 1 }));
   const corridorMats = [hallMat, hallLightMat, endMat, code.mat, ...doors.flatMap((d) => d.mats), ...frameMats, ...endLeaves.map((l) => l.m)];
+  const corridorLines = [hallMat, hallLightMat, endMat, ...doors.flatMap((d) => d.mats.filter((m) => m.uniforms.uDraw)), ...doors.map((d) => d.arMat), ...frameMats.filter((m) => m.uniforms.uDraw), ...endLeaves.map((l) => l.m)];
+  const corridorPlanes = () => [code.mat, ...doors.flatMap((d) => d.mats.filter((m) => !m.uniforms.uDraw)), ...frameMats.filter((m) => !m.uniforms.uDraw), ...photos.filter((p) => p.mat.uniforms.map.value).map((p) => p.mat)];
+  corridorLines.forEach((m) => { m.userData.o = m.uniforms.uOpacity.value; });
+  const fadeCorridor = (on, dur = 0.9) => {
+    corridorLines.forEach((m) => gsap.to(m.uniforms.uOpacity, { value: on ? m.userData.o : 0, duration: dur, overwrite: 'auto' }));
+    corridorPlanes().forEach((m) => gsap.to(m.uniforms.uOpacity, { value: on ? 1 : 0, duration: dur, overwrite: 'auto' }));
+    gsap.to(hallDust.mat.uniforms.uOpacity, { value: on ? 0.4 : 0, duration: dur });
+  };
 
   /* ================================================================== the HUD and the HTML around the world */
   const hud = document.createElement('div');
   hud.className = 'ba-hud';
-  hud.innerHTML = '<p class="ba-hint" aria-live="polite"></p><div class="ba-hud-btns"><button type="button" class="ba-hud-btn" data-act="trophies" aria-expanded="false"></button><button type="button" class="ba-hud-btn" data-act="sound" aria-pressed="false">Sound off</button><button type="button" class="ba-hud-btn" data-act="book" hidden>Close the book</button><button type="button" class="ba-hud-btn" data-act="plain">Read it as a page</button></div><ul class="ba-trophies" hidden></ul>';
+  hud.innerHTML = '<p class="ba-hint" aria-live="polite"></p><div class="ba-hud-btns"><button type="button" class="ba-hud-btn" data-act="trophies" aria-expanded="false"></button><button type="button" class="ba-hud-btn" data-act="sound" aria-pressed="false">Sound off</button><button type="button" class="ba-hud-btn" data-act="text" hidden>Read it as text</button><button type="button" class="ba-hud-btn" data-act="out" hidden>Back to the corridor</button><button type="button" class="ba-hud-btn" data-act="book" hidden>Close the book</button><button type="button" class="ba-hud-btn" data-act="plain">Read it as a page</button></div><ul class="ba-trophies" hidden></ul>';
   document.body.appendChild(hud);
   const hint = hud.querySelector('.ba-hint');
   const setHint = (t) => { if (hint.textContent !== t) hint.textContent = t; };
   hud.querySelector('[data-act="plain"]').addEventListener('click', () => { sessionStorage.setItem('ba-plain', '1'); location.reload(); });
   hud.querySelector('[data-act="book"]').addEventListener('click', () => closeBook());
   const bookBtn = hud.querySelector('[data-act="book"]');
+  const textBtn = hud.querySelector('[data-act="text"]'), outBtn = hud.querySelector('[data-act="out"]');
+  textBtn.addEventListener('click', () => showText()); outBtn.addEventListener('click', () => closePanel());
+  const roomBtns = (on) => { textBtn.hidden = outBtn.hidden = !on; bookBtn.hidden = on; };
 
   /* ------------------------------------------------------------------ trophies (Claude's names, for Abhishek's review) */
   const TROPHIES = [
@@ -724,8 +850,8 @@ async function start() {
   // each door's text becomes a panel with a close button
   doorSecs.forEach((sec, k) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ba-close'; b.textContent = 'Back to the corridor';
-    b.addEventListener('click', () => closePanel());
+    b.type = 'button'; b.className = 'ba-close'; b.textContent = 'Back to the room';
+    b.addEventListener('click', () => { hideText(); renderer.domElement.focus?.(); });
     sec.prepend(b);
     sec.querySelector('h2').setAttribute('tabindex', '-1');
   });
@@ -734,7 +860,7 @@ async function start() {
   const S = { mode: 'front', walk: 0, walkT: 0, yaw: 0, yawT: 0, look: 0, tilt: 0, camX: 0, camXT: 0, focus: -1, open: -1, busy: false, loops: 0, frontPull: 0 };
   const look = new T.Vector3(0, 0, 0.8);
   const camFront = { x: 0, y: 12.5, z: 12.8, lx: 0, ly: 0, lz: 0.9 };
-  const pointer = new T.Vector2(-9, -9), ptr = { x: 0, y: 0 };
+  const pointer = new T.Vector2(-9, -9), ptr = { x: 0, y: 0 }, ps = { x: 0, y: 0 }; // ps: the pointer, smoothed, for the camera
   let scene = front;
 
   function openBook(then) {
@@ -801,27 +927,42 @@ async function start() {
     if (S.open >= 0) return;
     if (S.focus === k) openPanel(k); else faceDoor(k);
   }
+  // open a door and walk through it into its room
   function openPanel(k) {
-    const d = doors[k];
-    S.open = k;
-    gsap.to(d.leaf.rotation, { y: -d.side * 1.25, duration: 0.9, ease: 'power3.out' });
-    showRoom(d, true); snd.door(); opened.add(k); checkTrophies(d);
-    S.camXT = -d.side * 1.2; S.yawT = -d.side * Math.PI / 2 * (d.side < 0 ? 0.83 : 1.17);
-    hover(null);
-    d.sec.classList.add('is-open'); root.classList.add('ba-panel');
-    d.sec.scrollTop = 0;
+    const d = doors[k], r = buildRoom(d);
+    S.open = k; R.k = k; R.focus = null; R.pull = 0;
+    hover(null); snd.door(); opened.add(k); checkTrophies(d);
+    gsap.to(d.leaf.rotation, { y: -d.side * 1.35, duration: 1.1, ease: 'power2.inOut' });
+    // start where the corridor camera is, in the room's own frame, and walk in slowly
+    r.g.updateMatrixWorld(true);
+    R.p.copy(r.g.worldToLocal(camera.position.clone())); R.yaw = (S.yaw + S.look) - r.th; R.yawT = 0; R.rw = -R.p.z; R.rwT = 1.3;
+    S.mode = 'room'; hits.room = r.items;
+    setTimeout(() => { if (S.open === k) { fadeCorridor(false, 1.2); fadeRoom(r, true, 1.4); } }, 500);
+    d.sec.classList.add('is-room'); roomBtns(true);
     setTimeout(() => d.sec.querySelector('h2').focus({ preventScroll: true }), 50);
     setNav(k);
   }
+  // step back out into the corridor, facing the door, and shut it
   function closePanel(quiet) {
     if (S.open < 0) return;
-    const d = doors[S.open];
-    gsap.to(d.leaf.rotation, { y: 0, duration: 0.7, ease: 'power2.inOut' });
-    showRoom(d, false); snd.door(true);
-    d.sec.classList.remove('is-open'); root.classList.remove('ba-panel');
-    S.open = -1; S.camXT = -d.side * 0.9; S.yawT = -d.side * Math.PI / 2;
-    if (!quiet) renderer.domElement.focus?.();
+    const k = S.open, d = doors[k], r = rooms.get(k);
+    hideText(); R.focus = null; S.busy = true; hover(null);
+    fadeRoom(r, false, 0.9); fadeCorridor(true, 1.0);
+    R.rwT = -(CW + 0.9); R.yawT = 0;
+    d.sec.classList.remove('is-room'); roomBtns(false);
+    const finish = () => {
+      // hand back to the corridor from exactly where the camera is, so nothing jumps
+      S.mode = 'corridor'; S.open = -1; S.busy = false; R.k = -1; S.focus = k;
+      S.walk = 4 - camera.position.z; S.walkT = walkTo(d.z); S.camX = camera.position.x; S.camXT = -d.side * 0.9;
+      S.yaw = camera.rotation.y; S.yawT = -d.side * Math.PI / 2; S.look = 0; S.tilt = 0;
+      gsap.to(d.leaf.rotation, { y: 0, duration: 0.8, ease: 'power2.inOut' }); snd.door(true);
+      if (!quiet) renderer.domElement.focus?.();
+    };
+    if (quiet) { fadeRoom(r, false, 0.01); fadeCorridor(true, 0.01); finish(); } else setTimeout(finish, 1700);
   }
+  // the same story as plain text, over the room, for anyone who would rather read it that way
+  function showText() { if (S.open < 0) return; const d = doors[S.open]; d.sec.classList.add('is-open'); root.classList.add('ba-panel'); d.sec.scrollTop = 0; setTimeout(() => d.sec.querySelector('h2').focus({ preventScroll: true }), 50); }
+  function hideText() { doorSecs.forEach((sec) => sec.classList.remove('is-open')); root.classList.remove('ba-panel'); }
   // the header's years walk to that year's first door and open it
   const navLinks = [...document.querySelectorAll('.wk-chapters a')];
   const navAt = navLinks.map((a) => doorSecs.findIndex((sec) => '#' + sec.id === a.getAttribute('href')));
@@ -829,7 +970,13 @@ async function start() {
   setNav(-1);
   function goDoor(k) {
     if (k < 0) return;
-    const go = () => { closePanel(true); faceDoor(k); setTimeout(() => { if (S.focus === k) openPanel(k); }, 900 + Math.min(1600, Math.abs(S.walk - walkTo(doors[k].z)) * 40)); };
+    const go = () => {
+      if (S.open >= 0) closePanel(true);
+      const far = Math.abs(S.walk - walkTo(doors[k].z)) > 14;
+      const arrive = () => { faceDoor(k); setTimeout(() => { if (S.focus === k && S.open < 0) openPanel(k); }, 1600); };
+      if (!far) return arrive();
+      gsap.timeline().to(flash, { opacity: 1, duration: 0.35 }).add(() => { faceDoor(k); S.walk = S.walkT; S.yaw = S.yawT; S.camX = S.camXT; }).to(flash, { opacity: 0, duration: 0.5 }).add(() => setTimeout(() => { if (S.focus === k && S.open < 0) openPanel(k); }, 700));
+    };
     if (S.mode === 'front') openBook(() => setTimeout(go, 300)); else go();
   }
   navLinks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); goDoor(navAt[i]); }));
@@ -842,18 +989,26 @@ async function start() {
       if (S.frontPull > 260) { S.frontPull = 0; openBook(); }
       return;
     }
+    dy = Math.max(-140, Math.min(140, dy));
+    if (S.mode === 'room') {
+      if (root.classList.contains('ba-panel')) return;
+      if (R.focus) { R.focus = null; return; }
+      R.rwT = Math.min(DEP - 3.2, R.rwT + dy * 0.004);
+      if (R.rwT < 0.6) { R.rwT = 0.6; R.pull -= dy; if (R.pull > 320) { R.pull = 0; closePanel(); } } else R.pull = 0;
+      return;
+    }
     if (S.open >= 0) return;
     if (S.focus >= 0) unfocus();
-    S.walkT = Math.max(0, S.walkT + dy * 0.02); lastWheel = performance.now();
+    S.walkT = Math.max(0, S.walkT + dy * 0.009); lastWheel = performance.now();
   };
   ST.observe({
     target: window, type: 'wheel', wheelSpeed: 1, tolerance: 4,
-    onChange: (self) => { if (S.open >= 0 && self.event.target.closest?.('.ba-door')) return; walk(self.deltaY); },
+    onChange: (self) => { if (self.event.target.closest?.('.ba-door.is-open, .ba-trophies')) return; walk(self.deltaY); },
   });
   addEventListener('keydown', (e) => {
     if (e.target.closest?.('input, textarea')) return;
-    if (e.key === 'Escape') { if (S.open >= 0) closePanel(); else unfocus(); return; }
-    if (S.open >= 0) return;
+    if (e.key === 'Escape') { if (root.classList.contains('ba-panel')) hideText(); else if (R.focus) R.focus = null; else if (S.open >= 0) closePanel(); else unfocus(); return; }
+    if (S.open >= 0) { if (['ArrowDown', 'PageDown'].includes(e.key)) walk(200); if (['ArrowUp', 'PageUp'].includes(e.key)) walk(-200); return; }
     if (['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.target.closest?.('button, a')) { e.preventDefault(); walk(S.mode === 'front' ? 300 : 260); }
     if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); walk(-260); }
     if (e.key === 'Enter' && S.mode === 'front' && e.target === document.body) openBook();
@@ -880,6 +1035,7 @@ async function start() {
   renderer.domElement.addEventListener('pointerleave', () => { pointer.set(-9, -9); hover(null); });
   renderer.domElement.addEventListener('click', () => {
     if (S.busy) return;
+    if (S.mode === 'room' && R.focus && !hovered) { R.focus = null; return; }
     if (hovered?.onClick) return hovered.onClick();
     if (hovered?.wiggle && hovered.group) gsap.fromTo(hovered.group.rotation, { z: 0 }, { z: 0.12, duration: 0.12, yoyo: true, repeat: 3, ease: 'sine.inOut', onComplete: () => { hovered && (hovered.group.rotation.z = 0); } });
     else if (S.mode === 'corridor' && S.focus >= 0 && S.open < 0) unfocus();
@@ -901,27 +1057,39 @@ async function start() {
       fore.rotation.z = w ? Math.sin((t - waveAt) * 10) * 0.55 : fore.rotation.z * 0.9;
     }
 
-    if (S.mode === 'front') {
-      camera.position.set(camFront.x + ptr.x * 0.5, camFront.y + ptr.y * 0.3, camFront.z);
+    ps.x += (ptr.x - ps.x) * 0.06; ps.y += (ptr.y - ps.y) * 0.06;
+    // a room is seen a little wider than the corridor, eased in slowly as you walk through the door
+    { const fovT = S.mode === 'room' ? 52 : 35; if (Math.abs(camera.fov - fovT) > 0.02) { camera.fov += (fovT - camera.fov) * 0.025; camera.updateProjectionMatrix(); } }
+    if (S.mode === 'room') {
+      const r = rooms.get(R.k);
+      // free: stand at the walk depth and look round with the cursor; focused: walk up to the page or photo
+      const ax = Math.abs(ps.x), e = Math.min(1, Math.max(0, (ax - 0.3) / 0.6)), turn = -Math.sign(ps.x) * e * e * (3 - 2 * e) * LOOK_MAX;
+      R.rw += (R.rwT - R.rw) * 0.035;
+      if (R.focus) { R.pT.copy(R.focus.view.p); R.yawT = R.focus.view.y; } else { R.pT.set(0, 1.7, -R.rw); R.yawT = S.busy ? 0 : turn; }
+      R.p.lerp(R.pT, 0.035); R.yaw += (R.yawT - R.yaw) * 0.03;
+      camera.position.copy(r.g.localToWorld(R.p.clone()));
+      camera.rotation.set(R.focus ? 0 : ps.y * 0.05, r.th + R.yaw, 0, 'YXZ');
+    } else if (S.mode === 'front') {
+      camera.position.set(camFront.x + ps.x * 0.25, camFront.y + ps.y * 0.15, camFront.z);
       look.set(camFront.lx, camFront.ly, camFront.lz);
       camera.lookAt(look);
     } else {
       // turned far to a wall and not scrolling: step back and settle square on the nearest photo or door
       {
-        const ax = Math.abs(ptr.x), e = Math.min(1, Math.max(0, (ax - 0.12) / 0.8));
+        const ax = Math.abs(ps.x), e = Math.min(1, Math.max(0, (ax - 0.3) / 0.6));
         if (S.focus < 0 && S.open < 0 && !S.busy) {
-          S.camXT = -Math.sign(ptr.x) * 1.8 * e;
+          S.camXT = -Math.sign(ps.x) * 1.8 * e;
           const ang = Math.abs(S.look);
           if (e > 0.55 && ang > 0.6 && performance.now() - lastWheel > 700) {
             const cz = 4 - S.walk, k = Math.max(0, Math.min(doors.length - 1, Math.round((-6 - cz) / SP)));
             const target = walkTo(doors[k].z + (CW + Math.abs(S.camX)) / Math.tan(ang));
-            if (Math.abs(target - S.walkT) < SP * 0.75) S.walkT += (target - S.walkT) * 0.05;
+            if (Math.abs(target - S.walkT) < SP * 0.75) S.walkT += (target - S.walkT) * 0.02;
           }
         }
       }
-      S.walk += (S.walkT - S.walk) * 0.075;
-      S.yaw += (S.yawT - S.yaw) * 0.07;
-      S.camX += (S.camXT - S.camX) * 0.06;
+      S.walk += (S.walkT - S.walk) * 0.045;
+      S.yaw += (S.yawT - S.yaw) * 0.035;
+      S.camX += (S.camXT - S.camX) * 0.035;
       // near the end the double doors open; past them the corridor starts again
       const nearEnd = S.walk > WALK_MAX - 7;
       if (nearEnd !== endOpen) { endOpen = nearEnd; endLeaves.forEach((l) => gsap.to(l.g.rotation, { y: endOpen ? l.s * 1.35 : 0, duration: 1, ease: 'power3.out' })); }
@@ -936,27 +1104,28 @@ async function start() {
       const z = 4 - S.walk;
       loadPhotos(z);
       if (Math.abs(S.walk - lastStep) > 1.3) { lastStep = S.walk; snd.step(); }
-      camera.position.set(S.camX, 1.7 + Math.sin(S.walk * 1.7) * 0.025, z);
+      camera.position.set(S.camX, 1.7, z); // no head bob: it only makes people queasy
       // the cursor turns the head, up to 80 degrees towards either wall, with a still zone in the middle
       const free = S.focus < 0 && S.open < 0 && !S.busy;
-      const ax = Math.abs(ptr.x), ease = Math.min(1, Math.max(0, (ax - 0.12) / 0.8));
-      const lookT = free ? -Math.sign(ptr.x) * ease * ease * (3 - 2 * ease) * LOOK_MAX : -ptr.x * 0.06;
-      S.look += (lookT - S.look) * 0.05; S.tilt += ((free ? ptr.y * 0.12 + ease * 0.08 : ptr.y * 0.04) - S.tilt) * 0.05;
+      const ax = Math.abs(ps.x), ease = Math.min(1, Math.max(0, (ax - 0.3) / 0.6));
+      const lookT = free ? -Math.sign(ps.x) * ease * ease * (3 - 2 * ease) * LOOK_MAX : -ps.x * 0.03;
+      S.look += (lookT - S.look) * 0.025; S.tilt += ((free ? ps.y * 0.05 + ease * 0.06 : ps.y * 0.02) - S.tilt) * 0.03;
       camera.rotation.set(S.tilt, S.yaw + S.look, 0, 'YXZ');
     }
 
     // the pointer finds one thing at a time
-    if (!S.busy && S.open < 0 && pointer.x > -2) {
+    if (!S.busy && (S.open < 0 || (S.mode === 'room' && !R.focus && !root.classList.contains('ba-panel'))) && pointer.x > -2) {
       ray.setFromCamera(pointer, camera);
       const list = hits[S.mode];
       const found = ray.intersectObjects(list.map((h) => h.mesh), false)[0];
       hover(found ? list.find((h) => h.mesh === found.object) : null);
     } else if (hovered) hover(null);
 
-    if (S.mode === 'front') frontDust.update(hovered?.samples); else hallDust.update(hovered?.samples);
+    if (S.mode === 'front') frontDust.update(hovered?.samples); else if (S.mode === 'corridor') hallDust.update(hovered?.samples);
 
     if (S.mode === 'front') setHint('Click the sketchbook, or scroll, to open it.');
-    else if (S.open >= 0) setHint('Esc, or the button, to step back out.');
+    else if (S.mode === 'room' && R.focus) setHint('Click again, scroll or press Esc to step back.');
+    else if (S.mode === 'room') setHint('Scroll to step in. Move the cursor to a side to look round. Click a page or a photo to look closer.');
     else if (S.focus >= 0) setHint('Click the door again to open it.');
     else if (S.loops) setHint('Round the loop ' + (S.loops === 1 ? 'once' : S.loops + ' times') + '. Keep walking, or open a door.');
     else setHint('Scroll to walk. Click a door to face it, again to open it.');

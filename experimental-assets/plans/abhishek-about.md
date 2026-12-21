@@ -1,6 +1,6 @@
 # Abhishek's About page: the plan
 
-Status: 2026-12-21. Built, for review: the plain page; the sketchbook front with Abhishek waving; a corridor of 20 doors in date order, with photos that keep their own shape; the cursor looks up to 80 degrees and settles on the nearest frame; a small room behind every door; 7 trophies; sound made in the browser, off by default. Last step: Abhishek sends the remaining photos, one door at a time.
+Status: 2026-12-21. Built, for review: the plain page; the sketchbook front with Abhishek waving; a corridor of 20 doors in date order, with photos that keep their own shape; the cursor looks up to 80 degrees and settles on the nearest frame. Opening a door walks you into its room: the story is set on pages on the back wall, the photos hang on the side walls, one drawn thing stands in the corner; click a page or photo to walk up to it, "Read it as text" opens the same words as HTML. Motion is calmed for comfort: slower walking and turning, a smoothed cursor, a wider still zone, no head bob, a softer boil, and long header jumps cut through white. 7 trophies; sound made in the browser, off by default. Last step: Abhishek sends the remaining photos, one door at a time.
 
 ## 1. What itomdev.com actually does (studied 2026-12-21)
 
