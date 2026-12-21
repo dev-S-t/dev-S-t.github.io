@@ -168,7 +168,7 @@ The year before, at the same hackathon, we had lost in the final.
 - Top 10: of 171 teams, then first place
 - 2.5 hours: from a problem statement to a product
 
-13 photos on the page.
+15 photos on the page.
 
 ## The Shared Wallet (Hackathon, Tutedude, October 2024)
 
