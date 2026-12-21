@@ -1,6 +1,6 @@
 # Abhishek's About page: the plan
 
-Status: 2026-12-21. Content approved (abhishek-about-content.md); phase 3 (the plain page) and phase 4 (the sketchbook front and the corridor, assets/js/design-about/world.js) built, for review. Next: the rooms behind each door, then the HUD, trophies and sound.
+Status: 2026-12-21. Built, for review: the plain page; the sketchbook front with Abhishek waving; a corridor of 20 doors in date order, with photos that keep their own shape; the cursor looks up to 80 degrees and settles on the nearest frame; a small room behind every door; 7 trophies; sound made in the browser, off by default. Last step: Abhishek sends the remaining photos, one door at a time.
 
 ## 1. What itomdev.com actually does (studied 2026-12-21)
 

@@ -400,7 +400,7 @@ async function start() {
     mesh: boyHit, mats: [boyMat], samples: [...bs.samples(380), ...fsk.samples(80).map((p) => p.add(fore.position))].map((p) => p.applyMatrix4(boy.matrixWorld)),
     tip: { name: 'Abhishek', quip: document.querySelector('.ba-hi')?.textContent.trim() || '' },
     onHover: (on) => { if (on) waveAt = clock?.getElapsedTime() ?? 0; },
-    onClick: () => { waveAt = clock.getElapsedTime(); },
+    onClick: () => { waveAt = clock.getElapsedTime(); award('wave'); },
   };
   hits.front.push(boyItem);
 
@@ -483,7 +483,7 @@ async function start() {
     corridor.add(ar.build(arMat));
     const hit = new T.Mesh(new T.BoxGeometry(0.3, ht, wd), new T.MeshBasicMaterial()); hit.visible = false; hit.position.set(x, ht / 2, z); corridor.add(hit);
     const item = {
-      k, side, z, leaf, arMat, mesh: hit, mats: [fMat, lMat, num.mat, ttl.mat], samples: frame.samples(460),
+      k, side, z, leaf, arMat, mesh: hit, kind: kind.toLowerCase(), mats: [fMat, lMat, num.mat, ttl.mat], samples: frame.samples(460),
       tip: { name: sec.querySelector('h2').textContent.trim(), quip: when },
       onClick: () => clickDoor(k), sec,
     };
@@ -492,14 +492,10 @@ async function start() {
   });
 
   // photo frames: each door's first photo hangs on the wall opposite; the pictures load as you walk up to them
-  const photoTex = (src, w = 640, h = 480) => new Promise((ok) => {
+  // the whole photo, as it was taken: never cropped or zoomed; the frame takes the photo's shape
+  const photoTex = (src) => new Promise((ok) => {
     const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
-      c.getContext('2d').drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t);
-    };
+    im.onload = () => { const t = new T.Texture(im); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; ok(t); };
     im.onerror = () => ok(null); im.src = src;
   });
   const photoMat = () => new T.ShaderMaterial({
@@ -527,8 +523,10 @@ async function start() {
   doors.forEach((d) => {
     const side = -d.side, z = d.z, img = d.sec.querySelector('.ba-photos img');
     if (!img) { wallFrame(side, z, 1.2, 1.35, 2.75); wallText(side, z, 2.05, jokes[jk++ % jokes.length], '400 56px Outfit', 0.24); return; }
-    const w = 1.25, h = w * 2 * 0.75, y0 = 1.25, { m, s } = wallFrame(side, z, w, y0, y0 + h);
-    const pm = photoMat(), mesh = plane(pm, (w - 0.1) * 2, h - 0.2);
+    const a = (+img.getAttribute('width') || 4) / (+img.getAttribute('height') || 3);
+    let pw = 2.3, ph = pw / a; if (ph > 1.8) { ph = 1.8; pw = ph * a; }
+    const w = pw / 2 + 0.1, h = ph + 0.2, y0 = 2.0 - h / 2, { m, s } = wallFrame(side, z, w, y0, y0 + h);
+    const pm = photoMat(), mesh = plane(pm, pw, ph);
     mesh.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; mesh.position.set(side * CW - side * 0.01, y0 + h / 2, z); corridor.add(mesh);
     const count = d.sec.querySelectorAll('.ba-photos img').length;
     photos.push({ z, mat: pm, src: img.getAttribute('src'), state: 0 });
@@ -542,6 +540,65 @@ async function start() {
   for (const [side, z, text] of [[-1, 0.5, 'v1_final_FINAL_2.fig'], [1, 0.5, 'this wall is a placeholder'], [-1, END + 5, 'ship it. then fix it.'], [1, END + 5, 'Untitled-1 (Copy) (3)']]) {
     wallFrame(side, z, 1.2, 1.35, 2.75); wallText(side, z, 2.05, text, '400 56px Outfit', 0.24);
   }
+  // the rooms: behind every door, a small room drawn in lines with one thing in it for what the door holds.
+  // Lines hide nothing, so a room only shows while its door is open.
+  const thing = (kind) => {
+    const k = kind.split(',')[0].trim(), o = new Sketch();
+    const table = () => { box(o, 1.6, 0.05, 0.9, V(0, 0.8, 0)); for (const [x, z] of [[-0.7, -0.35], [0.7, -0.35], [0.7, 0.35], [-0.7, 0.35]]) o.line(V(x, 0, z), V(x, 0.78, z)); };
+    const bubble = (cx, cy, w, h, tail) => { o.poly([V(cx - w, cy - h, 0), V(cx + w, cy - h, 0), V(cx + w, cy + h, 0), V(cx - w, cy + h, 0)], true); o.poly([V(cx + tail * w * 0.4, cy - h, 0), V(cx + tail * w * 0.7, cy - h - 0.25, 0), V(cx + tail * w * 0.1, cy - h, 0)]); };
+    if (k === 'college') { // a mortarboard on a stack of books
+      for (let i = 0; i < 3; i++) box(o, 1.3 - i * 0.12, 0.2, 0.9 - i * 0.06, V(i * 0.04, 0.1 + i * 0.2, 0));
+      o.poly([V(0, 0.95, -0.7), V(0.7, 0.95, 0), V(0, 0.95, 0.7), V(-0.7, 0.95, 0)], true);
+      o.poly(circle(V(0, 0.62, 0), 0.32, 'xz', 20)); o.line(V(0, 0.95, 0), V(0.45, 0.95, 0.25)).line(V(0.45, 0.95, 0.25), V(0.45, 0.55, 0.25));
+    } else if (k === 'society') { // a flag
+      o.line(V(-0.5, 0, 0), V(-0.5, 2.6, 0)); o.poly(circle(V(-0.5, 0.02, 0), 0.3, 'xz', 16));
+      const top = [], bot = []; for (let i = 0; i <= 8; i++) { const x = -0.5 + i * 0.15, w = Math.sin(i * 0.8) * 0.08; top.push(V(x, 2.55 + w, w)); bot.push(V(x, 1.75 + w, w)); }
+      o.poly(top).poly(bot).line(top[8], bot[8]);
+    } else if (k === 'hackathon') { // a laptop on a table, with a clock
+      table(); box(o, 1.0, 0.04, 0.65, V(0, 0.85, 0.05)); o.poly([V(-0.5, 0.87, -0.27), V(-0.5, 1.5, -0.4), V(0.5, 1.5, -0.4), V(0.5, 0.87, -0.27)]);
+      o.poly(circle(V(0, 2.3, -1.4), 0.35, 'xy', 28)); o.line(V(0, 2.3, -1.4), V(0, 2.55, -1.4)).line(V(0, 2.3, -1.4), V(0.18, 2.3, -1.4));
+    } else if (k === 'bootcamp') { // a tent
+      o.poly([V(-1, 0, 0.7), V(0, 1.5, 0.7), V(1, 0, 0.7)]).poly([V(-1, 0, -0.7), V(0, 1.5, -0.7), V(1, 0, -0.7)]).line(V(0, 1.5, 0.7), V(0, 1.5, -0.7));
+      o.line(V(-1, 0, 0.7), V(-1, 0, -0.7)).line(V(1, 0, 0.7), V(1, 0, -0.7)).poly([V(-0.3, 0, 0.7), V(0, 0.8, 0.7), V(0.3, 0, 0.7)]);
+    } else if (k === 'trip') { // a map pin over a folded map
+      o.poly([V(-1, 0.01, -0.6), V(-0.35, 0.01, -0.5), V(0.3, 0.01, -0.6), V(1, 0.01, -0.5), V(1, 0.01, 0.6), V(0.3, 0.01, 0.5), V(-0.35, 0.01, 0.6), V(-1, 0.01, 0.5)], true);
+      o.line(V(-0.35, 0.01, -0.5), V(-0.35, 0.01, 0.6)).line(V(0.3, 0.01, -0.6), V(0.3, 0.01, 0.5));
+      const pin = circle(V(0, 1.55, 0), 0.38, 'xy', 24, -0.25 * Math.PI, 1.25 * Math.PI); o.poly([V(0, 0.4, 0), ...pin, V(0, 0.4, 0)]); o.poly(circle(V(0, 1.55, 0), 0.13, 'xy', 14));
+    } else if (k === 'a call') { // a phone, propped up, talking
+      table(); o.poly([V(-0.25, 0.83, 0), V(0.25, 0.83, 0), V(0.25, 1.75, -0.15), V(-0.25, 1.75, -0.15)], true); o.line(V(-0.08, 0.95, -0.02), V(0.08, 0.95, -0.02));
+      bubble(0.75, 2.2, 0.4, 0.22, -1);
+    } else if (k === 'workshop') { // a VR headset on a stand
+      o.line(V(0, 0, 0), V(0, 1.2, 0)); o.poly(circle(V(0, 0.01, 0), 0.35, 'xz', 16));
+      box(o, 1.0, 0.45, 0.45, V(0, 1.45, 0)); o.poly(circle(V(-0.22, 1.45, 0.23), 0.13, 'xy', 14)).poly(circle(V(0.22, 1.45, 0.23), 0.13, 'xy', 14));
+      o.poly(circle(V(0, 1.5, -0.35), 0.55, 'xz', 24, Math.PI, TAU));
+    } else if (k === 'meetup') { // two people talking
+      bubble(-0.5, 2.0, 0.35, 0.2, 1); bubble(0.5, 2.5, 0.35, 0.2, -1);
+      for (const x of [-0.6, 0.6]) { o.poly(circle(V(x, 1.35, 0), 0.18, 'xy', 18)); o.line(V(x, 1.17, 0), V(x, 0.6, 0)).line(V(x, 0.6, 0), V(x - 0.15, 0, 0)).line(V(x, 0.6, 0), V(x + 0.15, 0, 0)).line(V(x - 0.25, 0.95, 0), V(x + 0.25, 0.95, 0)); }
+    } else if (k === 'event') { // a microphone on a stand under a spotlight
+      o.poly(circle(V(0, 0.01, 0), 0.35, 'xz', 16)); o.line(V(0, 0, 0), V(0, 1.45, 0)).line(V(0, 1.45, 0), V(0.25, 1.7, 0));
+      o.poly(circle(V(0.3, 1.82, 0), 0.12, 'xy', 14)); o.poly(circle(V(0, 0.01, 0), 1.0, 'xz', 32));
+      o.line(V(0, CH - 0.05, 0), V(-0.9, 0.01, 0)).line(V(0, CH - 0.05, 0), V(0.9, 0.01, 0));
+    } else { // work: a desk with a screen
+      table(); o.poly([V(-0.6, 1.05, -0.25), V(0.6, 1.05, -0.25), V(0.6, 1.8, -0.25), V(-0.6, 1.8, -0.25)], true); o.line(V(0, 0.83, -0.25), V(0, 1.05, -0.25));
+      o.poly([V(-0.4, 0.84, 0.1), V(0.4, 0.84, 0.1), V(0.4, 0.84, 0.3), V(-0.4, 0.84, 0.3)], true);
+      o.poly([V(-0.4, 1.2, -0.24), V(-0.1, 1.5, -0.24), V(0.1, 1.35, -0.24), V(0.4, 1.65, -0.24)]);
+    }
+    return o;
+  };
+  const roomMats = [];
+  doors.forEach((d) => {
+    const g = new T.Group(); g.position.set(d.side * (CW + 1.8), 0, d.z); g.rotation.y = d.side < 0 ? Math.PI / 2 : -Math.PI / 2; corridor.add(g);
+    const r = new Sketch(), RD = 1.6, RW = 1.7;
+    r.poly([V(-RW, 0, -RD), V(RW, 0, -RD), V(RW, 0, RD + 0.2), V(-RW, 0, RD + 0.2)], true);
+    r.poly([V(-RW, CH, -RD), V(RW, CH, -RD), V(RW, CH, RD + 0.2), V(-RW, CH, RD + 0.2)], true);
+    for (const x of [-RW, RW]) r.line(V(x, 0, -RD), V(x, CH, -RD));
+    for (let x = -RW + 0.5; x < RW; x += 0.5) r.line(V(x, 0, -RD), V(x, 0, RD + 0.2));
+    const rm = lineMat({ far: 30, opacity: 0, draw: 1 }); g.add(r.build(rm, { passes: 1 }));
+    const om = lineMat({ far: 30, opacity: 0, draw: 1 }); const obj = thing(d.kind).build(om); obj.position.z = -0.4; g.add(obj);
+    d.room = [rm, om]; roomMats.push(rm, om);
+  });
+  const showRoom = (d, on) => d.room.forEach((m, i) => gsap.to(m.uniforms.uOpacity, { value: on ? (i ? 1 : 0.35) : 0, duration: on ? 0.9 : 0.4, delay: on ? 0.35 : 0 }));
+
   // the years, painted on the floor where each one starts
   let lastYear = '';
   doors.forEach((d) => {
@@ -575,13 +632,86 @@ async function start() {
   /* ================================================================== the HUD and the HTML around the world */
   const hud = document.createElement('div');
   hud.className = 'ba-hud';
-  hud.innerHTML = '<p class="ba-hint" aria-live="polite"></p><div class="ba-hud-btns"><button type="button" class="ba-hud-btn" data-act="book" hidden>Close the book</button><button type="button" class="ba-hud-btn" data-act="plain">Read it as a page</button></div>';
+  hud.innerHTML = '<p class="ba-hint" aria-live="polite"></p><div class="ba-hud-btns"><button type="button" class="ba-hud-btn" data-act="trophies" aria-expanded="false"></button><button type="button" class="ba-hud-btn" data-act="sound" aria-pressed="false">Sound off</button><button type="button" class="ba-hud-btn" data-act="book" hidden>Close the book</button><button type="button" class="ba-hud-btn" data-act="plain">Read it as a page</button></div><ul class="ba-trophies" hidden></ul>';
   document.body.appendChild(hud);
   const hint = hud.querySelector('.ba-hint');
   const setHint = (t) => { if (hint.textContent !== t) hint.textContent = t; };
   hud.querySelector('[data-act="plain"]').addEventListener('click', () => { sessionStorage.setItem('ba-plain', '1'); location.reload(); });
   hud.querySelector('[data-act="book"]').addEventListener('click', () => closeBook());
   const bookBtn = hud.querySelector('[data-act="book"]');
+
+  /* ------------------------------------------------------------------ trophies (Claude's names, for Abhishek's review) */
+  const TROPHIES = [
+    ['book', 'Opened the sketchbook'],
+    ['wave', 'Waved back'],
+    ['dragon', 'Met the dragon'],
+    ['vr', 'Learned VR in a week'],
+    ['404', '404: Trophy Not Found'],
+    ['all', 'Opened every door'],
+    ['loop', 'Went round the loop'],
+  ];
+  const opened = new Set();
+  let got = new Set(); try { got = new Set(JSON.parse(localStorage.getItem('ba-trophies') || '[]')); } catch (e) {}
+  const tBtn = hud.querySelector('[data-act="trophies"]'), tList = hud.querySelector('.ba-trophies');
+  const toast = document.createElement('div'); toast.className = 'ba-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  const drawTrophies = () => {
+    tBtn.textContent = 'Trophies ' + got.size + '/' + TROPHIES.length;
+    tList.innerHTML = TROPHIES.map(([id, name]) => '<li class="' + (got.has(id) ? 'is-got' : '') + '">' + (got.has(id) ? name : '? ? ?') + '</li>').join('');
+  };
+  function award(id) {
+    if (got.has(id)) return;
+    got.add(id); try { localStorage.setItem('ba-trophies', JSON.stringify([...got])); } catch (e) {}
+    drawTrophies(); snd.chime();
+    toast.textContent = 'Trophy: ' + TROPHIES.find((t) => t[0] === id)[1];
+    gsap.killTweensOf(toast); gsap.fromTo(toast, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }); gsap.to(toast, { opacity: 0, duration: 0.6, delay: 3 });
+  }
+  function checkTrophies(d) {
+    const id = d.sec.id;
+    if (id === 'com') award('dragon');
+    if (id === 'sih') award('vr');
+    if (id === 'not-found') award('404');
+    if (opened.size === doors.length) award('all');
+  }
+  tBtn.addEventListener('click', () => { const open = tList.hidden; tList.hidden = !open; tBtn.setAttribute('aria-expanded', String(open)); });
+  drawTrophies();
+
+  /* ------------------------------------------------------------------ sound: off until asked for, all made here, no files */
+  const snd = (() => {
+    let ctx = null, on = false, noiseBuf = null;
+    try { on = localStorage.getItem('ba-sound') === '1'; } catch (e) {}
+    const start = () => {
+      if (ctx) return ctx.state === 'suspended' && ctx.resume();
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    };
+    const noise = (dur, type, f0, f1, vol) => {
+      if (!on || !ctx) return;
+      const t = ctx.currentTime, n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+      n.buffer = noiseBuf; fl.type = type; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      n.connect(fl).connect(g).connect(ctx.destination); n.start(t, Math.random() * 0.5); n.stop(t + dur + 0.05);
+    };
+    const tone = (f, dur, vol, at = 0, type = 'sine', f1) => {
+      if (!on || !ctx) return;
+      const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+    };
+    const btn = hud.querySelector('[data-act="sound"]');
+    const show = () => { btn.textContent = on ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', String(on)); };
+    btn.addEventListener('click', () => { on = !on; try { localStorage.setItem('ba-sound', on ? '1' : '0'); } catch (e) {} if (on) start(); show(); });
+    if (on) addEventListener('pointerdown', start, { once: true });
+    show();
+    return {
+      step: () => noise(0.09, 'lowpass', 900, 300, 0.05),                       // a soft footstep on paper
+      page: () => noise(0.7, 'bandpass', 2500, 600, 0.08),                      // the cover turning
+      door: (shut) => shut ? (tone(90, 0.18, 0.12, 0, 'triangle'), noise(0.12, 'lowpass', 600, 200, 0.06)) : (tone(160, 0.6, 0.03, 0, 'sawtooth', 110), noise(0.5, 'bandpass', 1200, 500, 0.03)),
+      whoosh: () => noise(0.8, 'lowpass', 300, 3000, 0.06),
+      chime: () => { tone(880, 0.6, 0.06); tone(1320, 0.8, 0.05, 0.12); },
+    };
+  })();
 
   const tip = document.createElement('div');
   tip.className = 'ba-tip'; tip.setAttribute('aria-hidden', 'true');
@@ -601,7 +731,7 @@ async function start() {
   });
 
   /* ================================================================== state and moves */
-  const S = { mode: 'front', walk: 0, walkT: 0, yaw: 0, yawT: 0, camX: 0, camXT: 0, focus: -1, open: -1, busy: false, loops: 0, frontPull: 0 };
+  const S = { mode: 'front', walk: 0, walkT: 0, yaw: 0, yawT: 0, look: 0, tilt: 0, camX: 0, camXT: 0, focus: -1, open: -1, busy: false, loops: 0, frontPull: 0 };
   const look = new T.Vector3(0, 0, 0.8);
   const camFront = { x: 0, y: 12.5, z: 12.8, lx: 0, ly: 0, lz: 0.9 };
   const pointer = new T.Vector2(-9, -9), ptr = { x: 0, y: 0 };
@@ -609,7 +739,7 @@ async function start() {
 
   function openBook(then) {
     if (S.mode !== 'front' || S.busy) return;
-    S.busy = true; hover(null);
+    S.busy = true; hover(null); snd.page(); award('book');
     const tl = gsap.timeline({ onComplete: () => { S.busy = false; then && then(); } });
     tl.to(hinge.rotation, { z: Math.PI, x: 0, duration: 1.5, ease: 'power2.inOut' }, 0)
       .add(() => root.classList.add('ba-opening'), 0)
@@ -675,6 +805,7 @@ async function start() {
     const d = doors[k];
     S.open = k;
     gsap.to(d.leaf.rotation, { y: -d.side * 1.25, duration: 0.9, ease: 'power3.out' });
+    showRoom(d, true); snd.door(); opened.add(k); checkTrophies(d);
     S.camXT = -d.side * 1.2; S.yawT = -d.side * Math.PI / 2 * (d.side < 0 ? 0.83 : 1.17);
     hover(null);
     d.sec.classList.add('is-open'); root.classList.add('ba-panel');
@@ -686,6 +817,7 @@ async function start() {
     if (S.open < 0) return;
     const d = doors[S.open];
     gsap.to(d.leaf.rotation, { y: 0, duration: 0.7, ease: 'power2.inOut' });
+    showRoom(d, false); snd.door(true);
     d.sec.classList.remove('is-open'); root.classList.remove('ba-panel');
     S.open = -1; S.camXT = -d.side * 0.9; S.yawT = -d.side * Math.PI / 2;
     if (!quiet) renderer.domElement.focus?.();
@@ -712,7 +844,7 @@ async function start() {
     }
     if (S.open >= 0) return;
     if (S.focus >= 0) unfocus();
-    S.walkT = Math.max(0, S.walkT + dy * 0.02);
+    S.walkT = Math.max(0, S.walkT + dy * 0.02); lastWheel = performance.now();
   };
   ST.observe({
     target: window, type: 'wheel', wheelSpeed: 1, tolerance: 4,
@@ -754,7 +886,8 @@ async function start() {
   });
 
   /* ------------------------------------------------------------------ the loop */
-  let endOpen = false;
+  let endOpen = false, lastStep = 0, lastWheel = 0;
+  const LOOK_MAX = 80 * Math.PI / 180;
   const clock = new T.Clock();
   let raf = 0;
   function frame() {
@@ -773,6 +906,19 @@ async function start() {
       look.set(camFront.lx, camFront.ly, camFront.lz);
       camera.lookAt(look);
     } else {
+      // turned far to a wall and not scrolling: step back and settle square on the nearest photo or door
+      {
+        const ax = Math.abs(ptr.x), e = Math.min(1, Math.max(0, (ax - 0.12) / 0.8));
+        if (S.focus < 0 && S.open < 0 && !S.busy) {
+          S.camXT = -Math.sign(ptr.x) * 1.8 * e;
+          const ang = Math.abs(S.look);
+          if (e > 0.55 && ang > 0.6 && performance.now() - lastWheel > 700) {
+            const cz = 4 - S.walk, k = Math.max(0, Math.min(doors.length - 1, Math.round((-6 - cz) / SP)));
+            const target = walkTo(doors[k].z + (CW + Math.abs(S.camX)) / Math.tan(ang));
+            if (Math.abs(target - S.walkT) < SP * 0.75) S.walkT += (target - S.walkT) * 0.05;
+          }
+        }
+      }
       S.walk += (S.walkT - S.walk) * 0.075;
       S.yaw += (S.yawT - S.yaw) * 0.07;
       S.camX += (S.camXT - S.camX) * 0.06;
@@ -780,7 +926,7 @@ async function start() {
       const nearEnd = S.walk > WALK_MAX - 7;
       if (nearEnd !== endOpen) { endOpen = nearEnd; endLeaves.forEach((l) => gsap.to(l.g.rotation, { y: endOpen ? l.s * 1.35 : 0, duration: 1, ease: 'power3.out' })); }
       if (S.walk > WALK_MAX - 0.4 && !S.busy) {
-        S.busy = true; S.loops++;
+        S.busy = true; S.loops++; snd.whoosh(); award('loop');
         gsap.timeline({ onComplete: () => { S.busy = false; } })
           .to(flash, { opacity: 1, duration: 0.25 })
           .add(() => { S.walk = S.walkT = 0; })
@@ -789,8 +935,14 @@ async function start() {
       S.walkT = Math.min(S.walkT, WALK_MAX);
       const z = 4 - S.walk;
       loadPhotos(z);
+      if (Math.abs(S.walk - lastStep) > 1.3) { lastStep = S.walk; snd.step(); }
       camera.position.set(S.camX, 1.7 + Math.sin(S.walk * 1.7) * 0.025, z);
-      camera.rotation.set(ptr.y * 0.04, S.yaw - ptr.x * 0.06, 0, 'YXZ');
+      // the cursor turns the head, up to 80 degrees towards either wall, with a still zone in the middle
+      const free = S.focus < 0 && S.open < 0 && !S.busy;
+      const ax = Math.abs(ptr.x), ease = Math.min(1, Math.max(0, (ax - 0.12) / 0.8));
+      const lookT = free ? -Math.sign(ptr.x) * ease * ease * (3 - 2 * ease) * LOOK_MAX : -ptr.x * 0.06;
+      S.look += (lookT - S.look) * 0.05; S.tilt += ((free ? ptr.y * 0.12 + ease * 0.08 : ptr.y * 0.04) - S.tilt) * 0.05;
+      camera.rotation.set(S.tilt, S.yaw + S.look, 0, 'YXZ');
     }
 
     // the pointer finds one thing at a time
