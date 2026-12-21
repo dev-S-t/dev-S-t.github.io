@@ -348,7 +348,7 @@ async function start() {
     const m0 = circle(V(-1.3, 0, 0), 0.17, 'yz', 20), m1 = circle(V(-0.9, 0, 0), 0.17, 'yz', 20);
     s.poly(m0); for (let k = 0; k < 20; k += 5) s.line(m0[k], m1[k]);
     s.poly([V(-0.45, 0.35, 0), V(-0.45, 0.9, 0), V(-0.05, 0.9, 0), V(-0.05, 0.5, 0)]);
-    const p = addProp(2, s, V(-6.9, 0.75, -2.7), 0.55, [2.6, 1.6, 1.6]); p.group.children[1].position.y = 0;
+    const p = addProp(2, s, V(-8.3, 0.75, -3.3), 0.55, [2.6, 1.6, 1.6]); p.group.children[1].position.y = 0;
   }
   { // organising events: a ticket stub
     const s = new Sketch(), y = 0.01, notch = (x, dir) => circle(V(x, y, 0), 0.2, 'xz', 12, -Math.PI / 2, Math.PI / 2).map((p) => V(x - (p.x - x) * dir, y, p.z));
@@ -375,6 +375,35 @@ async function start() {
     hits.front.push(item); props.push(item);
   }
 
+  // Abhishek, waving: a boy drawn in lines beside the book (his own figure, not the logo's, which stays on the cover)
+  const boy = new T.Group(); boy.position.set(-4.7, 0, 2.2); boy.rotation.set(-0.22, 0.4, 0, 'YXZ'); boy.scale.setScalar(1.15); front.add(boy);
+  const bs = new Sketch(), hy = 2.7;
+  bs.poly(circle(V(0, hy, 0), 0.32, 'xy', 30));
+  { const hair = []; for (let i = 0; i <= 16; i++) { const a = 0.12 * Math.PI + i / 16 * 0.76 * Math.PI, r = 0.33 + (i % 2 ? 0.07 : 0); hair.push(V(Math.cos(a) * r, hy + Math.sin(a) * r, 0)); } bs.poly(hair); }
+  bs.line(V(-0.11, hy + 0.05, 0), V(-0.11, hy - 0.03, 0)).line(V(0.11, hy + 0.05, 0), V(0.11, hy - 0.03, 0));
+  bs.poly(circle(V(0, hy - 0.06, 0), 0.13, 'xy', 10, Math.PI * 1.15, Math.PI * 1.85));
+  bs.line(V(0, hy - 0.32, 0), V(0, 2.24, 0));
+  bs.poly([V(-0.44, 2.22, 0), V(0.44, 2.22, 0), V(0.38, 1.3, 0), V(-0.38, 1.3, 0)], true);
+  bs.poly([V(-0.12, 2.22, 0), V(0, 2.06, 0), V(0.12, 2.22, 0)]);
+  bs.poly([V(-0.2, 1.3, 0), V(-0.26, 0.08, 0), V(-0.52, 0.04, 0)]).poly([V(0.2, 1.3, 0), V(0.26, 0.08, 0), V(0.52, 0.04, 0)]);
+  bs.poly([V(-0.44, 2.18, 0), V(-0.62, 1.72, 0), V(-0.56, 1.3, 0)]);
+  bs.line(V(0.44, 2.18, 0), V(0.88, 2.5, 0));
+  const boyMat = lineMat({ far: 40 }); boy.add(bs.build(boyMat));
+  const fore = new T.Group(); fore.position.set(0.88, 2.5, 0); boy.add(fore);
+  const fsk = new Sketch(); fsk.line(V(0, 0, 0), V(0.12, 0.5, 0)).poly(circle(V(0.14, 0.62, 0), 0.1, 'xy', 14));
+  for (const a of [-0.55, 0, 0.55]) fsk.line(V(0.14 + Math.sin(a) * 0.1, 0.62 + Math.cos(a) * 0.1, 0), V(0.14 + Math.sin(a) * 0.2, 0.62 + Math.cos(a) * 0.2, 0));
+  fore.add(fsk.build(boyMat));
+  const boyHit = new T.Mesh(new T.BoxGeometry(1.8, 3.3, 0.5), new T.MeshBasicMaterial()); boyHit.visible = false; boyHit.position.y = 1.65; boy.add(boyHit);
+  boy.updateMatrixWorld(true);
+  let waveAt = 2.2;
+  const boyItem = {
+    mesh: boyHit, mats: [boyMat], samples: [...bs.samples(380), ...fsk.samples(80).map((p) => p.add(fore.position))].map((p) => p.applyMatrix4(boy.matrixWorld)),
+    tip: { name: 'Abhishek', quip: document.querySelector('.ba-hi')?.textContent.trim() || '' },
+    onHover: (on) => { if (on) waveAt = clock?.getElapsedTime() ?? 0; },
+    onClick: () => { waveAt = clock.getElapsedTime(); },
+  };
+  hits.front.push(boyItem);
+
   // the cover is the door
   const coverHit = new T.Mesh(new T.BoxGeometry(W, TH, D), new T.MeshBasicMaterial()); coverHit.visible = false; coverHit.position.y = TH / 2; book.add(coverHit);
   book.updateMatrixWorld(true);
@@ -391,9 +420,10 @@ async function start() {
 
   /* ================================================================== the corridor, drawn on the page */
   const corridor = new T.Scene();
-  const CW = 3, CH = 4.2, Z0 = 6, END = -46;
   const doorSecs = [...document.querySelectorAll('.ba-door')];
-  const doorZ = (k) => -6 - 8 * k; // k = 0..4
+  const N = doorSecs.length, SP = 6;
+  const doorZ = (k) => -6 - SP * k; // left and right in turn; each door has a photo frame on the wall opposite
+  const CW = 3, CH = 4.2, Z0 = 6, END = doorZ(N - 1) - 12;
   const doorSide = (k) => (k % 2 === 0 ? -1 : 1);
   const walkTo = (z) => 4 - z;      // the walk value that puts the camera at z
   const WALK_MAX = walkTo(END + 3);
@@ -403,8 +433,8 @@ async function start() {
     hallSk.line(V(s * CW, 0, Z0), V(s * CW, 0, END)).line(V(s * CW, CH, Z0), V(s * CW, CH, END));
     hallLight.line(V(s * CW, 0.28, Z0), V(s * CW, 0.28, END));
     for (let z = Z0 - 2; z > END; z -= 4) {
-      if ([0, 1, 2, 3, 4].some((k) => doorSide(k) === s && Math.abs(z - doorZ(k)) < 1.6)) continue;
-      if ([-6.5, -14, -22, -30].some((fz) => Math.abs(z - fz) < 1.6)) continue;
+      if (doorSecs.some((_, k) => Math.abs(z - doorZ(k)) < 1.7)) continue;
+      if ([0.5, END + 5].some((fz) => Math.abs(z - fz) < 1.6)) continue;
       hallLight.line(V(s * CW, 0, z), V(s * CW, CH, z));
     }
   }
@@ -436,7 +466,9 @@ async function start() {
     leaf.add(ls.build(lMat));
     // its name, over the door
     const rot = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-    const num = label('Door ' + (k + 1), '500 64px Outfit', 0.2, { far: 34 });
+    const kn = sec.querySelector('.ba-door-n'), when = kn?.querySelector('span')?.textContent.trim() || '';
+    const kind = kn ? kn.firstChild.textContent.trim() : '';
+    const num = label([kind, when].filter(Boolean).join(', '), '500 64px Outfit', 0.2, { far: 34 });
     num.mesh.rotation.y = rot; num.mesh.position.set(x - side * 0.01, ht + 0.42, z); corridor.add(num.mesh);
     const ttl = label(sec.querySelector('h2').textContent.trim(), '250 140px Canela', 0.46, { far: 34 });
     ttl.mesh.rotation.y = rot; ttl.mesh.position.set(x - side * 0.01, ht + 0.78, z); corridor.add(ttl.mesh);
@@ -452,25 +484,71 @@ async function start() {
     const hit = new T.Mesh(new T.BoxGeometry(0.3, ht, wd), new T.MeshBasicMaterial()); hit.visible = false; hit.position.set(x, ht / 2, z); corridor.add(hit);
     const item = {
       k, side, z, leaf, arMat, mesh: hit, mats: [fMat, lMat, num.mat, ttl.mat], samples: frame.samples(460),
-      tip: { name: 'Door ' + (k + 1) + ': ' + sec.querySelector('h2').textContent.trim(), quip: '' },
+      tip: { name: sec.querySelector('h2').textContent.trim(), quip: when },
       onClick: () => clickDoor(k), sec,
     };
     hits.corridor.push(item);
     return item;
   });
 
-  // frames on the walls, with jokes in them (Claude's lines, for Abhishek's review)
-  const frames = [[1, -6.5, 'v1_final_FINAL_2.fig'], [-1, -14, 'this wall is a placeholder'], [1, -22, 'ship it. then fix it.'], [-1, -30, 'Untitled-1 (Copy) (3)']];
-  const frameMats = [];
-  for (const [side, z, text] of frames) {
-    const x = side * CW, s = new Sketch(), y0 = 1.35, y1 = 2.75, w = 1.2;
+  // photo frames: each door's first photo hangs on the wall opposite; the pictures load as you walk up to them
+  const photoTex = (src, w = 640, h = 480) => new Promise((ok) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+      c.getContext('2d').drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t);
+    };
+    im.onerror = () => ok(null); im.src = src;
+  });
+  const photoMat = () => new T.ShaderMaterial({
+    uniforms: { map: { value: null }, uOpacity: { value: 0 }, uNear: { value: 15 }, uFar: { value: 34 } },
+    vertexShader: 'varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform sampler2D map; uniform float uOpacity, uNear, uFar; varying vec2 vUv; varying float vD; void main(){ vec4 t = texture2D(map, vUv); float f = 1.0 - smoothstep(uNear, uFar, vD); gl_FragColor = vec4(t.rgb, uOpacity * f); }',
+    transparent: true, depthWrite: false, side: T.DoubleSide,
+  });
+  // Claude's lines, for Abhishek's review: the frames with no photo yet, and the two pairs at the ends
+  const jokes = ['image coming soon. ish.', 'alt="a great photo"', 'still exporting. 99%.', 'Rectangle 47', 'photo_final_v3.webp', 'insert photo here'];
+  const frameMats = [], photos = [];
+  let jk = 0;
+  const wallFrame = (side, z, w, y0, y1) => {
+    const x = side * CW - side * 0.005, s = new Sketch();
     s.poly([V(x, y0, z - w), V(x, y1, z - w), V(x, y1, z + w), V(x, y0, z + w)], true);
-    s.poly([V(x, y0 + 0.12, z - w + 0.12), V(x, y1 - 0.12, z - w + 0.12), V(x, y1 - 0.12, z + w - 0.12), V(x, y0 + 0.12, z + w - 0.12)], true);
-    const m = lineMat({ far: 34 }); corridor.add(s.build(m, { passes: 1 }));
-    const t = label(text, '400 56px Outfit', 0.24, { far: 34 });
-    t.mesh.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; t.mesh.position.set(x - side * 0.01, (y0 + y1) / 2, z); corridor.add(t.mesh);
-    frameMats.push(m, t.mat);
+    s.poly([V(x, y0 + 0.1, z - w + 0.1), V(x, y1 - 0.1, z - w + 0.1), V(x, y1 - 0.1, z + w - 0.1), V(x, y0 + 0.1, z + w - 0.1)], true);
+    const m = lineMat({ far: 34 }); corridor.add(s.build(m, { passes: 1 })); frameMats.push(m);
+    return { m, s };
+  };
+  const wallText = (side, z, y, text, font, h) => {
+    const t = label(text, font, h, { far: 34 });
+    t.mesh.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; t.mesh.position.set(side * CW - side * 0.012, y, z); corridor.add(t.mesh);
+    frameMats.push(t.mat); return t;
+  };
+  doors.forEach((d) => {
+    const side = -d.side, z = d.z, img = d.sec.querySelector('.ba-photos img');
+    if (!img) { wallFrame(side, z, 1.2, 1.35, 2.75); wallText(side, z, 2.05, jokes[jk++ % jokes.length], '400 56px Outfit', 0.24); return; }
+    const w = 1.25, h = w * 2 * 0.75, y0 = 1.25, { m, s } = wallFrame(side, z, w, y0, y0 + h);
+    const pm = photoMat(), mesh = plane(pm, (w - 0.1) * 2, h - 0.2);
+    mesh.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; mesh.position.set(side * CW - side * 0.01, y0 + h / 2, z); corridor.add(mesh);
+    const count = d.sec.querySelectorAll('.ba-photos img').length;
+    photos.push({ z, mat: pm, src: img.getAttribute('src'), state: 0 });
+    hits.corridor.push({ mesh, mats: [m], samples: s.samples(460), tip: { name: d.tip.name, quip: count + (count === 1 ? ' photo' : ' photos') + ' inside' }, onClick: () => goDoor(d.k) });
+  });
+  const loadPhotos = (cz) => photos.forEach((p) => {
+    if (p.state || Math.abs(cz - p.z) > 30) return;
+    p.state = 1;
+    photoTex(p.src).then((t) => { if (!t) return; p.mat.uniforms.map.value = t; gsap.to(p.mat.uniforms.uOpacity, { value: 1, duration: 0.8 }); });
+  });
+  for (const [side, z, text] of [[-1, 0.5, 'v1_final_FINAL_2.fig'], [1, 0.5, 'this wall is a placeholder'], [-1, END + 5, 'ship it. then fix it.'], [1, END + 5, 'Untitled-1 (Copy) (3)']]) {
+    wallFrame(side, z, 1.2, 1.35, 2.75); wallText(side, z, 2.05, text, '400 56px Outfit', 0.24);
   }
+  // the years, painted on the floor where each one starts
+  let lastYear = '';
+  doors.forEach((d) => {
+    const y = d.sec.dataset.year || ''; if (!y || y === lastYear) return; lastYear = y;
+    const t = label(y === 'now' ? 'Now' : y, '250 160px Canela', 1.3, { far: 34 });
+    t.mesh.rotation.x = -Math.PI / 2; t.mesh.position.set(0, 0.012, d.z + 3); corridor.add(t.mesh); frameMats.push(t.mat);
+  });
 
   // the end: double doors under the footer's line, which open back onto the start
   const endSk = new Sketch(), ew = 1.5, eh = 3.2;
@@ -612,15 +690,17 @@ async function start() {
     S.open = -1; S.camXT = -d.side * 0.9; S.yawT = -d.side * Math.PI / 2;
     if (!quiet) renderer.domElement.focus?.();
   }
-  // the header's door links walk there and open the door
+  // the header's years walk to that year's first door and open it
   const navLinks = [...document.querySelectorAll('.wk-chapters a')];
-  const setNav = (k) => navLinks.forEach((a, i) => a.classList.toggle('is-on', i === k));
+  const navAt = navLinks.map((a) => doorSecs.findIndex((sec) => '#' + sec.id === a.getAttribute('href')));
+  const setNav = (k) => navLinks.forEach((a, i) => a.classList.toggle('is-on', k >= 0 && navAt[i] <= k && (i === navLinks.length - 1 || k < navAt[i + 1])));
   setNav(-1);
-  navLinks.forEach((a, k) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const go = () => { closePanel(true); faceDoor(k); setTimeout(() => { if (S.focus === k) openPanel(k); }, 1300); };
+  function goDoor(k) {
+    if (k < 0) return;
+    const go = () => { closePanel(true); faceDoor(k); setTimeout(() => { if (S.focus === k) openPanel(k); }, 900 + Math.min(1600, Math.abs(S.walk - walkTo(doors[k].z)) * 40)); };
     if (S.mode === 'front') openBook(() => setTimeout(go, 300)); else go();
-  }));
+  }
+  navLinks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); goDoor(navAt[i]); }));
 
   /* ------------------------------------------------------------------ the gesture: Observer walks the camera */
   const walk = (dy) => {
@@ -632,7 +712,7 @@ async function start() {
     }
     if (S.open >= 0) return;
     if (S.focus >= 0) unfocus();
-    S.walkT = Math.max(0, S.walkT + dy * 0.012);
+    S.walkT = Math.max(0, S.walkT + dy * 0.02);
   };
   ST.observe({
     target: window, type: 'wheel', wheelSpeed: 1, tolerance: 4,
@@ -681,6 +761,12 @@ async function start() {
     raf = requestAnimationFrame(frame);
     const t = clock.getElapsedTime(), boil = Math.floor(t * 8) / 8;
     for (const m of mats) m.uniforms.uTime.value = boil;
+    // he waves when you arrive, now and then after, and whenever you point at him
+    if (S.mode === 'front') {
+      if (t - waveAt > 7) waveAt = t;
+      const w = t - waveAt < 2.2 || hovered === boyItem;
+      fore.rotation.z = w ? Math.sin((t - waveAt) * 10) * 0.55 : fore.rotation.z * 0.9;
+    }
 
     if (S.mode === 'front') {
       camera.position.set(camFront.x + ptr.x * 0.5, camFront.y + ptr.y * 0.3, camFront.z);
@@ -702,6 +788,7 @@ async function start() {
       }
       S.walkT = Math.min(S.walkT, WALK_MAX);
       const z = 4 - S.walk;
+      loadPhotos(z);
       camera.position.set(S.camX, 1.7 + Math.sin(S.walk * 1.7) * 0.025, z);
       camera.rotation.set(ptr.y * 0.04, S.yaw - ptr.x * 0.06, 0, 'YXZ');
     }
@@ -731,7 +818,7 @@ async function start() {
   raf = requestAnimationFrame(frame);
   const load = document.querySelector('.ba-load');
   if (load) gsap.to(load, { opacity: 0, duration: 0.6, delay: 0.2, onComplete: () => load.remove() });
-  const frontMats = [tableMat, bodyMat, bandMat, coverMat, frameMat, ...props.flatMap((p) => p.mats.filter((m) => m.uniforms.uDraw))];
+  const frontMats = [tableMat, bodyMat, bandMat, coverMat, frameMat, boyMat, ...props.flatMap((p) => p.mats.filter((m) => m.uniforms.uDraw))];
   frontMats.forEach((m, i) => gsap.fromTo(m.uniforms.uDraw, { value: 0 }, { value: 1, duration: 2.2, delay: 0.3 + i * 0.09, ease: 'power1.inOut' }));
   gsap.to([nameL.mat.uniforms.uOpacity, logoMat?.uniforms.uOpacity].filter(Boolean), { value: 1, duration: 1, delay: 1.8 });
   gsap.to(stickers, { opacity: 1, duration: 0.8, delay: 2.2, stagger: 0.1 });

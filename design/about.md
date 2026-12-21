@@ -6,7 +6,16 @@ HTML: https://human-in-loop.dev/design/about/
 
 What I love: coding, designing, leading a team, organising events, branding, and making an experience better.
 
-## Door 1: The dragon in the mess (2023, first year)
+The story in order: one door for each society, job, event and post.
+
+## Ghaziabad (College, November 2022)
+
+I started a B.Tech in Information Technology at Ajay Kumar Garg Engineering College, Ghaziabad.
+
+- Nov 2022: B.Tech, Information Technology, AKGEC
+- First Division: with Honours
+
+## Centre of Metaverse (Society, May 2023 to 2025)
 
 One evening in the mess, a friend was showing an AR dragon on his phone. He had built it himself. He told me a society called the Centre of Metaverse had put out a recruitment task, and anyone could build it and submit it.
 
@@ -14,13 +23,23 @@ I found their Instagram post and started building the game. I loved it so much t
 
 For three months I learned GitHub, and Unity for 2D and 3D games. After the final assessment I was made a member. It was fun, very serious, and remarkable: I learned, I grew, and I found friends and seniors along the way.
 
-That same May I also joined Footprints, the art society, as an artist.
+Its events have doors of their own, further down: Vision (May 2024) and Incursion (May 2025).
 
-- 3 months from trainee to member.
-- May 2023: AR/VR Developer, Centre of Metaverse.
-- May 2023: Artist, Team Footprints.
+- May 2023: AR/VR Developer
+- Jul 2024: Coordinator
+- May 2025: Head Coordinator
 
-## Door 2: Chittoor (September to December 2023)
+## Footprints (Society, May 2023)
+
+I joined Footprints, the art society, as an artist.
+
+> Stepping into the past, dancing into the future with Team Footprints at Time Machine Club.
+>
+> My Instagram, March 2024
+
+1 photo on the page.
+
+## Smart India Hackathon, Chittoor (Hackathon, September to December 2023)
 
 That year the government announced the Smart India Hackathon. A senior wanted to team up with our society because we did augmented reality, so I joined, with some of my seniors.
 
@@ -29,39 +48,136 @@ Our problem: a VR training simulator for NDRF trainees. None of us had built VR 
 We cleared the internal rounds and reached the finals at SVCET, Chittoor, on 19 and 20 December: 36 hours of building. We didn't win, but we came back with a lot of memories.
 
 > The hackathon clock ticks for a solid 36 hours, so make sure to recharge the day before.
-
-**The turning point.** Our team leader, Divy Sharma, was a designer. He introduced me to UI and UX, and I loved the UX part. I started learning it, and in November I joined Conatus, the tech society, as a designer.
+>
+> From my post after the finals
 
 Team Sambhav (C.O.M): Divy Sharma (team leader), Adviti Gangwar, Janhavi Verma, Abhishek Sharma, Apurva Krishna Singh, Priyanshu Saini.
 
-## Door 3: 404 Not Found (2024 to February 2025)
+- 1 week: from no VR at all to a working simulator
+- 36 hours: of finals at SVCET, Chittoor
 
-This door is the team that kept turning up: Apurva Krishna Singh, Krishna Mahajan, Nitish Kumar, and later Sahil Tomar.
+5 photos on the page.
 
-### The UX Hackathon at IIT Delhi
+## Conatus (Society, November 2023 to May 2025)
 
-I led the team.
+At the Smart India Hackathon, our team leader, Divy Sharma, was a designer. He introduced me to UI and UX, and I loved the UX part. I started learning it, and in November I joined Conatus, the tech society, as a designer.
 
-1. I overslept on day one and arrived two hours late.
-2. We spent an hour researching both problem statements, picked one at noon, and built everything in 2.5 hours.
-3. We reached the top 10 of 171 teams, even though I had typed the wrong team name on the submission.
-4. We wrote the presentation standing on the metro.
-5. When the judges called "404 Not Found", we thought for a second we were out. Then it hit us: "Yee, we wonnnnnn!"
+> To amazing Team Conatus... Farewell 2021-25.
+>
+> My Instagram, May 2025
 
+- Nov 2023: UX/UI Designer, Team Conatus
+
+1 photo on the page.
+
+## IDE Bootcamp, the first time (Bootcamp, February 2024)
+
+With Apurva Krishna Singh and Priyanshu Saini, I took part in the Innovation, Design and Entrepreneurship (IDE) Bootcamp. Our idea was a virtual reality training simulator for the defence and healthcare industries.
+
+The presentation didn't go exactly as planned, but we learned a lot from the judges' feedback, and it helped us refine the idea.
+
+2 photos on the page.
+
+## IIT Jodhpur (Trip, February 2024)
+
+> It was a great experience to visit Jodhpur, enjoyed a lot and learnt more.
+>
+> My Instagram, February 2024
+
+1 photo on the page.
+
+## A call with Love Babbar (A call, 2024)
+
+I was very grateful for the chance to talk with Love Babbar bhaiya on a Google Meet. What stayed with me:
+
+- Keep learning from books and docs, and share what you learn in posts.
+- Reach out to professionals for guidance. Be patient, and say thank you.
+- Bring new technologies into your projects, such as generative AI in web development.
+- Polish your resume and practise speaking regularly.
+- Remember why you started.
+
+## Vision (Workshop, Centre of Metaverse, May 2024)
+
+Organising the Vision workshop with the Centre of Metaverse was an incredible experience. It was an introduction to the world of AR and VR.
+
+Day one was AR, VR, 3D modelling and careers in these fields, then a hands-on session in Blender. Day two was development in Unity: image tracking with the Vuforia engine and building a database. I helped students build an AR app with Vuforia image tracking, add interfaces in Unity for mobile, and build it for Android.
+
+At the end of each day a quiz tied what we had learned to anime and the real world, and picked the students for VR hands-on time. Our goal was to introduce students to the Centre of Metaverse, and we achieved it.
+
+4 photos on the page.
+
+## Design Odyssey (Event, IIT Delhi, May 2024)
+
+I went to the Design Odyssey at the Department of Design, IIT Delhi, with my mates Apurva Krishna Singh, Krishna Mahajan, Kavyansh Gupta, Preet Rajput, Aparna Singh and Vanshika Goyal. It showed us that creativity is a continuous journey of exploring new ideas.
+
+- Day one: the keynote, and a zine workshop where we made our own zines.
+- Day two: the exhibition, from traditional crafts to modern innovations.
+- Day three: a typography workshop where we made our own type, and keynotes on storytelling and AI in design.
+> Dreams do come true... IIT Delhi!
+>
+> My Instagram, June 2024
+
+5 photos on the page.
+
+## 100xDevs meetup (Meetup, Delhi, July 2024)
+
+My first 100xDevs meetup, organised by Harkirat Singh: sessions with Manu Arora, Raj Vikramaditya and Sameer Sadana, and takeaways from Harkirat Singh himself. I wrote about the journeys, the lessons and the advice in a post on Medium.
+
+2 photos on the page.
+
+## No-Code, Design and AI (Event, Microsoft, August 2024)
+
+A memorable day at Microsoft, at the No-Code, Design and AI event hosted by the Azure Development Community, with speakers from EPYC, Microsoft, boAt and Hike.
+
+4 photos on the page.
+
+## SpaceShft (Work, August to September 2024)
+
+My first design internship: UI/UX Designer intern at SpaceShft.
+
+## 404 Not Found wins (Hackathon, IIT Delhi, October 2024)
+
+The UX Hackathon at IIT Delhi. I led the team: Apurva Krishna Singh, Krishna Mahajan and Nitish Kumar.
+
+- I overslept on day one and arrived two hours late.
+- We spent an hour researching both problem statements, picked one at noon, and built everything in 2.5 hours.
+- We reached the top 10 of 171 teams, even though I had typed the wrong team name on the submission.
+- We wrote the presentation standing on the metro.
+- When the judges called "404 Not Found", we thought for a second we were out. Then it hit us: "Yee, we wonnnnnn!"
 The year before, at the same hackathon, we had lost in the final.
 
-### IDE Bootcamp, twice
+- Top 10: of 171 teams, then first place
+- 2.5 hours: from a problem statement to a product
 
-In 2024, a VR training simulator for defence and healthcare. The pitch didn't go exactly as planned. In February 2025, a top-5 finish with RescueX, a VR platform for industrial training.
+4 photos on the page.
 
-### Also in this stretch
+## The Shared Wallet (Hackathon, Tutedude, October 2024)
 
-- The Vision workshop at the Centre of Metaverse, where I taught students to build an AR app.
-- The Design Odyssey at IIT Delhi.
-- Coordinator at the Centre of Metaverse, from July 2024.
-- My first design internship, at SpaceShft, in August 2024.
+Managing shared family expenses, like groceries or holidays, often leads to confusion. Tracking who paid what shouldn't be a hassle. For a Tutedude hackathon, with Krishna Mahajan, Nitish Kumar, Apurva Krishna Singh and Ashirwad Gupta, I designed a Shared Wallet for PhonePe:
 
-## Door 4: Incursion (2 May 2025, CSIT Block, AKGEC)
+- Easy contributions into the shared wallet.
+- Clear tracking of each person's contributions and spending.
+- Spending limits.
+- Permissions: admin, contributor or viewer.
+- Real-time notifications on every transaction.
+
+1 photo on the page.
+
+## RescueX, top 5 (Bootcamp, 17 to 21 February 2025)
+
+Our team secured a top 5 spot at the IDE Bootcamp organised by the Indian government, at CT Group of Institutions. We went in as Team 404-Not Found, to use virtual reality on real-world problems. Our idea, RescueX, is a VR training platform for industry.
+
+Every day was packed: design thinking, pitching, business strategy, funding, IP and patents, user experience and ergonomics. Learning, unlearning, and growing together.
+
+Team 404-Not Found: Apurva Krishna Singh, Sahil Tomar, Krishna Mahajan, Kartikesh Upadhyay, Abhishek Sharma.
+
+4 photos on the page.
+
+## BrandContext (Work, remote, April 2025 to March 2026)
+
+UI/UX Designer and Interface Specialist. I designed the SaaS product's dashboards, learning system, CMS and voice-AI assistant interface, and designed and built the company website in Framer.
+
+## Incursion (Event, Centre of Metaverse, 2 May 2025, CSIT Block, AKGEC)
 
 The Centre of Metaverse was a new society. Its domains were 3D modelling, development and games, and very few students were interested in them. Most college events were boring lectures, while students come to events to have fun and learn. So we turned a whole block of the building into a game.
 
@@ -71,30 +187,33 @@ We partnered with Bharat XR. Sairam Kaushik, Developer Relations at Bharat XR, g
 
 The last event had 50 participants. This one had 200 students register and attend, which was the most the hall could hold.
 
-- May 2025: Head Coordinator, Centre of Metaverse.
+- 50 to 200: students, a full hall
+- 10: riddles across the CSIT Block
 
-## Door 5: Now (June 2025 to now)
+4 photos on the page.
 
-- **Fragment, Noida.** Product Designer from June 2025, Lead Product Designer from February 2026. Designed B2B, B2C, and SaaS digital products across MedTech, e-commerce, and luxury sectors for clients including Tramontina India and Kalyani India.
-- **BrandContext, remote.** April 2025 to March 2026. Designed the SaaS product's dashboards, learning system, CMS and voice-AI assistant interface, and designed and built the company website in Framer.
+## Google Cloud Summit India (Event, Hyatt Regency, May 2025)
 
-Case studies: [Tramontina](https://human-in-loop.dev/design/work/tramontina.md), [Elixir](https://human-in-loop.dev/design/work/elixir.md), [Syrma Johari](https://human-in-loop.dev/design/work/syrma-johari.md).
+With Sahil Tomar, I explored the sandbox, where Google teams showed Imagen 3, Veo 2, Chirp and Lyria, then the keynote, "You can just build things!", and a panel on the AI-powered developer.
 
-## The years, in order
+In the Cloud Hero lab we had to finish labs quickly and correctly to earn points, building real-world AI applications with Gemini and Imagen. I was super happy to get 2nd place out of 55.
 
-- Nov 2022: starts a B.Tech in Information Technology at Ajay Kumar Garg Engineering College.
-- May 2023: AR/VR Developer, Centre of Metaverse. Artist, Team Footprints.
-- Sep 2023: Smart India Hackathon begins.
-- Nov 2023: UX/UI Designer, Team Conatus.
-- Dec 2023: Smart India Hackathon finals, Chittoor.
-- 2024: IDE Bootcamp; the Vision workshop; the Design Odyssey at IIT Delhi.
-- Jul 2024: Coordinator, Centre of Metaverse.
-- Aug 2024: UI/UX Designer intern, SpaceShft.
-- 2024: wins the UX Hackathon at IIT Delhi as 404 Not Found.
-- Feb 2025: top 5 at the IDE Bootcamp with RescueX.
-- Apr 2025: UI/UX Designer, BrandContext.
-- May 2025: Incursion. Head Coordinator, Centre of Metaverse.
-- Jun 2025: Product Designer, Fragment.
-- Feb 2026: Lead Product Designer, Fragment.
+- 2nd of 55: in the Cloud Hero lab
+
+4 photos on the page.
+
+## Fragment (Work, Noida, June 2025 to now)
+
+Product Designer from June 2025. Lead Product Designer from February 2026.
+
+Designed B2B, B2C, and SaaS digital products across MedTech, e-commerce, and luxury sectors for clients including Tramontina India and Kalyani India.
+
+Case studies
+
+- Tramontina
+- Elixir
+- Syrma Johari
+
+## The loop
 
 `while (designing) { look(); make(); look(); }`

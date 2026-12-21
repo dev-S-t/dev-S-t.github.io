@@ -1,5 +1,25 @@
 # Abhishek's About page: content draft
 
+**Update, 2026-12-21 (second pass).** Abhishek asked for:
+- one door per society, job, event and post, in date order, with no mixing;
+- every LinkedIn post on the page;
+- photos from his LinkedIn and Instagram and the Centre of Metaverse's Instagram;
+- the first door renamed from "The dragon in the mess" to "Centre of Metaverse";
+- a figure of him waving at the start.
+
+The page now has 20 doors, and the live text is in design/about/index.html. The sections below are the first draft, kept for the record.
+
+Still open, for Abhishek:
+- More history for Footprints, Conatus and the Centre of Metaverse. He said there is more than he told.
+- Photos for the doors that have none: AKGEC, the Centre of Metaverse (2023), the Love Babbar call, SpaceShft, BrandContext and Fragment.
+- IIT Jodhpur: what was the event?
+- The Love Babbar call: when?
+- The Instagram "Dreams do come true... IIT Delhi!" post (June 2024) is filed under the Design Odyssey. Is that right, or was it the first UX Hackathon, the one they lost in the final?
+- The techno-conclave where he worked as a designer.
+- Incursion: one day or two.
+- Grade: 9.18 or 8.73.
+- Title: Product or Lead Product Designer.
+
 For /design/about/. The build plan is in `abhishek-about.md`.
 
 Abhishek told the story in chat on 2026-12-21 and asked for it to be curated with his LinkedIn. The lines below stay close to his own words, from the chat and from his LinkedIn posts. All of it is a draft for him to approve, and nothing goes on the page until he has.

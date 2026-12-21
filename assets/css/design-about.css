@@ -71,6 +71,18 @@
 .ba-cases a { display: inline-block; padding: 12px 22px; border: 1px solid var(--ink); border-radius: 999px; font-size: var(--p-lg); line-height: 24px; color: var(--ink); transition: background .3s, color .3s; }
 .ba-cases a:hover { background: var(--ink); color: var(--bg); }
 
+/* photos from his posts: a loose wall of prints, each in a hairline frame */
+.ba-photos { columns: 3 220px; column-gap: 16px; margin: 64px 0 0; max-width: var(--wk-max); }
+.ba-photos figure { break-inside: avoid; margin: 0 0 16px; padding: 8px; border: 1px solid var(--line); background: var(--bg); transition: border-color .3s; }
+.ba-photos figure:hover { border-color: var(--ink); }
+.ba-photos img { display: block; width: 100%; height: auto; }
+.ba-photos a { display: block; }
+.ba-photos figcaption { margin-top: 8px; font-size: var(--p-sm); line-height: var(--lh-p-sm); color: var(--mute); }
+.ba-see { margin: 40px 0 0; max-width: var(--ba-max); font-size: var(--p); line-height: var(--lh-p); color: var(--mute); }
+.ba-body .ba-also, .ba-body .ba-beats { margin-top: 24px; }
+.ba-tl a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease); }
+.ba-tl a:hover, .ba-tl a:focus-visible { background-size: 100% 1px; }
+
 /* ---------- the years: one line down the page ---------- */
 .ba .ba-years h2 { font-size: var(--h2); line-height: var(--lh2); }
 .ba-tl { position: relative; margin: 48px 0 0; padding: 0; list-style: none; max-width: var(--ba-max); }
@@ -140,6 +152,7 @@ html.ba-3d, html.ba-3d body { height: 100%; overflow: hidden; overscroll-behavio
 .ba-3d .ba-door.is-open h2, .ba-3d .ba-door.is-open .wk-two { opacity: 1; transform: none; }
 .ba-3d .ba-door.is-open .ba-pair, .ba-3d .ba-door.is-open .ba-roles { grid-template-columns: 1fr; gap: 48px; }
 .ba-3d .ba-door.is-open .ba-facts { gap: 24px; }
+.ba-3d .ba-door.is-open .ba-photos { columns: 2; }
 .ba-3d .ba-door.is-open .ba-facts dt { font-size: var(--h5); line-height: var(--lh5); }
 
 /* the HUD: what to do now, and the way out */
