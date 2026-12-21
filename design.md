@@ -16,7 +16,7 @@ Blood, sweat, and tears were sacrificed.
 Case studies: [Tramontina](https://human-in-loop.dev/design/work/tramontina.md), [Elixir](https://human-in-loop.dev/design/work/elixir.md), [Syrma Johari](https://human-in-loop.dev/design/work/syrma-johari.md).
 
 ## About
-I'm Abhishek, an Information Technology graduate with Honours who left the engineering track for product design and brought the engineer's brain along. [LinkedIn](https://www.linkedin.com/in/sharma-abhii/).
+I'm Abhishek, an Information Technology graduate with Honours who left the engineering track for product design and brought the engineer's brain along. [LinkedIn](https://www.linkedin.com/in/sharma-abhii/). The whole story: [About Abhishek](https://human-in-loop.dev/design/about.md).
 
 ## The Craft & the Kit
 Everything I reach for, from the first wireframe to the last line of code.
