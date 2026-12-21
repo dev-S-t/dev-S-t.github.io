@@ -95,7 +95,7 @@ With Apurva Krishna Singh and Priyanshu Saini, I took part in the Innovation, De
 
 The presentation didn't go exactly as planned, but we learned a lot from the judges' feedback, and it helped us refine the idea.
 
-2 photos on the page.
+4 photos on the page.
 
 ## IIT Jodhpur (Trip, February 2024)
 
@@ -168,7 +168,7 @@ The year before, at the same hackathon, we had lost in the final.
 - Top 10: of 171 teams, then first place
 - 2.5 hours: from a problem statement to a product
 
-4 photos on the page.
+13 photos on the page.
 
 ## The Shared Wallet (Hackathon, Tutedude, October 2024)
 

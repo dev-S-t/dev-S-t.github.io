@@ -8,4 +8,8 @@ Abhishek Sharma's own photos, taken from his posts at his request on 2026-12-21.
 - Sent by Abhishek directly, on 2026-12-21: google-summit-1..16 (Google Cloud Summit India, Hyatt Regency, Delhi, May 2025; shrunk to 1000px) and techno-5, techno-6, techno-14, techno-15 (Techno Conclave 2023).
 - Divy Sharma's case study, divysharma-com.vercel.app/p/techno, at Abhishek's request on 2026-12-21: techno-1..4, techno-7..13, techno-16, techno-17 (Techno Conclave 2023, shrunk to 1200px). Abhishek was the junior lead designer on this work, under Divy. The page credits Divy and links to his case study. If Divy asks, take these down.
 
+- Sent by Abhishek directly, on 2026-12-21, for the 404 Not Found door: iit-delhi-5..13, photos of student posters and process sheets on show at IIT Delhi's Department of Design. The work in them belongs to the students who made it.
+
+- Sent by Abhishek directly, on 2026-12-21: ide-2024-3 and ide-2024-4 (IDE Bootcamp Phase-II, Jaypee Institute of Information Technology, Noida).
+
 Other people appear in many of these photos. They were posted publicly by Abhishek or his society; if anyone asks to be taken out, take the photo down.
