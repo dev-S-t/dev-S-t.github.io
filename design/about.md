@@ -56,7 +56,7 @@ Team Sambhav (C.O.M): Divy Sharma (team leader), Adviti Gangwar, Janhavi Verma, 
 - 1 week: from no VR at all to a working simulator
 - 36 hours: of finals at SVCET, Chittoor
 
-5 photos on the page.
+4 photos on the page.
 
 ## Conatus (Society, November 2023 to May 2025)
 
