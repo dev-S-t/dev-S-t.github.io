@@ -200,7 +200,7 @@ In the Cloud Hero lab we had to finish labs quickly and correctly to earn points
 
 - 2nd of 55: in the Cloud Hero lab
 
-4 photos on the page.
+16 photos on the page.
 
 ## Fragment (Work, Noida, June 2025 to now)
 
