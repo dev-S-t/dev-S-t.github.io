@@ -70,6 +70,25 @@ At the Smart India Hackathon, our team leader, Divy Sharma, was a designer. He i
 
 1 photo on the page.
 
+## Techno Conclave 2023 (Event, Team Conatus, December 2023)
+
+Techno Conclave is the annual techfest of design, entrepreneurship and technology, run by Team Conatus at AKGEC. In 2023 it ran for five days: a workshop on 2 December, then seminars from 4 to 7 December in the CS/IT Seminar Hall.
+
+Divy Sharma, my senior, led the design. I was the junior lead designer, working on the branding, the posters, the website, the event pass and the rest of what people saw and held.
+
+The fest had been promoted with a single poster before. This time it got a whole plan: posters and billboards, a poster for each speaker, a website with the schedule and registration, social media posts, and a pass.
+
+The pass did more than we expected. It made check-in quicker, and a hole punch on it for each meal made the food go round with less waste.
+
+Divy's full case study: Techno Conclave, by Divy Sharma. The design images here are from it.
+
+- 200+: entries
+- 6: keynote sessions
+- 2: workshops
+- 20+: hours of learning
+
+17 photos on the page.
+
 ## IDE Bootcamp, the first time (Bootcamp, February 2024)
 
 With Apurva Krishna Singh and Priyanshu Saini, I took part in the Innovation, Design and Entrepreneurship (IDE) Bootcamp. Our idea was a virtual reality training simulator for the defence and healthcare industries.
