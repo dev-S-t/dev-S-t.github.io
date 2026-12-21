@@ -32,6 +32,9 @@ Everything I reach for, from the first wireframe to the last line of code.
 
 ## Experience
 - Information Technology, with Honours.
+- SpaceShft, August to September 2024: UI/UX Designer intern. My first design internship.
+- BrandContext, April 2025 to March 2026, remote: UI/UX Designer & Interface Specialist. Designed the SaaS product's dashboards, learning system, CMS and voice-AI assistant interface, and designed and built the company website in Framer.
+- Fragment, Noida, June 2025 to now: Product Designer, then Lead Product Designer from February 2026. Designed B2B, B2C, and SaaS digital products across MedTech, e-commerce, and luxury sectors for clients including Tramontina India and Kalyani India.
 - ASB Connect, Fall 2025: UX & Interaction Designer.
 - Syrma Johari - Medtech, Winter 2026: Lead Designer & Developer.
 - Tramontina, Summer 2026: Product Designer & Client POC.

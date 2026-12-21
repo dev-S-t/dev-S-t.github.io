@@ -139,10 +139,6 @@ A memorable day at Microsoft, at the No-Code, Design and AI event hosted by the 
 
 4 photos on the page.
 
-## SpaceShft (Work, August to September 2024)
-
-My first design internship: UI/UX Designer intern at SpaceShft.
-
 ## 404 Not Found wins (Hackathon, IIT Delhi, October 2024)
 
 The UX Hackathon at IIT Delhi. I led the team: Apurva Krishna Singh, Krishna Mahajan and Nitish Kumar.
@@ -181,10 +177,6 @@ Team 404-Not Found: Apurva Krishna Singh, Sahil Tomar, Krishna Mahajan, Kartikes
 
 6 photos on the page.
 
-## BrandContext (Work, remote, April 2025 to March 2026)
-
-UI/UX Designer and Interface Specialist. I designed the SaaS product's dashboards, learning system, CMS and voice-AI assistant interface, and designed and built the company website in Framer.
-
 ## Incursion (Event, Centre of Metaverse, 2 May 2025, CSIT Block, AKGEC)
 
 The Centre of Metaverse was a new society. Its domains were 3D modelling, development and games, and very few students were interested in them. Most college events were boring lectures, while students come to events to have fun and learn. So we turned a whole block of the building into a game.
@@ -209,18 +201,6 @@ In the Cloud Hero lab we had to finish labs quickly and correctly to earn points
 - 2nd of 55: in the Cloud Hero lab
 
 16 photos on the page.
-
-## Fragment (Work, Noida, June 2025 to now)
-
-Product Designer from June 2025. Lead Product Designer from February 2026.
-
-Designed B2B, B2C, and SaaS digital products across MedTech, e-commerce, and luxury sectors for clients including Tramontina India and Kalyani India.
-
-Case studies
-
-- Tramontina
-- Elixir
-- Syrma Johari
 
 ## The loop
 
