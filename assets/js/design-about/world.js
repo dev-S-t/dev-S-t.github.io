@@ -630,6 +630,47 @@ async function start() {
     side: T.BackSide, depthWrite: false,
   }));
   paperSky.renderOrder = -10; sky.add(paperSky);
+  // soft daylight, only for the paper plane
+  sky.add(new T.HemisphereLight(0xffffff, 0xd9d4ca, 1.7));
+  { const sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(2.5, 5, 3); sky.add(sun); }
+
+  // clouds: paper cut-outs with a pencil edge and soft shading underneath, made on canvas (four shapes, shared)
+  const cloudTexes = [0, 1, 2, 3].map((v) => {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+    const n = 4 + v, bumps = [];
+    for (let i = 0; i < n; i++) { const r = rand(46, 92) * (i === 0 || i === n - 1 ? 0.7 : 1); bumps.push([70 + (372 * i) / (n - 1), 196 - r * rand(0.45, 0.85), r]); }
+    const base = () => { x.beginPath(); x.ellipse(256, 200, 200, 34, 0, 0, TAU); };
+    const all = (fn) => { bumps.forEach(([bx, by, r]) => { x.beginPath(); x.arc(bx, by, r, 0, TAU); fn(); }); base(); fn(); };
+    x.strokeStyle = '#6f6b62'; x.lineWidth = 5; x.lineJoin = 'round'; all(() => x.stroke());
+    x.fillStyle = '#fbfaf6'; all(() => x.fill());
+    x.globalCompositeOperation = 'source-atop';
+    const g = x.createLinearGradient(0, 40, 0, 236); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(150,144,132,0.10)'); g.addColorStop(1, 'rgba(120,114,102,0.34)');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+    x.strokeStyle = 'rgba(110,105,95,0.28)'; x.lineWidth = 1.6;
+    for (let i = 0; i < 26; i++) { const hx = rand(90, 420), hy = rand(196, 226); x.beginPath(); x.moveTo(hx, hy); x.lineTo(hx + 16, hy - 10); x.stroke(); }
+    bumps.forEach(([bx, by, r]) => { x.strokeStyle = 'rgba(110,105,95,0.22)'; x.lineWidth = 2; x.beginPath(); x.arc(bx + r * 0.15, by + r * 0.2, r * 0.55, Math.PI * 0.15, Math.PI * 0.75); x.stroke(); });
+    const t = new T.CanvasTexture(c); t.anisotropy = 8; t.userData.keep = true; return t;
+  });
+  const cloudMat = (tex, near = 18, far = 34) => new T.ShaderMaterial({
+    uniforms: { map: { value: tex }, uOpacity: { value: 1 }, uNear: { value: near }, uFar: { value: far } },
+    vertexShader: 'varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform sampler2D map; uniform float uOpacity, uNear, uFar; varying vec2 vUv; varying float vD; void main(){ vec4 t = texture2D(map, vUv); float f = 1.0 - smoothstep(uNear, uFar, vD); gl_FragColor = vec4(t.rgb, t.a * uOpacity * f); }',
+    transparent: true, depthWrite: false,
+  });
+
+  // the paper plane you fly with: folded from one sheet, lit by the sky, edges in pencil
+  const plane3 = new T.Group(); plane3.scale.setScalar(0.62); sky.add(plane3);
+  const planeMesh = (() => {
+    const nose = [0, 0.03, -1.05], lt = [-0.9, 0.14, 0.5], rt = [0.9, 0.14, 0.5], ct = [0, 0.0, 0.5], kb = [0, -0.24, 0.5], lf = [-0.16, 0.02, 0.5], rf = [0.16, 0.02, 0.5];
+    const tri = [nose, lt, lf, nose, lf, ct, nose, ct, rf, nose, rf, rt, nose, ct, kb, nose, kb, ct].flat();
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(tri, 3)); g.computeVertexNormals();
+    const m = new T.Mesh(g, new T.MeshLambertMaterial({ color: 0xf3f1eb, side: T.DoubleSide, flatShading: true }));
+    m.add(new T.LineSegments(new T.EdgesGeometry(g, 1), new T.LineBasicMaterial({ color: 0x77736a })));
+    plane3.add(m); return m;
+  })();
+  const pf = { x: 0, roll: 0 };
+  // Claude's line, for Abhishek's review
+  const planeItem = { mesh: planeMesh, mats: [], tip: { name: 'The paper plane', quip: 'Folded in one try. The fifth one.' }, onClick: () => { gsap.fromTo(pf, { roll: 0 }, { roll: TAU, duration: 1.1, ease: 'power2.inOut' }); snd.whoosh?.(); } };
   const skyDust = new Dust(sky, 360, () => ({ x0: -6, x1: 6, y0: -3, y1: 3.5, z0: camera.position.z - 26, z1: camera.position.z + 1 }));
 
   // paper for the cards: grain and a few fibres, made once
@@ -645,7 +686,7 @@ async function start() {
   const shadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
     x.filter = 'blur(20px)'; x.fillStyle = 'rgba(40,34,20,0.55)'; x.fillRect(48, 52, 160, 156);
-    const t = new T.CanvasTexture(c); return t;
+    const t = new T.CanvasTexture(c); t.userData.keep = true; return t;
   })();
   const shadowMat = () => new T.ShaderMaterial({
     uniforms: { map: { value: shadowTex }, uOpacity: { value: 0 } },
@@ -736,7 +777,10 @@ async function start() {
     const card = (it, tex, w, h) => {
       const sm = shadowMat(), sh = plane(sm, w * 1.32, h * 1.32 + 0.25); sh.position.set(0.1, -0.16, -0.12); sh.renderOrder = 1; it.g.add(sh); it.mats.push([sm, 0.75]);
       const m = photoMat(); m.uniforms.uNear.value = 15; m.uniforms.uFar.value = 26; m.uniforms.map.value = tex;
-      const mesh = plane(m, w, h); mesh.renderOrder = 2; it.g.add(mesh); it.mats.push([m, 1]); return mesh;
+      const mesh = plane(m, w, h); mesh.renderOrder = 2; it.g.add(mesh); it.mats.push([m, 1]);
+      const cw = Math.max(w, h * 0.8) * 0.95, ch = cw / 2, cm = cloudMat(cloudTexes[J.items.length % 4], 15, 26), cl = plane(cm, cw, ch);
+      cl.position.set(rand(-0.15, 0.15), -h / 2 - ch * 0.4, 0.08); cl.renderOrder = 4; it.g.add(cl); it.mats.push([cm, 1]);
+      return mesh;
     };
     const outline = (it, w, h, mesh, tip, onClick) => {
       const o = new Sketch(), hw = w / 2 + 0.07, hh = h / 2 + 0.07;
@@ -751,7 +795,7 @@ async function start() {
     const imgs = [...d.sec.querySelectorAll('.ba-photos img')];
     // the title, straight ahead, with the drawn thing for this kind of door beside it
     let z = -9;
-    { const tx = cardTex(title), w = 3.7, h = w / tx.a, it = item(z, 0, 0.55, 0); card(it, tx.t, w, h);
+    { const tx = cardTex(title), w = 3.7, h = w / tx.a, it = item(z, 0, 0.55, 0); it.near = 5; card(it, tx.t, w, h);
       const tm = own(lineMat({ far: 40, draw: 1, opacity: 0 })), th = thing(d.kind).build(tm); th.scale.setScalar(0.62); th.position.set(2.6, -2.1, -0.4); th.rotation.y = -0.5; it.g.add(th); it.mats.push([tm, 1]); it.spin = th; }
     // the story, card by card, with the photos spread between
     const seq = []; let pi = 0;
@@ -786,26 +830,32 @@ async function start() {
     if (next) sign(1.5, 'Next door', next.tip.name, true, () => goDoor(d.k + 1), { name: next.tip.name, quip: next.tip.quip });
     J.end = 2 - (z + 5.2);
 
-    // the thread you follow, and the knots the cards stand on
-    const th = new Sketch(), pts = [];
-    for (let zz = 1; zz > z - 4; zz -= 0.5) pts.push(V(Math.sin(zz * 0.17) * 0.9, -1.75 + Math.sin(zz * 0.11) * 0.22, zz));
-    th.poly(pts);
-    J.items.forEach((it) => { const p = V(Math.sin(it.base.z * 0.17) * 0.9, -1.75 + Math.sin(it.base.z * 0.11) * 0.22, it.base.z); th.poly(circle(p, 0.09, 'xz', 12), true); });
-    const thm = own(lineMat({ far: 40, draw: 1, opacity: 0.65 })); add(th.build(thm));
+    // the sky: clouds at every depth on both sides, a sea of cloud below, and a few birds in lines
+    for (let zz = 2; zz > z - 18; zz -= 3.2) {
+      const sd = Math.random() < 0.5 ? -1 : 1, w = rand(2.2, 5.5), m = cloudMat(cloudTexes[Math.floor(rand(0, 4))]);
+      const cl = add(plane(m, w, w / 2)); cl.position.set(sd * rand(4.8, 14), rand(-2.2, 5.5), zz + rand(-1, 1)); cl.renderOrder = -2;
+      if (Math.random() < 0.6) { const w2 = rand(6, 10), m2 = cloudMat(cloudTexes[Math.floor(rand(0, 4))], 16, 36), sea = add(plane(m2, w2, w2 / 2)); m2.uniforms.uOpacity.value = 0.75; sea.position.set((Math.random() < 0.5 ? -1 : 1) * rand(2.5, 15), rand(-7, -5.6), zz + rand(-1, 1)); sea.renderOrder = -3; }
+    }
+    J.birds = [];
+    for (let zz = -6; zz > z - 6; zz -= rand(9, 15)) {
+      const bs = new Sketch(), bm = own(lineMat({ far: 40, draw: 1, opacity: 0.7 }));
+      bs.poly([V(-0.28, 0.1, 0), V(-0.12, 0.02, 0), V(0, -0.03, 0)]).poly([V(0, -0.03, 0), V(0.12, 0.02, 0), V(0.28, 0.1, 0)]);
+      const bird = add(bs.build(bm, { passes: 1 })); bird.position.set(rand(-5, 5), rand(1.6, 3.6), zz); bird.userData.ph = rand(0, TAU); bird.userData.vx = rand(-0.004, 0.004); J.birds.push(bird);
+    }
     // doodles in the distance, for depth: scribbled clouds, sparks, spirals, loops
     const dd = new Sketch();
-    for (let zz = -4; zz > z - 10; zz -= 2.6) {
-      const sd = Math.random() < 0.5 ? -1 : 1, c = V(sd * rand(4.5, 10), rand(-2.5, 4.5), zz + rand(-1, 1)), kind = Math.floor(rand(0, 4));
+    for (let zz = -4; zz > z - 10; zz -= 4.2) {
+      const sd = Math.random() < 0.5 ? -1 : 1, c = V(sd * rand(4.5, 10), rand(-2.5, 4.5), zz + rand(-1, 1)), kind = Math.floor(rand(1, 4));
       if (kind === 0) { const r = rand(0.35, 0.7); for (let j = 0; j < 4; j++) dd.poly(circle(V(c.x + j * r * 0.9 - r * 1.3, c.y + (j % 2) * r * 0.35, c.z), r * (j % 2 ? 0.85 : 0.65), 'xy', 18, Math.PI * 0.05, Math.PI * 1.05)); dd.line(V(c.x - r * 2, c.y - r * 0.4, c.z), V(c.x + r * 2.4, c.y - r * 0.4, c.z)); }
       else if (kind === 1) { const r = rand(0.15, 0.3); for (let j = 0; j < 4; j++) { const an = j * Math.PI / 4; dd.line(V(c.x - Math.cos(an) * r, c.y - Math.sin(an) * r, c.z), V(c.x + Math.cos(an) * r, c.y + Math.sin(an) * r, c.z)); } }
       else if (kind === 2) { const sp = []; for (let j = 0; j < 40; j++) { const an = j * 0.45, r = 0.03 + j * 0.012; sp.push(V(c.x + Math.cos(an) * r, c.y + Math.sin(an) * r, c.z)); } dd.poly(sp); }
       else { const lp = []; for (let j = 0; j < 36; j++) { const tt = j / 35 * TAU; lp.push(V(c.x + Math.sin(tt) * 0.6, c.y + Math.sin(tt * 2) * 0.25, c.z + Math.cos(tt) * 0.2)); } dd.poly(lp); }
     }
     const ddm = own(lineMat({ far: 42, draw: 1, opacity: 0.5 })); add(dd.build(ddm, { passes: 1 }));
-    J.p = -7; J.pT = 0; J.pull = 0;
+    J.p = -7; J.pT = 0; J.pull = 0; pf.x = 0;
   }
   function disposeJourney() {
-    J.objs.forEach((o) => { sky.remove(o); o.traverse((c) => { c.geometry?.dispose(); if (c.material) { c.material.uniforms?.map?.value?.dispose?.(); c.material.dispose(); } }); });
+    J.objs.forEach((o) => { sky.remove(o); o.traverse((c) => { c.geometry?.dispose(); if (c.material) { const tx = c.material.uniforms?.map?.value; if (tx && !tx.userData?.keep) tx.dispose(); c.material.dispose(); } }); });
     J.lmats.forEach((m) => { const i = mats.indexOf(m); if (i >= 0) mats.splice(i, 1); });
     J.objs = []; J.items = []; J.clicks = []; J.lmats = []; J.k = -1;
   }
@@ -813,7 +863,7 @@ async function start() {
   function stepJourney(t) {
     const cz = camera.position.z;
     for (const it of J.items) {
-      const dist = cz - it.base.z, want = dist > 1.6 && dist < 21;
+      const dist = cz - it.base.z, want = dist > (it.near || 1.6) && dist < 21;
       if (want !== it.shown) {
         it.shown = want; gsap.killTweensOf(it);
         if (want) { gsap.to(it, { o: 1, duration: 0.45, ease: 'power1.out' }); gsap.to(it, { s: 1, rise: 0, duration: 0.85, ease: 'back.out(1.6)' }); }
@@ -824,7 +874,13 @@ async function start() {
       for (const [m, f] of it.mats) m.uniforms.uOpacity.value = it.o * f;
       if (it.spin) it.spin.rotation.y = -0.5 + Math.sin(t * 0.4) * 0.25;
     }
-    hits.room = J.clicks.filter((c) => c.it.o > 0.6);
+    hits.room = [...J.clicks.filter((c) => c.it.o > 0.6), planeItem];
+    // the plane: ahead and below, following the cursor softly, banking into its turns, riding the air
+    const tx = ps.x * 1.3, dx = tx - pf.x; pf.x += dx * 0.035;
+    const vel = Math.max(-1, Math.min(1, (J.pT - J.p) * 0.25));
+    plane3.position.set(camera.position.x * 0.4 + pf.x, -0.78 + ps.y * 0.2 + Math.sin(t * 1.3) * 0.05 - vel * 0.08, camera.position.z - 4.6);
+    plane3.rotation.set(0.16 + Math.sin(t * 1.1) * 0.03 - vel * 0.06, -dx * 0.35, -dx * 0.9 + Math.sin(t * 0.8) * 0.06 + pf.roll, 'YXZ');
+    for (const bd of J.birds || []) { bd.scale.y = 0.4 + Math.abs(Math.sin(t * 5 + bd.userData.ph)) * 0.9; bd.position.x += bd.userData.vx; }
   }
 
   // a photo, seen whole: closes on Esc, a click anywhere, or the button
