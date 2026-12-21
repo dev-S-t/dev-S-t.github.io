@@ -190,7 +190,7 @@ Every day was packed: design thinking, pitching, business strategy, funding, IP 
 
 Team 404-Not Found: Apurva Krishna Singh, Sahil Tomar, Krishna Mahajan, Kartikesh Upadhyay, Abhishek Sharma.
 
-4 photos on the page.
+6 photos on the page.
 
 ## BrandContext (Work, remote, April 2025 to March 2026)
 

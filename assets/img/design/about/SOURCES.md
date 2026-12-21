@@ -18,4 +18,6 @@ Abhishek Sharma's own photos, taken from his posts at his request on 2026-12-21.
 
 - Sent by Abhishek directly, on 2026-12-21: wall-1 (with Ansh Mehra) and wall-2 (DesCon), hung on the corridor walls by the entrance.
 
+- Sent by Abhishek directly, on 2026-12-21: ide-2025-5 and ide-2025-6 (RescueX, IDE Bootcamp, Jalandhar).
+
 Other people appear in many of these photos. They were posted publicly by Abhishek or his society; if anyone asks to be taken out, take the photo down.
