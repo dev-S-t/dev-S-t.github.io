@@ -209,7 +209,7 @@ The last event had 50 participants. This one had 200 students register and atten
 - 50 to 200: students, a full hall
 - 10: riddles across the CSIT Block
 
-4 photos on the page.
+6 photos on the page.
 
 ## Google Cloud Summit India (Event, Hyatt Regency, May 2025)
 
