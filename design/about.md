@@ -37,7 +37,7 @@ I joined Footprints, the art society, as an artist.
 >
 > My Instagram, March 2024
 
-4 photos on the page.
+9 photos on the page.
 
 ## Smart India Hackathon, Chittoor (Hackathon, September to December 2023)
 
