@@ -137,7 +137,7 @@ My first 100xDevs meetup, organised by Harkirat Singh: sessions with Manu Arora,
 
 A memorable day at Microsoft, at the No-Code, Design and AI event hosted by the Azure Development Community, with speakers from EPYC, Microsoft, boAt and Hike.
 
-4 photos on the page.
+6 photos on the page.
 
 ## 404 Not Found wins (Hackathon, IIT Delhi, October 2024)
 

@@ -28,4 +28,6 @@ Abhishek Sharma's own photos, taken from his posts at his request on 2026-12-21.
 
 - Sent by Abhishek directly, on 2026-12-21: jodhpur-1..7 (the IIT Jodhpur trip).
 
+- Sent by Abhishek directly, on 2026-12-21: vision-1 and vision-2 (Vision, Centre of Metaverse).
+
 Other people appear in many of these photos. They were posted publicly by Abhishek or his society; if anyone asks to be taken out, take the photo down.
