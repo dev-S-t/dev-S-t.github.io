@@ -120,7 +120,8 @@
       });
       walk(ship);
       gsap.fromTo(ship.querySelectorAll('.w'), { opacity: 0.15 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: ship, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 } });
-      gsap.from('.dz-tools img', { clearProps: 'transform,opacity', y: 50, scale: 0.4, opacity: 0, duration: 1, ease: 'back.out(1.8)', stagger: 0.08, scrollTrigger: { trigger: '.dz-tools', start: 'top 85%' } });
+      // the logos are full size from the first frame: the row fades in as one (scaling each logo fought its hover transition and lagged)
+      gsap.from('.dz-tools', { clearProps: 'opacity', opacity: 0, duration: 0.35, ease: 'power1.out', scrollTrigger: { trigger: '.dz-tools', start: 'top 98%' } });
     }
 
     // projects and about come up as you reach them
