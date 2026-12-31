@@ -162,7 +162,7 @@ main { position: relative; z-index: 1; }
 .dz-work-icon { width: 44px; }
 .dz-work-head h2 { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .dz-work-head p { font-size: 15px; color: var(--mute); }
-.pjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin: 0; padding: 0; list-style: none; justify-items: center; }
+.pjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 48px; margin: 0; padding: 0; list-style: none; justify-items: center; }
 .pj { position: relative; width: min(100%, 300px); outline-offset: 16px; }
 .pj-art { position: relative; height: 300px; transform-origin: 50% 70%; transition: transform .7s var(--spring); }
 .pj-img { position: absolute; left: 4%; top: 0; width: 92%; height: 64%; object-fit: cover; border-radius: 18px; transition: transform .7s var(--spring); }
@@ -301,6 +301,11 @@ html:not(.js) .kit .helper { position: relative; opacity: 1; margin-top: 24px; }
 html:not(.js) .dz-step { opacity: 1; }
 
 .pj-link { display: inline-flex; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+/* the whole card opens its case study: the link covers it (the words stay still, so the cover fits the card) */
+.pj:has(.pj-link) .pj-more { transform: none; }
+.pj-link::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 18px; }
+.pj-link:focus-visible { outline: none; } .pj-link:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 8px; }
+.pj:focus-within .pj-art { transform: rotate(-10deg) translateY(-10px); }
 .pj-link span { transition: transform .4s var(--spring); }
 .pj-link:hover span, .pj-link:focus-visible span { transform: translateX(4px); }
 

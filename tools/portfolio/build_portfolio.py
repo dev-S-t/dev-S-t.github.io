@@ -34,6 +34,14 @@ for d in os.listdir(os.path.join(SRC, 'design/work')):
     elif d.endswith('.md'):
         PAGES[p] = f'work/{d}'
 
+# The eight new case studies are built elsewhere (portfolio-cases: npm run portfolio) and take the place of
+# any page here with the same address.
+CASES = os.path.join(os.path.dirname(SRC), 'portfolio-cases', 'dist-portfolio')
+if os.path.isdir(CASES):
+    for d in os.listdir(os.path.join(CASES, 'work')):
+        for k in [k for k, v in PAGES.items() if v == f'work/{d}' or v.startswith(f'work/{d}/')]:
+            del PAGES[k]
+
 TEXT = ('.html', '.css', '.js', '.md', '.txt', '.svg', '.json')
 Q = r'(?<=["\'(\s])'  # a root path starts right after a quote, a bracket or a space
 
@@ -42,6 +50,8 @@ def rewrite(s, path):
     s = s.replace(f'{HIL}/design.md', BASE + 'index.md')
     s = s.replace(f'{HIL}/design/', BASE)
     s = s.replace(f'{HIL}/assets/', BASE + 'assets/')
+    if path.endswith(('.html', '.md')):  # links between his own pages stay inside the copy
+        s = re.sub(r'(<a [^>]*href=")' + re.escape(BASE), r'\1/' + SLUG + '/', s)
     s = re.sub(Q + r'/design\.md', f'/{SLUG}/index.md', s)
     s = re.sub(Q + r'/design/', f'/{SLUG}/', s)
     s = re.sub(Q + r'/assets/', f'/{SLUG}/assets/', s)
@@ -115,6 +125,19 @@ while todo:
                 todo.append((r, r))
     else:
         shutil.copyfile(sp, dp)
+
+if os.path.isdir(CASES):
+    shutil.copytree(CASES, OUT, dirs_exist_ok=True)
+    for r, _, fs in os.walk(os.path.join(OUT, 'work')):  # pictures those pages borrow from this repo
+        for f in fs:
+            if f.endswith('.html'):
+                for m in set(ref.findall(open(os.path.join(r, f), encoding='utf-8').read())):
+                    a, b = os.path.join(SRC, m), os.path.join(OUT, m)
+                    if '\\' in m or os.path.exists(b):
+                        continue
+                    if not os.path.isfile(a):
+                        missing.append(f'{f}: {m}'); continue
+                    os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copyfile(a, b)
 
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) if '.git' not in os.path.relpath(r, OUT).split(os.sep) for f in fs)
