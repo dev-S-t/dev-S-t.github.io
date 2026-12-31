@@ -27,7 +27,7 @@ Role: Product Designer & Developer. Year: 2026. [Case study](https://sharmaabhis
 
 ## Syrma Johari - Medtech
 Redesigned and rebuilt a 60-page website for a medical manufacturing company: the research, the structure, the design, and the WordPress build.
-Role: Lead Designer & Developer. Year: 2026. [Case study](https://human-in-loop.dev/design/work/syrma-johari/)
+Role: Lead Designer & Developer. Year: 2026. [Case study](https://sharmaabhishek28.github.io/abhishek-sharma/work/syrma-johari/)
 
 ## oho Living
 oho Living rents furnished homes and student rooms in India. I made the brand, the pictures and the website.
