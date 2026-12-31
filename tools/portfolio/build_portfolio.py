@@ -24,6 +24,8 @@ PAGES = {  # source -> destination
     'design/index.html': 'index.html',
     'design/about/index.html': 'about/index.html',
     'design.md': 'index.md',
+    'design/work/index.html': 'work/index.html',
+    'design/work.md': 'work.md',
     'design/about.md': 'about.md',
     'assets/img/design/about/SOURCES.md': 'assets/img/design/about/SOURCES.md',
 }

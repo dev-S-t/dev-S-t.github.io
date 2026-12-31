@@ -1,0 +1,39 @@
+/* All projects (/design/work/): the first project across the page, the rest in threes. Each picture is a layer you can
+   select: under the pointer a blue line draws itself around it, as in a design file. Loaded after design.css. */
+.dz-all main { max-width: 1280px; margin: 0 auto; padding: 176px var(--gut) 160px; }
+.dz-all .dz-top { position: absolute; }   /* no script here to hide it on the way down */
+.ap-head { margin-bottom: 56px; }
+.ap-head h1 { font-size: 64px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+.ap-head p { margin-top: 12px; font-size: 18px; color: var(--mute); }
+.aps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 72px 32px; margin: 0; padding: 0; list-style: none; }
+.ap { position: relative; }
+.ap-pic { position: relative; transition: transform .6s var(--spring); }
+.ap-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--soft); }
+.ap-line { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); max-width: none; overflow: visible; pointer-events: none; }
+.ap-line rect { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .8s var(--ease-io), opacity .2s; }
+.ap-say { padding-top: 24px; }
+.ap h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; transition: color .3s; }
+.ap h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }   /* the whole project is the link */
+.ap h2 a:focus-visible { outline: none; } .ap h2 a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 12px; }
+.ap-say > p { margin-top: 8px; font-size: 16px; color: var(--mute); text-wrap: pretty; }
+.ap-say > .ap-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+.ap:not([data-solo]):hover .ap-line rect, .ap:focus-within .ap-line rect { stroke-dashoffset: 0; opacity: 1; }
+.ap:not([data-solo]):hover h2, .ap:focus-within h2 { color: var(--blue-2); }
+.ap-first { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.ap-first .ap-pic img { aspect-ratio: 16 / 9; }
+.ap-first .ap-say { padding: 0; }
+.ap-first h2 { font-size: 40px; letter-spacing: -0.03em; }
+.ap-first .ap-say > p:not(.ap-meta) { font-size: 18px; }
+.ap-wins { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; color: var(--mute); }
+.ap-wins b { display: block; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--blue-2); }
+@media (max-width: 1000px) {
+  .aps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap-first { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .dz-all main { padding: 128px var(--gut) 120px; }
+  .ap-head { margin-bottom: 40px; } .ap-head h1 { font-size: 40px; } .ap-head p { font-size: 16px; }
+  .aps { grid-template-columns: 1fr; gap: 56px; }
+  .ap-first .ap-pic img { aspect-ratio: 4 / 3; } .ap-first h2 { font-size: 32px; } .ap-first .ap-say > p:not(.ap-meta) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-pic, .ap-line rect { transition: none; } }

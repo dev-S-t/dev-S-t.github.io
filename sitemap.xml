@@ -131,6 +131,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://human-in-loop.dev/design/work/</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://human-in-loop.dev/design/work/tramontina/</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>

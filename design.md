@@ -9,14 +9,11 @@ Tools: Shopify, Framer, Figma, Claude, Notion, WordPress.
 ## Featured projects
 Blood, sweat, and tears were sacrificed.
 
-- **Syrma Johari - Medtech** (16 weeks, Winter 2026). Redesigned and rebuilt a 60-page website for a medical manufacturing company: the research, the structure, the design, and the WordPress build. Role: Lead Designer & Developer.
-- **ASB Connect** (4 weeks, Fall 2025). Designed a feature to explore schools, hospitals, and places near a project, and a referral flow to invite friends, track them, and claim rewards. Role: UX & Interaction Designer.
+- **Tramontina** (8 weeks, Summer 2026). Designed and built the store for a global cookware brand, four landing pages, plus material and care pages built to scale across every category. The website grew 10x in 2026. Role: Product Designer & Client POC. [Case study](https://human-in-loop.dev/design/work/tramontina.md)
 - **House of Tamyra** (September to December 2026). Gave an offline art and framing house its brand, from pencil sketch to guideline, and a Shopify store that takes the doubt out of buying a print. Role: Product Designer & Developer. [Case study](https://sharmaabhishek28.github.io/abhishek-sharma/work/house-of-tamyra/)
 - **Skinstead** (2026). Took a Delhi skin clinic online: a brand without the hospital blue, a Shopify store, and a unique code for every bottle. Role: Product Designer & Developer. [Case study](https://sharmaabhishek28.github.io/abhishek-sharma/work/skinstead/)
-- **Elixir** (8 weeks, 2025). Rebuilt the store of an Indian house of niche perfume as four worlds, each with its own light, colour and voice. Role: Product Designer.
-- **Tramontina** (8 weeks, Summer 2026). Designed and built the store for a global cookware brand, four landing pages, plus material and care pages built to scale across every category. Role: Product Designer & Client POC.
 
-Case studies: [Tramontina](https://human-in-loop.dev/design/work/tramontina.md), [Elixir](https://human-in-loop.dev/design/work/elixir.md), [Syrma Johari](https://human-in-loop.dev/design/work/syrma-johari.md).
+All ten projects: https://human-in-loop.dev/design/work.md
 
 ## About
 I'm Abhishek, an Information Technology graduate with Honours who left the engineering track for product design and brought the engineer's brain along. [LinkedIn](https://www.linkedin.com/in/sharma-abhii/). The whole story: [About Abhishek](https://human-in-loop.dev/design/about.md).
