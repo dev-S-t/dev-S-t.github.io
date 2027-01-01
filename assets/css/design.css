@@ -163,7 +163,6 @@ main { position: relative; z-index: 1; }
 .dz-work-head h2 { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .dz-work-head p { font-size: 15px; color: var(--mute); }
 .pjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 48px; margin: 0; padding: 0; list-style: none; justify-items: center; }
-.dz-work-all { display: flex; justify-content: center; margin-top: 72px; }
 .pj { position: relative; width: min(100%, 300px); outline-offset: 16px; }
 .pj-art { position: relative; height: 300px; transform-origin: 50% 70%; transition: transform .7s var(--spring); }
 .pj-img { position: absolute; left: 4%; top: 0; width: 92%; height: 64%; object-fit: cover; border-radius: 18px; transition: transform .7s var(--spring); }
@@ -409,7 +408,7 @@ html:not(.js) .dz-step { opacity: 1; }
   .pjs { grid-template-columns: 1fr; gap: 72px; }
   .pj-more { opacity: 1; transform: none; }
   .dz-work-head { grid-template-columns: auto 1fr; }
-  .dz-work-head .dz-btn { display: none; }
+  .dz-work-head .dz-btn { grid-column: 1 / -1; justify-self: start; }
   .dz-about { grid-template-columns: 1fr; justify-items: center; gap: 48px; }
   .dz-photo { width: 280px; }
   .dz-how-stick { grid-template-columns: 1fr; }

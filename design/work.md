@@ -6,7 +6,7 @@ Blood, sweat, and tears were sacrificed.
 
 ## Tramontina
 Designed and built the store for a global cookware brand, four landing pages, plus material and care pages built to scale across every category.
-Result: 3x conversion rate, and a website that grew 10x in 2026.
+Result: 3x conversion rate, and online sales up 10x in 2026.
 Role: Product Designer & Client POC. Year: 2026. [Case study](https://human-in-loop.dev/design/work/tramontina/)
 
 ## House of Tamyra
@@ -27,7 +27,7 @@ Role: Product Designer & Developer. Year: 2026. [Case study](https://sharmaabhis
 
 ## Syrma Johari - Medtech
 Redesigned and rebuilt a 60-page website for a medical manufacturing company: the research, the structure, the design, and the WordPress build.
-Role: Lead Designer & Developer. Year: 2026. [Case study](https://sharmaabhishek28.github.io/abhishek-sharma/work/syrma-johari/)
+Role: Lead Designer & Developer. Year: 2025. [Case study](https://sharmaabhishek28.github.io/abhishek-sharma/work/syrma-johari/)
 
 ## oho Living
 oho Living rents furnished homes and student rooms in India. I made the brand, the pictures and the website.

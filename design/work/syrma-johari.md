@@ -5,7 +5,7 @@ A case study by Abhishek Sharma on the Design loop. HTML: https://human-in-loop.
 - Role: Lead Designer & Developer
 - Duration: 16 weeks
 - Sector: MedTech CDMO
-- Season: Winter 2026
+- Season: Winter 2025
 - Result: ~200% increase in inbound leads
 
 ## Overview
