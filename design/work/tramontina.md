@@ -5,7 +5,7 @@ A case study by Abhishek Sharma on the Design loop. HTML: https://human-in-loop.
 - Role: Product Designer & Client POC
 - Duration: 8 weeks
 - Sector: Premium cookware
-- Season: Summer 2026
+- Season: Summer 2025
 - Result: 3x increase in conversion rate
 
 ## Overview

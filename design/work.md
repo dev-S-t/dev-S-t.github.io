@@ -7,7 +7,7 @@ Blood, sweat, and tears were sacrificed.
 ## Tramontina
 Designed and built the store for a global cookware brand, four landing pages, plus material and care pages built to scale across every category.
 Result: 3x conversion rate, and online sales up 10x in 2026.
-Role: Product Designer & Client POC. Year: 2026. [Case study](https://human-in-loop.dev/design/work/tramontina/)
+Role: Product Designer & Client POC. Year: 2025. [Case study](https://human-in-loop.dev/design/work/tramontina/)
 
 ## House of Tamyra
 Gave an offline art and framing house its brand, from pencil sketch to guideline, and a Shopify store that takes the doubt out of buying a print.
